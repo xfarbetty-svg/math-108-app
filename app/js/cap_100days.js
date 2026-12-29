@@ -65,6 +65,7 @@ function defaultProgress() {
     days: {},
     d100_errors: [],
     error_counts: { A: 0, B: 0, C: 0 },
+    sessions: {},
   };
 }
 function loadProgress() {
@@ -79,6 +80,7 @@ function loadProgress() {
           days: (obj.days && typeof obj.days === 'object') ? obj.days : {},
           d100_errors: Array.isArray(obj.d100_errors) ? obj.d100_errors.filter((e) => e && e.question_id && ERROR_TYPES.includes(e.type)) : [],
           error_counts: (obj.error_counts && typeof obj.error_counts === 'object') ? obj.error_counts : { A: 0, B: 0, C: 0 },
+          sessions: (obj.sessions && typeof obj.sessions === 'object') ? obj.sessions : {},
         };
       }
     }
@@ -177,10 +179,6 @@ function handleHash() {
   }
 }
 function initTabs() {
-  const btnHome = $('btnBackElementary');
-  if (btnHome) {
-    btnHome.addEventListener('click', () => saveLastSection('elementary'));
-  }
   document.querySelectorAll('.tab-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       const tab = btn.dataset.tab;
@@ -325,14 +323,25 @@ function renderDays() {
       : '';
     const tasks = d.tasks.map((t) => `<li>${esc(t)}</li>`).join('');
     const err = rec.errors;
+    const sess = state.progress.sessions && state.progress.sessions[d.id];
+    const sessTotal = (sess && sess.total > 0) ? sess.total : 10;
+    const sessChecked = sess ? Object.keys(sess.checked || {}).filter((k) => sess.checked[k] === true).length : 0;
+    const sessOk = sess ? Object.values(sess.results || {}).filter((v) => v === 'correct').length : 0;
+    const progressPill = sessChecked > 0
+      ? `<span class="pill progress">已答 ${sessChecked}/${sessTotal} · 對 ${sessOk}</span>`
+      : '';
+    const startBtnLabel = (sessChecked > 0 && !rec.done)
+      ? `📝 繼續練題 (${sessChecked}/${sessTotal}) →`
+      : '📝 開始練題 →';
     return `<article class="day-card${rec.done ? ' done' : ''}" data-card="${esc(d.id)}" id="day-${esc(d.id)}">
       <div class="day-head">
         <span class="day-id">${esc(d.id)}</span>
         <span class="pill ${esc(d.phase)}">階段 ${esc(d.phase)}</span>
         <span class="pill">${esc(d.week_label)}</span>
+        ${progressPill}
         ${reviewBtn}
         ${READY_DAYS[d.id]
-          ? `<button class="btn-day-start" type="button" data-start-day="${esc(d.id)}">📝 開始練題 →</button>`
+          ? `<button class="btn-day-start" type="button" data-start-day="${esc(d.id)}">${startBtnLabel}</button>`
           : '<span class="day-wip">題庫建置中</span>'}
       </div>
       <div class="day-title">${esc(d.focus_title)}</div>
@@ -478,14 +487,41 @@ function renderReadyDaySwitcher() {
       `<button class="day-switch-btn${id === state.activeDay ? ' active' : ''}" type="button" data-switch-day="${esc(id)}">${esc(id)}</button>`
     ).join('');
 }
-function initPracticeState(set) {
+function persistPracticeSession() {
+  const p = state.practice;
+  if (!p || p.wrongOnly || !state.activeDay) return;
+  if (!state.progress.sessions || typeof state.progress.sessions !== 'object') {
+    state.progress.sessions = {};
+  }
+  state.progress.sessions[state.activeDay] = {
+    index: p.index,
+    answers: p.answers,
+    checked: p.checked,
+    results: p.results,
+    total: p.queue.length,
+  };
+  saveProgress();
+}
+function initPracticeState(set, options) {
+  const fresh = Boolean(options && options.fresh);
   state.practiceSet = set;
+  const dayId = (set && set.day_id) || state.activeDay;
+  if (!state.progress.sessions || typeof state.progress.sessions !== 'object') {
+    state.progress.sessions = {};
+  }
+  if (fresh) {
+    delete state.progress.sessions[dayId];
+    saveProgress();
+  }
+  const saved = (!fresh && state.progress.sessions[dayId]) ? state.progress.sessions[dayId] : null;
+  const queue = set.questions.slice();
+  const maxIdx = Math.max(0, queue.length - 1);
   state.practice = {
-    queue: set.questions.slice(),
-    index: 0,
-    answers: {},
-    checked: {},
-    results: {},
+    queue,
+    index: saved ? Math.max(0, Math.min(maxIdx, parseInt(saved.index, 10) || 0)) : 0,
+    answers: (saved && saved.answers && typeof saved.answers === 'object') ? Object.assign({}, saved.answers) : {},
+    checked: (saved && saved.checked && typeof saved.checked === 'object') ? Object.assign({}, saved.checked) : {},
+    results: (saved && saved.results && typeof saved.results === 'object') ? Object.assign({}, saved.results) : {},
     clueOpen: false,
     showTagPicker: false,
     wrongOnly: false,
@@ -851,6 +887,7 @@ function setQuestionAnswer(q, value) {
   delete p.results[q.id];
   p.answers[q.id] = value;
   p.showTagPicker = false;
+  persistPracticeSession();
 }
 function initPractice() {
   const body = $('practiceBody');
@@ -865,6 +902,7 @@ function initPractice() {
       p.index = Number(btn.dataset.dot);
       p.clueOpen = false;
       p.showTagPicker = false;
+      persistPracticeSession();
       renderPractice();
       return;
     }
@@ -903,16 +941,18 @@ function initPractice() {
         renderPractice();
         break;
       case 'prev':
-        if (p.index > 0) { p.index--; p.clueOpen = false; p.showTagPicker = false; renderPractice(); }
+        if (p.index > 0) { p.index--; p.clueOpen = false; p.showTagPicker = false; persistPracticeSession(); renderPractice(); }
         break;
       case 'next':
-        if (p.index < p.queue.length - 1) { p.index++; p.clueOpen = false; p.showTagPicker = false; renderPractice(); }
+        if (p.index < p.queue.length - 1) { p.index++; p.clueOpen = false; p.showTagPicker = false; persistPracticeSession(); renderPractice(); }
         break;
       case 'check': {
         if (!hasAnswer(q)) return;
         p.checked[q.id] = true;
         p.results[q.id] = judgeQuestion(q, p.answers[q.id]);
         p.showTagPicker = false;
+        persistPracticeSession();
+        renderDays();
         renderPractice();
         break;
       }
@@ -932,7 +972,8 @@ function initPractice() {
         retryWrongQuestions();
         break;
       case 'reset-practice':
-        initPracticeState(state.practiceSet);
+        initPracticeState(state.practiceSet, { fresh: true });
+        renderDays();
         renderPractice();
         break;
       case 'checkin':
@@ -957,6 +998,7 @@ function initPractice() {
       const cur = (p.answers[q.id] && typeof p.answers[q.id] === 'object') ? p.answers[q.id] : { selfScore: undefined };
       cur.text = el.value;
       p.answers[q.id] = cur;
+      persistPracticeSession();
     } else if (el.matches('input[data-sub-fill]')) {
       const cur = (p.answers[q.id] && typeof p.answers[q.id] === 'object') ? p.answers[q.id] : {};
       cur[el.dataset.subFill] = el.value;

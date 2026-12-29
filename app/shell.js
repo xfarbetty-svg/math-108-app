@@ -1052,9 +1052,7 @@ async function init() {
   });
   const qs = new URLSearchParams(window.location.search);
   const stayElementary = qs.get("stay") === "elementary" || window.location.hash === "#elementary";
-  if (stayElementary) {
-    saveLastSection("elementary");
-  } else {
+  if (!stayElementary) {
     const lastSec = getLastSection();
     if (JUNIOR_SECTION_URL[lastSec]) {
       window.location.replace(JUNIOR_SECTION_URL[lastSec]);
