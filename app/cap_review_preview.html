@@ -207,7 +207,7 @@
 </div>
 
 <script>
-  const state = { unit: "G7-01", step: 0, card: null, answers: {}, queue: [], flipped: false };
+  const state = { unit: "G7-01", step: 0, card: null, answers: {}, queues: [[], [], []], flipped: [false, false, false] };
   const SWIPE_KEY = "math108_review_swipe_v1";
   const content = document.getElementById("content");
   const titleEl = document.getElementById("pageTitle");
@@ -230,16 +230,23 @@
   function saveSwipeMap(map) {
     try { localStorage.setItem(SWIPE_KEY, JSON.stringify(map)); } catch (e) {}
   }
-  function getUnitSwipe(unit, total) {
+  function deckKey(unit, step) { return `${unit}:s${step}`; }
+  function getDeckSwipe(key, total) {
     const all = loadSwipeMap();
-    const cur = all[unit];
+    const cur = all[key];
     if (cur && Array.isArray(cur.mastered) && Array.isArray(cur.review)) return cur;
     return { mastered: [], review: Array.from({ length: total }, (_, i) => i) };
   }
-  function setUnitSwipe(unit, data) {
+  function setDeckSwipe(key, data) {
     const all = loadSwipeMap();
-    all[unit] = data;
+    all[key] = data;
     saveSwipeMap(all);
+  }
+  function initDeckQueue(step, total) {
+    const key = deckKey(state.unit, step);
+    const sw = getDeckSwipe(key, total);
+    state.queues[step] = sw.review.filter(i => i >= 0 && i < total && !sw.mastered.includes(i));
+    state.flipped[step] = false;
   }
 
   const params = new URLSearchParams(location.search);
@@ -260,13 +267,141 @@
       const res = await fetch(`../data/cap_100days/review_cards/${unit}.json?v=1`);
       if (!res.ok) throw new Error("HTTP " + res.status);
       state.card = await res.json();
-      const sw = getUnitSwipe(unit, state.card.core_concepts.length);
-      state.queue = sw.review.filter(i => i >= 0 && i < state.card.core_concepts.length && !sw.mastered.includes(i));
-      state.flipped = false;
+      initDeckQueue(0, state.card.core_concepts.length);
+      initDeckQueue(1, state.card.common_traps.length);
+      initDeckQueue(2, state.card.worked_examples.length);
       titleEl.textContent = `${state.card.unit_code} ${state.card.title}`;
       render();
     } catch (e) {
       content.innerHTML = `<div class="card err">載入失敗：${esc(e.message)}</div>`;
+    }
+  }
+
+  function renderSwipeDeck(opts) {
+    const { step, total, labelPrefix, badLabel, okLabel, doneTitle, doneDesc, metaHtml, cardInnerHtml, extraHtml, allowTapFlip, onRequeue, onAfterRender } = opts;
+    const key = deckKey(state.unit, step);
+    const queue = state.queues[step];
+    const masteredCount = total - queue.length;
+
+    const markCard = (learned) => {
+      if (!queue.length) return;
+      const idx = queue.shift();
+      const sw = getDeckSwipe(key, total);
+      if (learned) {
+        if (!sw.mastered.includes(idx)) sw.mastered.push(idx);
+        sw.review = queue.slice();
+      } else {
+        queue.push(idx);
+        sw.review = queue.slice();
+        sw.mastered = sw.mastered.filter(x => x !== idx);
+        if (onRequeue) onRequeue(idx);
+      }
+      setDeckSwipe(key, sw);
+      state.flipped[step] = false;
+      render();
+    };
+
+    let deckHtml = "";
+    if (!queue.length) {
+      deckHtml = `
+        <div class="deck-done">
+          <h3>${doneTitle}</h3>
+          <p>${doneDesc}</p>
+          <button class="deck-reset" id="btnDeckReset" type="button">↺ 重新複習這 ${total} 張</button>
+        </div>`;
+    } else {
+      const curIdx = queue[0];
+      deckHtml = `
+        <div class="deck-stage">
+          <div class="swipe-card" id="swipeCard" role="region" aria-label="${esc(labelPrefix)}滑動卡">
+            <div class="swipe-stamp left" id="stampLeft">${esc(badLabel)}</div>
+            <div class="swipe-stamp right" id="stampRight">${esc(okLabel)}</div>
+            ${cardInnerHtml(curIdx)}
+          </div>
+        </div>
+        <div class="swipe-actions">
+          <button class="swipe-btn bad" id="btnSwipeBad" type="button">← ${esc(badLabel)}</button>
+          <button class="swipe-btn ok" id="btnSwipeOk" type="button">${esc(okLabel)} →</button>
+        </div>`;
+    }
+
+    content.innerHTML = `
+      <div class="card">
+        ${metaHtml || ""}
+        <div class="deck-stats">
+          <span class="deck-stat-ok">✓ 已學會 ${masteredCount} / ${total}</span>
+          <span class="deck-stat-bad">待複習 ${queue.length}</span>
+        </div>
+        ${deckHtml}
+        ${extraHtml || ""}
+      </div>`;
+
+    const resetBtn = document.getElementById("btnDeckReset");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        state.queues[step] = Array.from({ length: total }, (_, i) => i);
+        state.flipped[step] = false;
+        if (onRequeue) state.queues[step].forEach(i => onRequeue(i));
+        setDeckSwipe(key, { mastered: [], review: state.queues[step].slice() });
+        render();
+      });
+    }
+
+    const badBtn = document.getElementById("btnSwipeBad");
+    const okBtn = document.getElementById("btnSwipeOk");
+    const swipeCard = document.getElementById("swipeCard");
+    const animateOut = (learned) => {
+      if (!swipeCard) { markCard(learned); return; }
+      swipeCard.classList.remove("dragging");
+      swipeCard.style.transform = `translateX(${learned ? 120 : -120}%) rotate(${learned ? 14 : -14}deg)`;
+      swipeCard.style.opacity = "0";
+      window.setTimeout(() => markCard(learned), 190);
+    };
+    if (badBtn) badBtn.addEventListener("click", () => animateOut(false));
+    if (okBtn) okBtn.addEventListener("click", () => animateOut(true));
+    if (onAfterRender) onAfterRender();
+
+    if (swipeCard) {
+      let startX = 0, startY = 0, dx = 0, dy = 0, dragging = false, moved = false;
+      const stampL = document.getElementById("stampLeft");
+      const stampR = document.getElementById("stampRight");
+      const THRESHOLD = 70;
+      swipeCard.addEventListener("pointerdown", (e) => {
+        if (e.target.closest("button, a, input, summary")) return;
+        dragging = true; moved = false;
+        startX = e.clientX; startY = e.clientY; dx = 0; dy = 0;
+        swipeCard.classList.add("dragging");
+        swipeCard.setPointerCapture(e.pointerId);
+      });
+      swipeCard.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        dx = e.clientX - startX;
+        dy = e.clientY - startY;
+        if (Math.abs(dx) > 8 || Math.abs(dy) > 8) moved = true;
+        if (Math.abs(dx) > Math.abs(dy)) {
+          swipeCard.style.transform = `translateX(${dx}px) rotate(${dx * 0.04}deg)`;
+          const ratio = Math.min(1, Math.abs(dx) / THRESHOLD);
+          stampR.style.opacity = dx > 0 ? String(ratio) : "0";
+          stampL.style.opacity = dx < 0 ? String(ratio) : "0";
+          swipeCard.classList.toggle("swipe-right-hint", dx > 25);
+          swipeCard.classList.toggle("swipe-left-hint", dx < -25);
+        }
+      });
+      const finishDrag = () => {
+        if (!dragging) return;
+        dragging = false;
+        swipeCard.classList.remove("dragging", "swipe-right-hint", "swipe-left-hint");
+        if (dx > THRESHOLD) { animateOut(true); }
+        else if (dx < -THRESHOLD) { animateOut(false); }
+        else {
+          swipeCard.style.transform = "";
+          stampL.style.opacity = "0";
+          stampR.style.opacity = "0";
+          if (allowTapFlip && !moved) { state.flipped[step] = !state.flipped[step]; render(); }
+        }
+      };
+      swipeCard.addEventListener("pointerup", finishDrag);
+      swipeCard.addEventListener("pointercancel", finishDrag);
     }
   }
 
@@ -280,7 +415,6 @@
     if (state.step === 0) {
       const tags = c.moe_codes.map(m => `<span class="tag">${esc(m)}</span>`).join("");
       const total = c.core_concepts.length;
-      const masteredCount = total - state.queue.length;
       const allItems = c.core_concepts.map((cc, i) => `
         <div class="concept-item">
           <div class="concept-head">${i + 1}. ${fmtMath(cc.title)}</div>
@@ -288,184 +422,125 @@
           ${cc.mini_example ? `<div class="concept-ex">例：${fmtMath(cc.mini_example)}</div>` : ""}
         </div>`).join("");
 
-      const markCard = (learned) => {
-        if (!state.queue.length) return;
-        const idx = state.queue.shift();
-        const sw = getUnitSwipe(state.unit, total);
-        if (learned) {
-          if (!sw.mastered.includes(idx)) sw.mastered.push(idx);
-          sw.review = state.queue.slice();
-        } else {
-          state.queue.push(idx);
-          sw.review = state.queue.slice();
-          sw.mastered = sw.mastered.filter(x => x !== idx);
-        }
-        setUnitSwipe(state.unit, sw);
-        state.flipped = false;
-        render();
-      };
-
-      let deckHtml = "";
-      if (!state.queue.length) {
-        deckHtml = `
-          <div class="deck-done">
-            <h3>🎉 全部已學會（${total}/${total}）</h3>
-            <p>本章核心重點已全部右滑標記為已學會，可以進入下一步或重新複習。</p>
-            <button class="deck-reset" id="btnDeckReset" type="button">↺ 重新複習這 ${total} 張</button>
-          </div>`;
-      } else {
-        const curIdx = state.queue[0];
-        const cc = c.core_concepts[curIdx];
-        deckHtml = `
-          <div class="deck-stage">
-            <div class="swipe-card" id="swipeCard" role="button" tabindex="0" aria-label="核心重點滑動卡">
-              <div class="swipe-stamp left" id="stampLeft">還不會</div>
-              <div class="swipe-stamp right" id="stampRight">已學會</div>
-              <div class="swipe-front-label">重點 ${curIdx + 1} / ${total} · 點擊翻看說明</div>
-              <div class="swipe-title">${fmtMath(cc.title)}</div>
-              ${state.flipped
-                ? `<div class="swipe-back">
-                     <div class="concept-rule">${fmtMath(cc.rule)}</div>
-                     ${cc.mini_example ? `<div class="concept-ex">例：${fmtMath(cc.mini_example)}</div>` : ""}
-                   </div>`
-                : `<div class="swipe-tap-hint">👆 點一下看規則與例子 ｜ ← 左滑還不會 · 右滑已學會 →</div>`}
-            </div>
-          </div>
-          <div class="swipe-actions">
-            <button class="swipe-btn bad" id="btnSwipeBad" type="button">← 還不會</button>
-            <button class="swipe-btn ok" id="btnSwipeOk" type="button">已學會 →</button>
-          </div>`;
-      }
-
-      content.innerHTML = `
-        <div class="card">
-          <div class="meta-line">${tags}</div>
-          <div class="deck-stats">
-            <span class="deck-stat-ok">✓ 已學會 ${masteredCount} / ${total}</span>
-            <span class="deck-stat-bad">待複習 ${state.queue.length}</span>
-          </div>
-          ${deckHtml}
+      renderSwipeDeck({
+        step: 0,
+        total,
+        labelPrefix: "核心重點",
+        badLabel: "還不會",
+        okLabel: "已學會",
+        doneTitle: `🎉 全部已學會（${total}/${total}）`,
+        doneDesc: "本章核心重點已全部右滑標記為已學會，可以進入下一步或重新複習。",
+        metaHtml: `<div class="meta-line">${tags}</div>`,
+        allowTapFlip: true,
+        cardInnerHtml: (curIdx) => {
+          const cc = c.core_concepts[curIdx];
+          return `
+            <div class="swipe-front-label">重點 ${curIdx + 1} / ${total} · 點擊翻看說明</div>
+            <div class="swipe-title">${fmtMath(cc.title)}</div>
+            ${state.flipped[0]
+              ? `<div class="swipe-back">
+                   <div class="concept-rule">${fmtMath(cc.rule)}</div>
+                   ${cc.mini_example ? `<div class="concept-ex">例：${fmtMath(cc.mini_example)}</div>` : ""}
+                 </div>`
+              : `<div class="swipe-tap-hint">👆 點一下看規則與例子 ｜ ← 左滑還不會 · 右滑已學會 →</div>`}`;
+        },
+        extraHtml: `
           <details class="boundary">
             <summary>展開全部 ${total} 條重點總覽</summary>
             <div style="margin-top:8px;">${allItems}</div>
-          </details>
-        </div>`;
-
-      const resetBtn = document.getElementById("btnDeckReset");
-      if (resetBtn) {
-        resetBtn.addEventListener("click", () => {
-          state.queue = Array.from({ length: total }, (_, i) => i);
-          state.flipped = false;
-          setUnitSwipe(state.unit, { mastered: [], review: state.queue.slice() });
-          render();
-        });
-      }
-      const badBtn = document.getElementById("btnSwipeBad");
-      const okBtn = document.getElementById("btnSwipeOk");
-      const swipeCard = document.getElementById("swipeCard");
-      const animateOut = (learned) => {
-        if (!swipeCard) { markCard(learned); return; }
-        swipeCard.classList.remove("dragging");
-        swipeCard.style.transform = `translateX(${learned ? 120 : -120}%) rotate(${learned ? 14 : -14}deg)`;
-        swipeCard.style.opacity = "0";
-        window.setTimeout(() => markCard(learned), 190);
-      };
-      if (badBtn) badBtn.addEventListener("click", () => animateOut(false));
-      if (okBtn) okBtn.addEventListener("click", () => animateOut(true));
-      if (swipeCard) {
-        let startX = 0, startY = 0, dx = 0, dy = 0, dragging = false, moved = false;
-        const stampL = document.getElementById("stampLeft");
-        const stampR = document.getElementById("stampRight");
-        const THRESHOLD = 70;
-        swipeCard.addEventListener("pointerdown", (e) => {
-          dragging = true; moved = false;
-          startX = e.clientX; startY = e.clientY; dx = 0; dy = 0;
-          swipeCard.classList.add("dragging");
-          swipeCard.setPointerCapture(e.pointerId);
-        });
-        swipeCard.addEventListener("pointermove", (e) => {
-          if (!dragging) return;
-          dx = e.clientX - startX;
-          dy = e.clientY - startY;
-          if (Math.abs(dx) > 8 || Math.abs(dy) > 8) moved = true;
-          if (Math.abs(dx) > Math.abs(dy)) {
-            swipeCard.style.transform = `translateX(${dx}px) rotate(${dx * 0.04}deg)`;
-            const ratio = Math.min(1, Math.abs(dx) / THRESHOLD);
-            stampR.style.opacity = dx > 0 ? String(ratio) : "0";
-            stampL.style.opacity = dx < 0 ? String(ratio) : "0";
-            swipeCard.classList.toggle("swipe-right-hint", dx > 25);
-            swipeCard.classList.toggle("swipe-left-hint", dx < -25);
-          }
-        });
-        const finishDrag = () => {
-          if (!dragging) return;
-          dragging = false;
-          swipeCard.classList.remove("dragging", "swipe-right-hint", "swipe-left-hint");
-          if (dx > THRESHOLD) { animateOut(true); }
-          else if (dx < -THRESHOLD) { animateOut(false); }
-          else {
-            swipeCard.style.transform = "";
-            stampL.style.opacity = "0";
-            stampR.style.opacity = "0";
-            if (!moved) { state.flipped = !state.flipped; render(); }
-          }
-        };
-        swipeCard.addEventListener("pointerup", finishDrag);
-        swipeCard.addEventListener("pointercancel", finishDrag);
-      }
+          </details>`
+      });
     } else if (state.step === 1) {
-      const traps = c.common_traps.map(t => `
+      const total = c.common_traps.length;
+      const trapsAll = c.common_traps.map(t => `
         <div class="trap-box">
           <div class="trap-title">⚠ ${fmtMath(t.title)}</div>
           <div class="cmp-row cmp-bad"><strong>✗ 常見錯：</strong>${fmtMath(t.wrong)}</div>
           <div class="cmp-row cmp-ok"><strong>✓ 正確：</strong>${fmtMath(t.right)}</div>
         </div>`).join("");
       const bounds = c.scope_boundaries.map(b => `<li><strong>${esc(b.moe_code)}：</strong>${fmtMath(b.not_tested)}</li>`).join("");
-      content.innerHTML = `
-        <div class="card">
-          <div class="sec-title">最容易丟分的 2 個陷阱</div>
-          ${traps}
-        </div>
-        <details class="boundary">
-          <summary>會考不考什麼？（點開看課綱邊界）</summary>
-          <ul>${bounds}</ul>
-        </details>
-        <div class="card" style="margin-top:10px;">
-          <div class="sec-title">104–112 會考出題頻率</div>
-          <div style="font-size:13px;">${esc(c.exam_stats_104_112.frequency_summary)}</div>
-        </div>`;
+
+      renderSwipeDeck({
+        step: 1,
+        total,
+        labelPrefix: "常見陷阱",
+        badLabel: "還不會",
+        okLabel: "已避開",
+        doneTitle: `🎉 陷阱全部過關（${total}/${total}）`,
+        doneDesc: "本章容易丟分的陷阱已全部標記已避開，可以進入下一步練 3 題！",
+        allowTapFlip: true,
+        cardInnerHtml: (curIdx) => {
+          const t = c.common_traps[curIdx];
+          return `
+            <div class="swipe-front-label">陷阱 ${curIdx + 1} / ${total} · 點擊翻看錯對比</div>
+            <div class="swipe-title">⚠ ${fmtMath(t.title)}</div>
+            ${state.flipped[1]
+              ? `<div class="swipe-back">
+                   <div class="cmp-row cmp-bad"><strong>✗ 常見錯：</strong>${fmtMath(t.wrong)}</div>
+                   <div class="cmp-row cmp-ok"><strong>✓ 正確：</strong>${fmtMath(t.right)}</div>
+                 </div>`
+              : `<div class="swipe-tap-hint">👆 先想哪裡會錯，再點開看對比 ｜ ← 左滑再看 · 右滑已避開 →</div>`}`;
+        },
+        extraHtml: `
+          <details class="boundary" style="margin-bottom:8px;">
+            <summary>展開全部 ${total} 個陷阱總覽</summary>
+            <div style="margin-top:8px;">${trapsAll}</div>
+          </details>
+          <details class="boundary" style="margin-bottom:8px;">
+            <summary>會考不考什麼？（點開看課綱邊界）</summary>
+            <ul>${bounds}</ul>
+          </details>
+          <div style="font-size:12.5px;color:var(--soft);padding:6px 2px 0;">
+            <strong>104–112 會考頻率：</strong>${fmtMath(c.exam_stats_104_112.frequency_summary)}
+          </div>`
+      });
     } else {
-      const qs = c.worked_examples.map((ex, idx) => {
-        const picked = state.answers[ex.id];
-        const done = picked !== undefined;
-        const opts = ex.options.map(opt => {
-          let cls = "opt-btn";
-          if (done) {
-            if (opt === ex.answer) cls += " right";
-            else if (opt === picked) cls += " wrong";
-          }
-          return `<button class="${cls}" data-ex="${esc(ex.id)}" data-opt="${esc(opt)}" type="button">${fmtMath(opt)}</button>`;
-        }).join("");
-        const sol = done ? `
-          <div class="sol-box">
-            <div><strong>正解：${fmtMath(ex.answer)}</strong> ${picked === ex.answer ? "✅ 答對" : "❌ 再看一次步驟"}</div>
-            <ol>${ex.steps.map(s => `<li>${fmtMath(s)}</li>`).join("")}</ol>
-            <div class="chk">快篩：${fmtMath(ex.quick_check)}</div>
-          </div>` : "";
-        return `
-          <div class="card">
-            <div class="sec-title">例題 ${idx + 1} / ${c.worked_examples.length}</div>
+      const total = c.worked_examples.length;
+      renderSwipeDeck({
+        step: 2,
+        total,
+        labelPrefix: "基礎例題",
+        badLabel: "再練一次",
+        okLabel: "已學會",
+        doneTitle: `🎉 ${total} 題全部練完（${total}/${total}）`,
+        doneDesc: "本章重點、陷阱與例題已全部完成！可以按右下角回到清單繼續今天進度。",
+        allowTapFlip: false,
+        onRequeue: (idx) => {
+          const ex = c.worked_examples[idx];
+          if (ex) delete state.answers[ex.id];
+        },
+        cardInnerHtml: (curIdx) => {
+          const ex = c.worked_examples[curIdx];
+          const picked = state.answers[ex.id];
+          const done = picked !== undefined;
+          const opts = ex.options.map(opt => {
+            let cls = "opt-btn";
+            if (done) {
+              if (opt === ex.answer) cls += " right";
+              else if (opt === picked) cls += " wrong";
+            }
+            return `<button class="${cls}" data-ex="${esc(ex.id)}" data-opt="${esc(opt)}" type="button">${fmtMath(opt)}</button>`;
+          }).join("");
+          const sol = done ? `
+            <div class="sol-box">
+              <div><strong>正解：${fmtMath(ex.answer)}</strong> ${picked === ex.answer ? "✅ 答對" : "❌ 再看一次步驟"}</div>
+              <ol>${ex.steps.map(s => `<li>${fmtMath(s)}</li>`).join("")}</ol>
+              <div class="chk">快篩：${fmtMath(ex.quick_check)}</div>
+            </div>` : `<div class="swipe-tap-hint">👆 作答後會顯示步驟 ｜ ← 左滑再練一次 · 右滑已學會 →</div>`;
+          return `
+            <div class="swipe-front-label">例題 ${curIdx + 1} / ${total}</div>
             <div class="q-stem">${fmtMath(ex.stem)}</div>
             <div class="opt-grid">${opts}</div>
-            ${sol}
-          </div>`;
-      }).join("");
-      content.innerHTML = qs;
-      content.querySelectorAll(".opt-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.answers[btn.dataset.ex] = btn.dataset.opt;
-          render();
-        });
+            ${sol}`;
+        },
+        onAfterRender: () => {
+          content.querySelectorAll(".opt-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+              state.answers[btn.dataset.ex] = btn.dataset.opt;
+              render();
+            });
+          });
+        }
       });
     }
     window.scrollTo({ top: 0, behavior: "smooth" });
