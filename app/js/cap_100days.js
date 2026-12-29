@@ -47,6 +47,7 @@ const state = {
   progress: loadProgress(),
   phaseFilter: 'all',
   chunkFilter: '0',
+  checklistView: 'picker',
   remaining: TOTAL_SECONDS,
   timerId: null,
   retryVariants: new Map(),
@@ -147,6 +148,11 @@ function initTheme() {
 
 /* ---------- 頁籤與 hash ---------- */
 const TAB_KEYS = ['checklist', 'practice', 'tactics', 'curriculum'];
+function syncChunkFocusMode() {
+  const activePanel = $('panelChecklist');
+  const inChecklist = activePanel && activePanel.classList.contains('active');
+  document.body.classList.toggle('is-chunk-focus', Boolean(inChecklist && state.checklistView === 'chunk'));
+}
 function activateTab(name) {
   document.querySelectorAll('.tab-btn').forEach((btn) => {
     const on = btn.dataset.tab === name;
@@ -157,59 +163,73 @@ function activateTab(name) {
     const panel = $('panel' + key.charAt(0).toUpperCase() + key.slice(1));
     if (panel) panel.classList.toggle('active', key === name);
   });
+  syncChunkFocusMode();
 }
 function handleHash() {
   const h = window.location.hash.toLowerCase();
   if (h === '#g7' || h === '#g8' || h === '#g9') {
+    state.checklistView = 'picker';
     saveLastSection(h.slice(1));
     activateTab('curriculum');
     const grade = h.slice(1).toUpperCase();
     const el = $('grade-' + grade);
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   } else if (h === '#tactics') {
+    state.checklistView = 'picker';
     saveLastSection('cap100');
     activateTab('tactics');
   } else if (h === '#practice') {
+    state.checklistView = 'picker';
     saveLastSection('cap100');
     activateTab('practice');
+  } else if (/^#chunk-\d+$/.test(h)) {
+    saveLastSection('cap100');
+    state.chunkFilter = h.slice(7);
+    state.checklistView = 'chunk';
+    activateTab('checklist');
+    if (state.checklist) renderDays();
   } else if (h === '#checklist') {
     saveLastSection('cap100');
+    state.checklistView = 'picker';
     activateTab('checklist');
+    if (state.checklist) renderDays();
   } else if (!h) {
     saveLastSection('cap100');
+    state.checklistView = 'picker';
+    syncChunkFocusMode();
   }
+}
+function goAppHome() {
+  saveLastSection('elementary');
+  window.location.href = 'index.html?stay=elementary';
 }
 function goJuniorHome() {
   saveLastSection('cap100');
+  state.checklistView = 'picker';
   activateTab('checklist');
   if (state.checklist) {
     state.phaseFilter = 'all';
-    state.chunkFilter = '0';
-    document.querySelectorAll('.phase-btn').forEach((b) => {
-      b.classList.toggle('active', b.dataset.phase === 'all');
-    });
     renderDays();
   }
   if (window.location.hash.toLowerCase() !== '#checklist') {
     history.replaceState(null, '', '#checklist');
   }
   window.scrollTo({ top: 0, behavior: 'smooth' });
-  const btn = $('btnJuniorHome');
-  if (btn) {
-    btn.textContent = '✓ 主頁';
-    window.clearTimeout(btn._homeTimer);
-    btn._homeTimer = window.setTimeout(() => { btn.textContent = '🏠 主頁'; }, 900);
-  }
 }
 function initTabs() {
   const titleHome = $('btnTitleHome');
   if (titleHome) titleHome.addEventListener('click', goJuniorHome);
   const juniorHome = $('btnJuniorHome');
-  if (juniorHome) juniorHome.addEventListener('click', goJuniorHome);
+  if (juniorHome) {
+    juniorHome.addEventListener('click', (ev) => {
+      ev.preventDefault();
+      goAppHome();
+    });
+  }
   document.addEventListener('keydown', (ev) => {
     if (ev.altKey && (ev.key === 'h' || ev.key === 'H')) {
       ev.preventDefault();
-      goJuniorHome();
+      goAppHome();
     }
   });
   document.querySelectorAll('.tab-btn').forEach((btn) => {
@@ -357,27 +377,41 @@ function renderDayJumpSelect() {
 function renderChunkFilters(chunks) {
   const box = $('chunkFilters');
   if (!box) return;
-  const buttons = chunks.map((c) => {
+  box.innerHTML = chunks.map((c) => {
     const done = c.days.filter((d) => dayRecord(d.id).done === true).length;
-    const active = state.chunkFilter === c.key;
-    return `<button class="chunk-btn${active ? ' active' : ''}" type="button" data-chunk="${esc(c.key)}">${esc(c.label)}<span class="chunk-count">(${done}/${c.days.length})</span></button>`;
-  });
-  const totalDays = chunks.reduce((s, c) => s + c.days.length, 0);
-  const allActive = state.chunkFilter === 'all';
-  buttons.push(`<button class="chunk-btn${allActive ? ' active' : ''}" type="button" data-chunk="all">展開全部<span class="chunk-count">(${totalDays}天)</span></button>`);
-  box.innerHTML = buttons.join('');
+    const total = c.days.length;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    const phases = [...new Set(c.days.map((d) => d.phase))].join('/');
+    const cls = ['chunk-pick-btn'];
+    if (done === total && total > 0) cls.push('done');
+    else if (done > 0) cls.push('has-progress');
+    return `<button class="${cls.join(' ')}" type="button" data-chunk="${esc(c.key)}">
+      <span class="chunk-pick-title">${esc(c.label)}</span>
+      <span class="chunk-pick-meta"><span>階段 ${esc(phases)}</span><span class="done-num">${done} / ${total}</span></span>
+      <span class="chunk-pick-bar"><span style="width:${pct}%"></span></span>
+    </button>`;
+  }).join('');
+}
+function openChunkView(chunkKey, pushHash = true) {
+  state.chunkFilter = String(chunkKey);
+  state.checklistView = 'chunk';
+  activateTab('checklist');
+  renderDays();
+  if (pushHash) {
+    const targetHash = '#chunk-' + state.chunkFilter;
+    if (window.location.hash.toLowerCase() !== targetHash) {
+      window.location.hash = targetHash;
+    }
+  }
+  window.scrollTo({ top: 0, behavior: 'auto' });
 }
 function jumpToDay(dayId) {
   const target = state.checklist.days.find((d) => d.id === dayId);
   if (!target) return;
-  state.phaseFilter = target.phase;
-  document.querySelectorAll('.phase-btn').forEach((b) => {
-    b.classList.toggle('active', b.dataset.phase === state.phaseFilter);
-  });
-  const chunks = buildDayChunks(state.phaseFilter);
+  state.phaseFilter = 'all';
+  const chunks = buildDayChunks('all');
   const found = chunks.find((c) => c.days.some((d) => d.id === dayId));
-  state.chunkFilter = found ? found.key : 'all';
-  renderDays();
+  openChunkView(found ? found.key : '0', true);
   window.requestAnimationFrame(() => {
     const el = $('day-' + dayId);
     if (el) {
@@ -392,26 +426,33 @@ function renderProgressSummary() {
   const done = days.filter((d) => dayRecord(d.id).done === true).length;
   $('progressText').textContent = `已完成 ${done} / ${days.length} 天`;
   $('progressFill').style.width = `${(done / days.length) * 100}%`;
+  const nextBtn = $('btnJumpNextTodo');
+  if (nextBtn) {
+    const next = days.find((d) => !dayRecord(d.id).done);
+    nextBtn.textContent = next ? `📍 繼續下一個未完成（${next.id}）` : '🎉 100 天全部完成！';
+    nextBtn.disabled = !next;
+  }
 }
 function renderDays() {
   const byCode = new Map(allChapters().map((c) => [c.code, c]));
-  const chunks = buildDayChunks(state.phaseFilter);
-  if (state.chunkFilter !== 'all' && !chunks.some((c) => c.key === state.chunkFilter)) {
-    state.chunkFilter = chunks.length ? chunks[0].key : 'all';
+  const chunks = buildDayChunks('all');
+  if (!chunks.some((c) => c.key === state.chunkFilter)) {
+    state.chunkFilter = chunks.length ? chunks[0].key : '0';
   }
   renderChunkFilters(chunks);
-  renderDayJumpSelect();
-  const activeChunk = state.chunkFilter === 'all' ? null : chunks.find((c) => c.key === state.chunkFilter);
-  const list = activeChunk
-    ? activeChunk.days
-    : state.checklist.days.filter((d) => state.phaseFilter === 'all' || d.phase === state.phaseFilter);
-  const summary = $('chunkSummary');
-  if (summary) {
-    const doneInList = list.filter((d) => dayRecord(d.id).done === true).length;
-    summary.textContent = activeChunk
-      ? `目前顯示：${activeChunk.label}（共 ${list.length} 天，已完成 ${doneInList} 天）`
-      : `目前顯示：全部 ${list.length} 天（已完成 ${doneInList} 天）`;
+  renderProgressSummary();
+  syncChunkFocusMode();
+  if (state.checklistView !== 'chunk') {
+    $('daysList').innerHTML = '';
+    return;
   }
+  const activeChunk = chunks.find((c) => c.key === state.chunkFilter) || chunks[0];
+  const list = activeChunk ? activeChunk.days : [];
+  const doneInList = list.filter((d) => dayRecord(d.id).done === true).length;
+  const focusTitle = $('chunkFocusTitle');
+  const focusSub = $('chunkFocusSub');
+  if (focusTitle && activeChunk) focusTitle.textContent = activeChunk.label;
+  if (focusSub) focusSub.textContent = `已完成 ${doneInList} / ${list.length} 天`;
   $('daysList').innerHTML = list.map((d) => {
     const rec = dayRecord(d.id);
     const chips = d.suggested_codes.map((code) => {
@@ -480,21 +521,29 @@ function initChecklist() {
       console.error('[cap100]', err);
     }
   });
-  $('phaseFilters').addEventListener('click', (ev) => {
-    const btn = ev.target.closest('.phase-btn');
-    if (!btn) return;
-    state.phaseFilter = btn.dataset.phase;
-    state.chunkFilter = '0';
-    document.querySelectorAll('.phase-btn').forEach((b) => b.classList.toggle('active', b === btn));
-    renderDays();
-  });
+  const phaseBox = $('phaseFilters');
+  if (phaseBox) {
+    phaseBox.addEventListener('click', (ev) => {
+      const btn = ev.target.closest('.phase-btn');
+      if (!btn) return;
+      state.phaseFilter = btn.dataset.phase;
+      state.chunkFilter = '0';
+      document.querySelectorAll('.phase-btn').forEach((b) => b.classList.toggle('active', b === btn));
+      renderDays();
+    });
+  }
   const chunkBox = $('chunkFilters');
   if (chunkBox) {
     chunkBox.addEventListener('click', (ev) => {
-      const btn = ev.target.closest('.chunk-btn');
+      const btn = ev.target.closest('.chunk-pick-btn');
       if (!btn) return;
-      state.chunkFilter = btn.dataset.chunk;
-      renderDays();
+      openChunkView(btn.dataset.chunk, true);
+    });
+  }
+  const backChunks = $('btnBackChunks');
+  if (backChunks) {
+    backChunks.addEventListener('click', () => {
+      goJuniorHome();
     });
   }
   const jumpSel = $('dayJumpSelect');
