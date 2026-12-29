@@ -88,8 +88,21 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   background: linear-gradient(135deg, var(--coral), var(--coral-deep));
   box-shadow: 0 6px 14px rgba(244, 105, 75, 0.3);
 }
-/* 🎯 國中 / 會考專區快捷列（最小侵入，390px 零橫向溢出） */
-.junior-nav { display: flex; gap: 8px; overflow-x: auto; margin-top: 6px; padding-bottom: 2px; scrollbar-width: none; }
+/* 🎯 國小／國中分區導航（最小侵入，390px 零橫向溢出） */
+.nav-row { display: flex; align-items: center; gap: 8px; }
+.nav-row .grade-nav { flex: 1 1 auto; min-width: 0; }
+.nav-tag {
+  flex: 0 0 auto; font-size: 11px; font-weight: 800;
+  color: var(--ink-soft); background: var(--bg-elevated);
+  border: 1px solid var(--line); border-radius: 6px;
+  padding: 3px 6px; letter-spacing: 0.5px; white-space: nowrap;
+}
+.junior-nav {
+  display: flex; align-items: center; gap: 8px;
+  overflow-x: auto; margin-top: 6px; padding-top: 6px;
+  border-top: 1px dashed var(--line); padding-bottom: 2px;
+  scrollbar-width: none;
+}
 .junior-nav::-webkit-scrollbar { display: none; }
 .junior-btn {
   flex: 0 0 auto; padding: 6px 13px; border-radius: 999px;
@@ -98,12 +111,19 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   white-space: nowrap; text-decoration: none;
   transition: transform 0.15s, background 0.15s;
 }
+.junior-btn:not(.primary) { opacity: 0.85; border-style: dashed; }
 .junior-btn:active { transform: scale(0.95); }
 .junior-btn.primary {
-  color: #fff; border-color: transparent; font-weight: 800;
-  background: linear-gradient(135deg, var(--coral), var(--coral-deep));
+  color: var(--coral-deep); background: transparent;
+  border: 1.5px solid var(--coral-deep); font-weight: 800;
 }
-html[data-theme="dark"] .junior-btn.primary { color: #F8FAFC; box-shadow: none; }
+html[data-theme="dark"] .junior-btn.primary {
+  color: #7DD3C0; border-color: #4A9E8F; background: rgba(74, 158, 143, 0.12);
+  box-shadow: none;
+}
+html[data-theme="dark"] .nav-tag {
+  color: #94A3B8; background: #253042; border-color: #394861;
+}
 
 /* ☀️/🌙 雙模式切換按鈕（390px  Zero 橫向溢出） */
 .btn-theme {
@@ -507,12 +527,16 @@ html[data-theme="dark"] .btn-draft:hover { background: #283548; }
         <button id="btnThemeToggle" class="btn-theme" title="切換 Light / Dark 模式" aria-label="切換深色模式">🌙</button>
       </div>
     </div>
-    <nav class="grade-nav" id="gradeNav" aria-label="年級導航"></nav>
-    <nav class="junior-nav" aria-label="國中與會考專區快捷入口">
-      <a class="junior-btn primary" href="cap_100days.html">🎯 會考前 100 天</a>
-      <a class="junior-btn" href="cap_100days.html#g7">七年級 (預留)</a>
-      <a class="junior-btn" href="cap_100days.html#g8">八年級 (預留)</a>
-      <a class="junior-btn" href="cap_100days.html#g9">九年級 (預留)</a>
+    <div class="nav-row">
+      <span class="nav-tag">國小</span>
+      <nav class="grade-nav" id="gradeNav" aria-label="國小年級導航"></nav>
+    </div>
+    <nav class="junior-nav" aria-label="國中專區入口">
+      <span class="nav-tag">國中</span>
+      <a class="junior-btn primary" href="cap_100days.html" title="前往國中 100 天數學考前衝刺專區">🎯 國中100D ↗</a>
+      <a class="junior-btn" href="cap_100days.html#g7" title="七年級預留課綱">七年級 ↗</a>
+      <a class="junior-btn" href="cap_100days.html#g8" title="八年級預留課綱">八年級 ↗</a>
+      <a class="junior-btn" href="cap_100days.html#g9" title="九年級預留課綱">九年級 ↗</a>
     </nav>
   </div>
 </header>
