@@ -46,6 +46,7 @@ const state = {
   readySets: new Map(),
   progress: loadProgress(),
   phaseFilter: 'all',
+  chunkFilter: '0',
   remaining: TOTAL_SECONDS,
   timerId: null,
   retryVariants: new Map(),
@@ -314,7 +315,64 @@ function initTimer() {
   renderTimer();
 }
 
-/* ---------- 100 天檢核表 ---------- */
+/* ---------- 100 天檢核表（10 天分段＋直達跳轉） ---------- */
+function buildDayChunks(phase) {
+  const days = state.checklist.days.filter((d) => phase === 'all' || d.phase === phase);
+  const chunks = [];
+  const SIZE = 10;
+  for (let i = 0; i < days.length; i += SIZE) {
+    const slice = days.slice(i, i + SIZE);
+    const first = slice[0];
+    const last = slice[slice.length - 1];
+    const label = first.id === last.id ? first.id : `${first.id}~${last.day_num}`;
+    chunks.push({ key: String(chunks.length), label, days: slice });
+  }
+  return chunks;
+}
+function renderDayJumpSelect() {
+  const sel = $('dayJumpSelect');
+  if (!sel || !state.checklist) return;
+  const cur = sel.value;
+  sel.innerHTML = '<option value="">快速直達：選擇天數 (D-100 ~ D-1)…</option>' +
+    state.checklist.days.map((d) => {
+      const doneMark = dayRecord(d.id).done ? '✓ ' : '';
+      return `<option value="${esc(d.id)}">${doneMark}${esc(d.id)}（階段 ${esc(d.phase)}）</option>`;
+    }).join('');
+  if (cur) sel.value = cur;
+}
+function renderChunkFilters(chunks) {
+  const box = $('chunkFilters');
+  if (!box) return;
+  const buttons = chunks.map((c) => {
+    const done = c.days.filter((d) => dayRecord(d.id).done === true).length;
+    const active = state.chunkFilter === c.key;
+    return `<button class="chunk-btn${active ? ' active' : ''}" type="button" data-chunk="${esc(c.key)}">${esc(c.label)}<span class="chunk-count">(${done}/${c.days.length})</span></button>`;
+  });
+  const totalDays = chunks.reduce((s, c) => s + c.days.length, 0);
+  const allActive = state.chunkFilter === 'all';
+  buttons.push(`<button class="chunk-btn${allActive ? ' active' : ''}" type="button" data-chunk="all">展開全部<span class="chunk-count">(${totalDays}天)</span></button>`);
+  box.innerHTML = buttons.join('');
+}
+function jumpToDay(dayId) {
+  const target = state.checklist.days.find((d) => d.id === dayId);
+  if (!target) return;
+  state.phaseFilter = target.phase;
+  document.querySelectorAll('.phase-btn').forEach((b) => {
+    b.classList.toggle('active', b.dataset.phase === state.phaseFilter);
+  });
+  const chunks = buildDayChunks(state.phaseFilter);
+  const found = chunks.find((c) => c.days.some((d) => d.id === dayId));
+  state.chunkFilter = found ? found.key : 'all';
+  renderDays();
+  window.requestAnimationFrame(() => {
+    const el = $('day-' + dayId);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.classList.add('highlight');
+      window.setTimeout(() => el.classList.remove('highlight'), 1800);
+    }
+  });
+}
 function renderProgressSummary() {
   const days = state.checklist.days;
   const done = days.filter((d) => dayRecord(d.id).done === true).length;
@@ -323,7 +381,23 @@ function renderProgressSummary() {
 }
 function renderDays() {
   const byCode = new Map(allChapters().map((c) => [c.code, c]));
-  const list = state.checklist.days.filter((d) => state.phaseFilter === 'all' || d.phase === state.phaseFilter);
+  const chunks = buildDayChunks(state.phaseFilter);
+  if (state.chunkFilter !== 'all' && !chunks.some((c) => c.key === state.chunkFilter)) {
+    state.chunkFilter = chunks.length ? chunks[0].key : 'all';
+  }
+  renderChunkFilters(chunks);
+  renderDayJumpSelect();
+  const activeChunk = state.chunkFilter === 'all' ? null : chunks.find((c) => c.key === state.chunkFilter);
+  const list = activeChunk
+    ? activeChunk.days
+    : state.checklist.days.filter((d) => state.phaseFilter === 'all' || d.phase === state.phaseFilter);
+  const summary = $('chunkSummary');
+  if (summary) {
+    const doneInList = list.filter((d) => dayRecord(d.id).done === true).length;
+    summary.textContent = activeChunk
+      ? `目前顯示：${activeChunk.label}（共 ${list.length} 天，已完成 ${doneInList} 天）`
+      : `目前顯示：全部 ${list.length} 天（已完成 ${doneInList} 天）`;
+  }
   $('daysList').innerHTML = list.map((d) => {
     const rec = dayRecord(d.id);
     const chips = d.suggested_codes.map((code) => {
@@ -396,18 +470,39 @@ function initChecklist() {
     const btn = ev.target.closest('.phase-btn');
     if (!btn) return;
     state.phaseFilter = btn.dataset.phase;
+    state.chunkFilter = '0';
     document.querySelectorAll('.phase-btn').forEach((b) => b.classList.toggle('active', b === btn));
     renderDays();
   });
+  const chunkBox = $('chunkFilters');
+  if (chunkBox) {
+    chunkBox.addEventListener('click', (ev) => {
+      const btn = ev.target.closest('.chunk-btn');
+      if (!btn) return;
+      state.chunkFilter = btn.dataset.chunk;
+      renderDays();
+    });
+  }
+  const jumpSel = $('dayJumpSelect');
+  if (jumpSel) {
+    jumpSel.addEventListener('change', () => {
+      if (jumpSel.value) jumpToDay(jumpSel.value);
+    });
+  }
+  const jumpTodo = $('btnJumpNextTodo');
+  if (jumpTodo) {
+    jumpTodo.addEventListener('click', () => {
+      const next = state.checklist.days.find((d) => !dayRecord(d.id).done);
+      if (next) jumpToDay(next.id);
+    });
+  }
   $('daysList').addEventListener('change', (ev) => {
     const el = ev.target;
     if (el.matches('input[data-check]')) {
       const rec = dayRecord(el.dataset.check);
       rec.done = el.checked;
       saveProgress();
-      const card = el.closest('.day-card');
-      if (card) card.classList.toggle('done', rec.done);
-      renderProgressSummary();
+      renderDays();
     } else if (el.matches('input[data-err]')) {
       const rec = dayRecord(el.dataset.err);
       const v = Math.max(0, Math.min(99, parseInt(el.value, 10) || 0));

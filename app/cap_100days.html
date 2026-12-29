@@ -198,13 +198,43 @@ html[data-theme="dark"] .tab-btn.active { color: #F8FAFC; box-shadow: none; }
 .progress-num { font-size: 14px; font-weight: 800; color: var(--coral-deep); }
 .progress-track { height: 10px; border-radius: 999px; background: var(--elevated); border: 1px solid var(--line); overflow: hidden; margin: 10px 0 12px; }
 .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--mint), var(--coral-deep)); transition: width 0.25s; }
-.phase-filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.phase-filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
 .phase-btn {
   padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 800;
   background: var(--elevated); border: 1.5px solid var(--line); color: var(--ink-soft);
 }
 .phase-btn.active { background: var(--coral-deep); border-color: transparent; color: #fff; }
 html[data-theme="dark"] .phase-btn.active { color: #F8FAFC; }
+.day-jump-row {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.day-jump-select {
+  flex: 1 1 150px; min-width: 0; padding: 7px 10px; border-radius: 10px;
+  background: var(--elevated); color: var(--ink); border: 1.5px solid var(--line);
+  font-size: 12.5px; font-weight: 800;
+}
+.btn-jump-todo {
+  flex: 0 0 auto; padding: 7px 12px; border-radius: 999px;
+  background: var(--elevated); border: 1.5px solid var(--coral-deep);
+  color: var(--coral-deep); font-size: 12px; font-weight: 800; white-space: nowrap;
+}
+.chunk-filters {
+  display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px;
+  padding-top: 8px; border-top: 1px dashed var(--line);
+}
+.chunk-btn {
+  padding: 5px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
+  background: var(--elevated); border: 1.5px solid var(--line); color: var(--ink-soft);
+  white-space: nowrap;
+}
+.chunk-btn.active { background: var(--ink); color: var(--card); border-color: transparent; }
+.chunk-count { font-size: 10.5px; opacity: 0.85; margin-left: 3px; }
+.chunk-summary { font-size: 11.5px; font-weight: 700; color: var(--ink-soft); margin-bottom: 8px; }
+.day-card.highlight {
+  outline: 2.5px solid var(--coral-deep); outline-offset: 2px;
+  transition: outline-color 0.4s;
+}
 
 /* 每日卡片 */
 .day-list { display: grid; gap: 10px; }
@@ -495,12 +525,18 @@ textarea.answer-input { resize: vertical; min-height: 78px; }
         <span class="progress-num" id="progressText">已完成 0 / 100 天</span>
       </div>
       <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="day-jump-row">
+        <select id="dayJumpSelect" class="day-jump-select" aria-label="直達某一天"></select>
+        <button id="btnJumpNextTodo" class="btn-jump-todo" type="button">📍 下一個未完成</button>
+      </div>
       <div class="phase-filters" id="phaseFilters">
         <button class="phase-btn active" data-phase="all">全部</button>
         <button class="phase-btn" data-phase="A">A 穩固基礎</button>
         <button class="phase-btn" data-phase="B">B 考場題型</button>
         <button class="phase-btn" data-phase="C">C 全真模擬</button>
       </div>
+      <div class="chunk-filters" id="chunkFilters" aria-label="每 10 天分段切換"></div>
+      <div class="chunk-summary" id="chunkSummary"></div>
       <div class="day-list" id="daysList"></div>
     </div>
   </section>
