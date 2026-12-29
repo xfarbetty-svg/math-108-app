@@ -10,3 +10,5 @@ reports/*.mp4
 __pycache__/
 *.pyc
 node_modules/
+data/cap_100days/official_pdfs/
+

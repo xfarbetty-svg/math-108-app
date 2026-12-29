@@ -1,0 +1,287 @@
+{
+  "schema_version": "1.0",
+  "title": "108課綱國中數學七至九年級預留課綱骨架",
+  "status": "placeholder",
+  "grades": [
+    {
+      "grade": 7,
+      "name": "七年級",
+      "chapters": [
+        {
+          "code": "G7-01",
+          "title": "負數與整數的運算",
+          "topics": [
+            "正負數",
+            "數線",
+            "絕對值",
+            "指數與科學記號"
+          ],
+          "cap_priority": "high_core",
+          "status": "placeholder"
+        },
+        {
+          "code": "G7-02",
+          "title": "分數的運算",
+          "topics": [
+            "因數與倍數",
+            "質因數分解",
+            "HCF/LCM",
+            "分數四則"
+          ],
+          "cap_priority": "high_core",
+          "status": "placeholder"
+        },
+        {
+          "code": "G7-03",
+          "title": "一元一次方程式",
+          "topics": [
+            "符號代表數",
+            "代數式化簡",
+            "列式與應用"
+          ],
+          "cap_priority": "high_core",
+          "status": "placeholder"
+        },
+        {
+          "code": "G7-04",
+          "title": "二元一次聯立方程式",
+          "topics": [
+            "代入消去法",
+            "加減消去法",
+            "應用問題"
+          ],
+          "cap_priority": "high_core",
+          "status": "placeholder"
+        },
+        {
+          "code": "G7-05",
+          "title": "直角坐標平面",
+          "topics": [
+            "象限",
+            "點與座標對應",
+            "圖形繪製"
+          ],
+          "cap_priority": "basic_must",
+          "status": "placeholder"
+        },
+        {
+          "code": "G7-06",
+          "title": "比與比例",
+          "topics": [
+            "比與比值",
+            "比例式",
+            "正比與反比"
+          ],
+          "cap_priority": "high_core",
+          "status": "placeholder"
+        },
+        {
+          "code": "G7-07",
+          "title": "一元一次不等式",
+          "topics": [
+            "性質",
+            "解的圖示",
+            "列式與應用"
+          ],
+          "cap_priority": "basic_must",
+          "status": "placeholder"
+        },
+        {
+          "code": "G7-08",
+          "title": "統計圖表與資料分析",
+          "topics": [
+            "長條圖",
+            "折線圖",
+            "圓餅圖",
+            "次數分配圖"
+          ],
+          "cap_priority": "literacy_must",
+          "status": "placeholder"
+        }
+      ]
+    },
+    {
+      "grade": 8,
+      "name": "八年級",
+      "chapters": [
+        {
+          "code": "G8-01",
+          "title": "乘法公式與多項式",
+          "topics": [
+            "和平方",
+            "差平方",
+            "平方差",
+            "多項式四則"
+          ],
+          "cap_priority": "basic_must",
+          "status": "placeholder"
+        },
+        {
+          "code": "G8-02",
+          "title": "平方根與根式運算",
+          "topics": [
+            "平方根意義",
+            "化簡",
+            "近似值",
+            "畢氏數"
+          ],
+          "cap_priority": "basic_must",
+          "status": "placeholder"
+        },
+        {
+          "code": "G8-03",
+          "title": "因式分解",
+          "topics": [
+            "提公因式",
+            "乘法公式",
+            "十字交乘"
+          ],
+          "cap_priority": "basic_must",
+          "status": "placeholder"
+        },
+        {
+          "code": "G8-04",
+          "title": "一元二次方程式",
+          "topics": [
+            "因式分解",
+            "配方法",
+            "公式解",
+            "應用"
+          ],
+          "cap_priority": "basic_must",
+          "status": "placeholder"
+        },
+        {
+          "code": "G8-05",
+          "title": "數列與級數",
+          "topics": [
+            "等差數列",
+            "等差級數",
+            "等比概念"
+          ],
+          "cap_priority": "basic_must",
+          "status": "placeholder"
+        },
+        {
+          "code": "G8-06",
+          "title": "一次函數與直線圖形",
+          "topics": [
+            "一次函數",
+            "常數函數",
+            "圖形判讀"
+          ],
+          "cap_priority": "basic_must",
+          "status": "placeholder"
+        },
+        {
+          "code": "G8-07",
+          "title": "三角形的基本性質",
+          "topics": [
+            "內外角",
+            "全等 SSS/SAS/ASA/AAS/RHS",
+            "等腰"
+          ],
+          "cap_priority": "high_core",
+          "status": "placeholder"
+        },
+        {
+          "code": "G8-08",
+          "title": "平行與四邊形",
+          "topics": [
+            "平行線",
+            "平行四邊形",
+            "特殊四邊形",
+            "梯形"
+          ],
+          "cap_priority": "high_core",
+          "status": "placeholder"
+        },
+        {
+          "code": "G8-09",
+          "title": "尺規作圖",
+          "topics": [
+            "中垂線",
+            "角平分線",
+            "垂直線",
+            "特定角"
+          ],
+          "cap_priority": "basic_must",
+          "status": "placeholder"
+        }
+      ]
+    },
+    {
+      "grade": 9,
+      "name": "九年級",
+      "chapters": [
+        {
+          "code": "G9-01",
+          "title": "相似形與畢氏定理應用",
+          "topics": [
+            "比例線段",
+            "AA/SAS/SSS",
+            "測高"
+          ],
+          "cap_priority": "advanced",
+          "status": "placeholder"
+        },
+        {
+          "code": "G9-02",
+          "title": "圓的性質",
+          "topics": [
+            "圓心角",
+            "圓周角",
+            "弦心距",
+            "切線"
+          ],
+          "cap_priority": "advanced",
+          "status": "placeholder"
+        },
+        {
+          "code": "G9-03",
+          "title": "三角形的三心",
+          "topics": [
+            "外心",
+            "內心",
+            "重心"
+          ],
+          "cap_priority": "advanced",
+          "status": "placeholder"
+        },
+        {
+          "code": "G9-04",
+          "title": "二次函數",
+          "topics": [
+            "拋物線頂點",
+            "最大值與最小值應用"
+          ],
+          "cap_priority": "advanced",
+          "status": "placeholder"
+        },
+        {
+          "code": "G9-05",
+          "title": "統計進階與機率",
+          "topics": [
+            "百分位數",
+            "盒狀圖",
+            "古典機率"
+          ],
+          "cap_priority": "literacy_must",
+          "status": "placeholder"
+        },
+        {
+          "code": "G9-06",
+          "title": "立體圖形",
+          "topics": [
+            "柱體",
+            "錐體",
+            "球體",
+            "三視圖"
+          ],
+          "cap_priority": "basic_must",
+          "status": "placeholder"
+        }
+      ]
+    }
+  ]
+}

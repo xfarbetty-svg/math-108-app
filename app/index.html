@@ -88,6 +88,22 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   background: linear-gradient(135deg, var(--coral), var(--coral-deep));
   box-shadow: 0 6px 14px rgba(244, 105, 75, 0.3);
 }
+/* 🎯 國中 / 會考專區快捷列（最小侵入，390px 零橫向溢出） */
+.junior-nav { display: flex; gap: 8px; overflow-x: auto; margin-top: 6px; padding-bottom: 2px; scrollbar-width: none; }
+.junior-nav::-webkit-scrollbar { display: none; }
+.junior-btn {
+  flex: 0 0 auto; padding: 6px 13px; border-radius: 999px;
+  background: var(--card); border: 1.5px solid var(--line);
+  font-size: 12px; font-weight: 700; color: var(--ink-soft);
+  white-space: nowrap; text-decoration: none;
+  transition: transform 0.15s, background 0.15s;
+}
+.junior-btn:active { transform: scale(0.95); }
+.junior-btn.primary {
+  color: #fff; border-color: transparent; font-weight: 800;
+  background: linear-gradient(135deg, var(--coral), var(--coral-deep));
+}
+html[data-theme="dark"] .junior-btn.primary { color: #F8FAFC; box-shadow: none; }
 
 /* ☀️/🌙 雙模式切換按鈕（390px  Zero 橫向溢出） */
 .btn-theme {
@@ -492,6 +508,12 @@ html[data-theme="dark"] .btn-draft:hover { background: #283548; }
       </div>
     </div>
     <nav class="grade-nav" id="gradeNav" aria-label="年級導航"></nav>
+    <nav class="junior-nav" aria-label="國中與會考專區快捷入口">
+      <a class="junior-btn primary" href="cap_100days.html">🎯 會考前 100 天</a>
+      <a class="junior-btn" href="cap_100days.html#g7">七年級 (預留)</a>
+      <a class="junior-btn" href="cap_100days.html#g8">八年級 (預留)</a>
+      <a class="junior-btn" href="cap_100days.html#g9">九年級 (預留)</a>
+    </nav>
   </div>
 </header>
 
@@ -561,6 +583,6 @@ html[data-theme="dark"] .btn-draft:hover { background: #283548; }
 </main>
 
 <script src="js/audio_manager.js"></script>
-<script src="shell.js?v=20261128_102730"></script>
+<script src="shell.js?v=20261229_134425"></script>
 </body>
 </html>
