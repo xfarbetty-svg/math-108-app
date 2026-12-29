@@ -20,6 +20,8 @@ const state = {
   phaseFilter: 'all',
   remaining: TOTAL_SECONDS,
   timerId: null,
+  retryVariants: new Map(),
+  retryDegradeReason: '',
 };
 
 function $(id) { return document.getElementById(id); }
@@ -257,6 +259,9 @@ function renderDays() {
         <span class="day-id">${esc(d.id)}</span>
         <span class="pill ${esc(d.phase)}">階段 ${esc(d.phase)}</span>
         <span class="pill">${esc(d.week_label)}</span>
+        ${d.id === 'D-100'
+          ? '<button class="btn-day-start" type="button" data-start-day="D-100">📝 開始練題 →</button>'
+          : '<span class="day-wip">題庫建置中</span>'}
       </div>
       <div class="day-title">${esc(d.focus_title)}</div>
       <div class="code-chips">${chips}</div>
@@ -274,6 +279,14 @@ function renderDays() {
   renderProgressSummary();
 }
 function initChecklist() {
+  $('daysList').addEventListener('click', (ev) => {
+    const btn = ev.target.closest('[data-start-day]');
+    if (!btn) return;
+    activateTab('practice');
+    if (window.location.hash.toLowerCase() !== '#practice') window.location.hash = 'practice';
+    const tabs = document.querySelector('.tabs');
+    if (tabs) tabs.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
   $('phaseFilters').addEventListener('click', (ev) => {
     const btn = ev.target.closest('.phase-btn');
     if (!btn) return;
@@ -360,13 +373,21 @@ function currentQuestion() {
   return p && p.queue.length ? p.queue[p.index] : null;
 }
 function questionNumber(q) {
-  return state.practiceSet.questions.findIndex((x) => x.id === q.id) + 1;
+  const baseId = (q.source_question_id || q.id || '').replace(/-V$/, '');
+  const idx = state.practiceSet.questions.findIndex((x) => x.id === baseId);
+  return idx >= 0 ? idx + 1 : 0;
 }
-function errorTagFor(qid) {
+function errorTagFor(q) {
+  const qid = (q && q.origin_type === 'retry_variant')
+    ? (q.source_question_id || q.id)
+    : (typeof q === 'string' ? q : (q && q.id));
   return state.progress.d100_errors.find((e) => e.question_id === qid) || null;
 }
 function originBadgeHtml(q) {
   if (!q.origin_type || !q.origin_label) return '';
+  if (q.origin_type === 'retry_variant') {
+    return `<span class="pill origin-badge retry">🔁 ${esc(q.origin_label)}</span>`;
+  }
   if (q.origin_type === 'official') {
     const rate = typeof q.pass_rate === 'number'
       ? ` · 通過率 ${Math.round(q.pass_rate * 100)}%` : '';
@@ -376,7 +397,8 @@ function originBadgeHtml(q) {
 }
 function tagQuestion(q, type) {
   const list = state.progress.d100_errors;
-  const idx = list.findIndex((e) => e.question_id === q.id);
+  const qid = q.origin_type === 'retry_variant' ? (q.source_question_id || q.id) : q.id;
+  const idx = list.findIndex((e) => e.question_id === qid);
   const prev = idx >= 0 ? list[idx] : null;
   if (prev && prev.type === type) {
     list.splice(idx, 1);
@@ -385,7 +407,7 @@ function tagQuestion(q, type) {
     if (prev) state.progress.error_counts[prev.type] = Math.max(0, state.progress.error_counts[prev.type] - 1);
     state.progress.error_counts[type] = (state.progress.error_counts[type] || 0) + 1;
     const rec = {
-      question_id: q.id,
+      question_id: qid,
       type,
       selected_index: state.practice.answers[q.id],
       answer_index: q.answer_index,
@@ -415,22 +437,23 @@ function renderSummary() {
   const secLines = [...secMap.entries()].map(([, row]) =>
     `<div class="summary-sec">${esc(row.label)}：答對 ${row.ok} / ${row.total}</div>`).join('');
   const officialQs = p.queue.filter((q) => q.origin_type === 'official');
-  const variantQs = p.queue.filter((q) => q.origin_type === 'variant');
+  const variantQs = p.queue.filter((q) => q.origin_type === 'variant' || q.origin_type === 'retry_variant');
   const originLine = (officialQs.length || variantQs.length)
-    ? `<div class="summary-sec" id="summaryOriginStat">官方真題答對 ${officialQs.filter((q) => p.results[q.id] === 'correct').length} / ${officialQs.length}｜仿真變體答對 ${variantQs.filter((q) => p.results[q.id] === 'correct').length} / ${variantQs.length}</div>`
+    ? `<div class="summary-sec" id="summaryOriginStat">官方真題答對 ${officialQs.filter((q) => p.results[q.id] === 'correct').length} / ${officialQs.length}｜仿真／變形題答對 ${variantQs.filter((q) => p.results[q.id] === 'correct').length} / ${variantQs.length}</div>`
     : '';
   const wrongIds = new Set(p.queue
-    .filter((q) => p.results[q.id] === 'wrong' || errorTagFor(q.id))
-    .map((q) => q.id));
+    .filter((q) => p.results[q.id] === 'wrong' || errorTagFor(q))
+    .map((q) => q.source_question_id || q.id));
   const done = dayRecord('D-100').done === true;
   return `<div class="summary-card" id="practiceSummary">
-    <h3>🎉 ${p.wrongOnly ? '錯題重練小結' : 'D-100 練題小結'}</h3>
+    <h3>🎉 ${p.wrongOnly ? '變形重練小結' : 'D-100 練題小結'}</h3>
     <div class="summary-score">答對 ${correct} / ${p.queue.length}</div>
     ${secLines}
     ${originLine}
     <div class="summary-actions">
-      <button class="btn-ctrl primary" type="button" data-act="retry-wrong"${wrongIds.size ? '' : ' disabled'}>🔁 重練錯題${wrongIds.size ? `（${wrongIds.size} 題）` : ''}</button>
+      <button class="btn-ctrl primary" type="button" data-act="retry-wrong"${wrongIds.size ? '' : ' disabled'}>🔁 錯題變形重練${wrongIds.size ? `（${wrongIds.size} 題）` : ''}</button>
       <button class="btn-ctrl" type="button" data-act="checkin"${done ? ' disabled' : ''}>${done ? '✅ D-100 已打卡' : '✅ 完成 D-100 打卡'}</button>
+      ${p.wrongOnly ? '<button class="btn-ctrl" type="button" data-act="reset-practice">↩ 返回 D-100 原題</button>' : ''}
     </div>
   </div>`;
 }
@@ -442,7 +465,7 @@ function renderPractice() {
   const isChecked = p.checked[q.id] === true;
   const selected = p.answers[q.id];
   const ok = p.results[q.id] === 'correct';
-  const tagged = errorTagFor(q.id);
+  const tagged = errorTagFor(q);
 
   const dots = p.queue.map((item, i) => {
     const cls = ['q-dot'];
@@ -506,8 +529,16 @@ function renderPractice() {
 
 function retryWrongQuestions() {
   const p = state.practice;
-  const wrong = p.queue.filter((q) => p.results[q.id] === 'wrong' || errorTagFor(q.id));
-  p.queue = wrong.length ? wrong : state.practiceSet.questions.slice();
+  const wrong = p.queue.filter((q) => p.results[q.id] === 'wrong' || errorTagFor(q));
+  const sourceQueue = wrong.length ? wrong : state.practiceSet.questions.slice();
+  let degraded = false;
+  p.queue = sourceQueue.map((q) => {
+    if (q.origin_type === 'retry_variant') return q;
+    const variant = state.retryVariants.get(q.id);
+    if (variant) return variant;
+    degraded = true;
+    return q;
+  });
   p.index = 0;
   p.answers = {};
   p.checked = {};
@@ -515,9 +546,10 @@ function retryWrongQuestions() {
   p.clueOpen = false;
   p.showTagPicker = false;
   p.wrongOnly = true;
-  p.notice = wrong.length
-    ? `🔁 重練錯題模式：${wrong.length} 題`
-    : '目前沒有錯題，已切換為重練全部 10 題';
+  const degradeNote = degraded
+    ? ` ⚠ DEGRADED：變形題庫載入失敗（${state.retryDegradeReason || 'unknown'}），部分題目已退回原題`
+    : '';
+  p.notice = `🔁 錯題變形重練：${p.queue.length} 題（同考點換數字／情境，確認不是背答案）${degradeNote}`;
   renderPractice();
 }
 
@@ -581,6 +613,10 @@ function initPractice() {
       case 'retry-wrong':
         retryWrongQuestions();
         break;
+      case 'reset-practice':
+        initPracticeState(state.practiceSet);
+        renderPractice();
+        break;
       case 'checkin':
         dayRecord('D-100').done = true;
         saveProgress();
@@ -623,6 +659,18 @@ async function boot() {
     box.textContent = 'SSOT 資料載入失敗（請透過本機 HTTP 伺服器開啟，勿直接 file:// 開啟）：' + err.message;
     console.error('[cap100]', err);
     return;
+  }
+  try {
+    const vRes = await fetch('../data/cap_100days/sets/d100_retry_variants.json', { cache: 'no-store' });
+    if (!vRes.ok) throw new Error(`HTTP ${vRes.status}`);
+    const vData = await vRes.json();
+    if (!vData || !Array.isArray(vData.variants)) throw new Error('variants 不是陣列');
+    vData.variants.forEach((v) => {
+      if (v && v.source_question_id) state.retryVariants.set(v.source_question_id, v);
+    });
+  } catch (err) {
+    state.retryDegradeReason = err.message;
+    console.warn('[cap100] 變形重練題庫載入失敗，降級為原題重練:', err);
   }
   renderWeakSelectors();
   initChecklist();

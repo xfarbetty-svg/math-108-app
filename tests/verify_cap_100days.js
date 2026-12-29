@@ -198,6 +198,71 @@ check(capJs.includes("fetch('../data/cap_100days/sets/d100_sample.json'"), 'app/
 check(capHtml.includes('data-tab="practice"') && capHtml.includes('id="panelPractice"'), '存在「📝 今日練題」頁籤與面板');
 check(capJs.includes("h === '#practice'") && capJs.includes('btnPracticeJump'), '支援 #practice hash 與頁首按鈕切換');
 check(capJs.includes('originBadgeHtml(q)') && capJs.includes('summaryOriginStat'), '題目頂部顯示來源徽章與小結統計官方／仿真答對數');
+
+/* ---------- T-CAP100-RETRY：D-100 卡片直達 ＋ 錯題變形重練題庫 ---------- */
+const variantRel = 'data/cap_100days/sets/d100_retry_variants.json';
+const rawVariants = fs.readFileSync(path.join(ROOT, variantRel));
+check(!(rawVariants[0] === 0xEF && rawVariants[1] === 0xBB && rawVariants[2] === 0xBF), 'd100_retry_variants.json 為 UTF-8 無 BOM');
+let variantsData;
+try {
+  variantsData = JSON.parse(rawVariants.toString('utf8'));
+  check(true, 'data/cap_100days/sets/d100_retry_variants.json 可解析');
+} catch (err) {
+  fail('d100_retry_variants.json 解析失敗 → ' + err.message);
+}
+check(variantsData.schema_version === '1.0' && variantsData.day_id === 'D-100', '變形題庫 schema_version / day_id 正確');
+const variants = variantsData.variants;
+check(Array.isArray(variants) && variants.length === 10, `variants.length === 10（實際 ${variants ? variants.length : 0}）`);
+
+const sampleById = new Map(qs.map((q) => [q.id, q]));
+const variantDist = { 0: 0, 1: 0, 2: 0, 3: 0 };
+const seenSources = new Set();
+let variantOk = Array.isArray(variants);
+if (variantOk) {
+  variants.forEach((v, idx) => {
+    const expectedSrc = EXPECTED_IDS[idx];
+    const required = ['id', 'source_question_id', 'unit_code', 'section', 'section_label', 'origin_type', 'origin_label', 'pass_rate',
+      'stem', 'clues', 'options', 'answer_index', 'solution_steps', 'tactic_fast', 'verify_check', 'common_trap'];
+    const missing = required.filter((k) => !(k in v));
+    if (missing.length) { variantOk = false; check(false, `變形第 ${idx + 1} 題缺欄位: ${missing.join(',')}`); }
+    if (v.source_question_id !== expectedSrc || seenSources.has(v.source_question_id)) {
+      variantOk = false; check(false, `變形第 ${idx + 1} 題 source_question_id 應為 ${expectedSrc} 且不可重複`);
+    }
+    seenSources.add(v.source_question_id);
+    if (v.id !== `${expectedSrc}-V`) { variantOk = false; check(false, `${v.id} 應為 ${expectedSrc}-V`); }
+    if (v.origin_type !== 'retry_variant' || v.pass_rate !== null) {
+      variantOk = false; check(false, `${v.id} origin_type / pass_rate 不符`);
+    }
+    const orig = sampleById.get(expectedSrc);
+    if (orig && (v.unit_code !== orig.unit_code || v.section !== orig.section)) {
+      variantOk = false; check(false, `${v.id} unit_code / section 與原題不一致`);
+    }
+    if (orig && v.stem === orig.stem) { variantOk = false; check(false, `${v.id} stem 抄襲原題`); }
+    if (!Array.isArray(v.options) || v.options.length !== 4 || new Set(v.options).size !== 4
+      || v.options.some((o) => typeof o !== 'string' || !o.trim())) {
+      variantOk = false; check(false, `${v.id} options 須為 4 個互不重複非空字串`);
+    }
+    if (!Number.isInteger(v.answer_index) || v.answer_index < 0 || v.answer_index > 3) {
+      variantOk = false; check(false, `${v.id} answer_index 無效`);
+    } else {
+      variantDist[v.answer_index]++;
+    }
+    if (!Array.isArray(v.clues) || !v.clues.length || !Array.isArray(v.solution_steps) || !v.solution_steps.length) {
+      variantOk = false; check(false, `${v.id} clues / solution_steps 須為非空陣列`);
+    }
+    ['tactic_fast', 'verify_check', 'common_trap', 'section_label', 'origin_label'].forEach((k) => {
+      if (!v[k] || typeof v[k] !== 'string') { variantOk = false; check(false, `${v.id} 缺 ${k}`); }
+    });
+  });
+}
+check(variantOk && seenSources.size === 10, '10 題變形題依序對應 D100-01..D100-10、考點一致且欄位完整');
+check(Object.values(variantDist).every((n) => n >= 2 && n <= 3),
+  `變形題 answer_index 分布均衡（每索引 2~3 題，實際 ${JSON.stringify(variantDist)}）`);
+check(capJs.includes('d100_retry_variants.json') && capJs.includes('data-start-day') && capJs.includes('錯題變形重練'),
+  'app/js/cap_100days.js 含變形題庫載入、D-100 直達按鈕與錯題變形重練');
+check(capHtml.includes('btn-day-start') && capHtml.includes('day-wip') && capHtml.includes('origin-badge.retry'),
+  'app/cap_100days.html 含直達按鈕／建置中徽章／變形重練徽章樣式');
+
 const indexHtml = fs.readFileSync(path.join(ROOT, 'app/index.html'), 'utf8');
 check(indexHtml.includes('cap_100days.html'), 'app/index.html 含有 cap_100days.html 連結');
 
