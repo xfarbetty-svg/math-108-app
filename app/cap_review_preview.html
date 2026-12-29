@@ -129,6 +129,7 @@
 </head>
 <body>
 <header class="topbar">
+  <a class="pill-btn" href="cap_100days.html#curriculum" style="text-decoration:none;">← 回課綱</a>
   <h1 id="pageTitle">30 分鐘複習卡 · 預覽</h1>
   <button class="pill-btn" id="themeBtn" type="button" aria-label="切換深淺色">🌙</button>
 </header>
@@ -282,7 +283,8 @@
     syncThemeIcon();
   });
 
-  loadUnit("G7-01");
+  const qUnit = new URLSearchParams(location.search).get("unit");
+  loadUnit(["G7-01", "G7-02", "G7-03"].includes(qUnit) ? qUnit : "G7-01");
 </script>
 </body>
 </html>

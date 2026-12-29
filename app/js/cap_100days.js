@@ -364,12 +364,18 @@ const PRIORITY_LABEL = {
   literacy_must: '素養必備',
   advanced: '進階衝刺',
 };
+const REVIEW_READY = new Set(['G7-01', 'G7-02', 'G7-03']);
 function renderCurriculum() {
   $('curriculumList').innerHTML = state.curriculum.grades.map((g) => `
     <div class="grade-block" id="grade-${esc('G' + g.grade)}">
       <h3>${esc(g.name)}（${g.chapters.length} 大章）</h3>
       <div class="chapter-grid">
-        ${g.chapters.map((c) => `
+        ${g.chapters.map((c) => {
+          const ready = REVIEW_READY.has(c.code);
+          const statusHtml = ready
+            ? `<a class="chapter-status" href="cap_review_preview.html?unit=${encodeURIComponent(c.code)}" style="background:var(--coral-deep);color:#fff;border-color:transparent;display:inline-block;text-decoration:none;">📖 30 分鐘複習卡 →</a>`
+            : `<span class="chapter-status">建置中・預留</span>`;
+          return `
           <article class="chapter-card">
             <div class="chapter-top">
               <span class="chapter-code">${esc(c.code)}</span>
@@ -377,8 +383,9 @@ function renderCurriculum() {
             </div>
             <h4>${esc(c.title)}</h4>
             <div class="chapter-topics">${c.topics.map((t) => esc(t)).join(' · ')}</div>
-            <span class="chapter-status">建置中・預留</span>
-          </article>`).join('')}
+            ${statusHtml}
+          </article>`;
+        }).join('')}
       </div>
     </div>`).join('');
 }
