@@ -6,9 +6,21 @@
 
 const PROGRESS_KEY = 'math108_cap100_progress';
 const LAST_SECTION_KEY = 'math108_last_section';
+const RECENT_KEY = 'math108_recent_targets';
 const THEME_KEY = 'math108_theme';
 function saveLastSection(sec) {
   try { localStorage.setItem(LAST_SECTION_KEY, sec); } catch (err) { console.warn('[cap100] section 寫入失敗:', err); }
+}
+function recordRecentTarget(entry) {
+  try {
+    const raw = localStorage.getItem(RECENT_KEY);
+    const list = raw ? JSON.parse(raw) : [];
+    const arr = Array.isArray(list) ? list.filter((x) => x && x.kind !== entry.kind) : [];
+    arr.unshift(Object.assign({}, entry, { ts: Date.now() }));
+    localStorage.setItem(RECENT_KEY, JSON.stringify(arr.slice(0, 3)));
+  } catch (err) {
+    console.warn('[cap100] recent 寫入失敗:', err);
+  }
 }
 const TOTAL_SECONDS = 60 * 60;
 const ERROR_TYPES = ['A', 'B', 'C'];
@@ -65,6 +77,7 @@ function defaultProgress() {
   return {
     weak_units: ['', ''],
     days: {},
+    last_day_id: '',
     d100_errors: [],
     error_counts: { A: 0, B: 0, C: 0 },
     sessions: {},
@@ -80,6 +93,7 @@ function loadProgress() {
         prog = {
           weak_units: Array.isArray(obj.weak_units) ? [obj.weak_units[0] || '', obj.weak_units[1] || ''] : ['', ''],
           days: (obj.days && typeof obj.days === 'object') ? obj.days : {},
+          last_day_id: typeof obj.last_day_id === 'string' ? obj.last_day_id : '',
           d100_errors: Array.isArray(obj.d100_errors) ? obj.d100_errors.filter((e) => e && e.question_id && ERROR_TYPES.includes(e.type)) : [],
           error_counts: (obj.error_counts && typeof obj.error_counts === 'object') ? obj.error_counts : { A: 0, B: 0, C: 0 },
           sessions: (obj.sessions && typeof obj.sessions === 'object') ? obj.sessions : {},
@@ -421,6 +435,53 @@ function jumpToDay(dayId) {
     }
   });
 }
+function resolveNextSequentialDay() {
+  const days = (state.checklist && state.checklist.days) || [];
+  if (!days.length) return { target: null, lastDay: null };
+  const lastId = state.progress.last_day_id;
+  const lastIdx = lastId ? days.findIndex((d) => d.id === lastId) : -1;
+  if (lastIdx >= 0) {
+    const lastDay = days[lastIdx];
+    if (!dayRecord(lastDay.id).done) {
+      return { target: lastDay, lastDay, mode: 'continue' };
+    }
+    const nextAfter = days.slice(lastIdx + 1).find((d) => !dayRecord(d.id).done);
+    if (nextAfter) {
+      return { target: nextAfter, lastDay, mode: 'next' };
+    }
+  }
+  const firstTodo = days.find((d) => !dayRecord(d.id).done) || null;
+  return { target: firstTodo, lastDay: lastIdx >= 0 ? days[lastIdx] : null, mode: 'todo' };
+}
+function chunkKeyForDay(dayId) {
+  const chunks = buildDayChunks('all');
+  const found = chunks.find((c) => c.days.some((d) => d.id === dayId));
+  return found ? found.key : '0';
+}
+function syncCap100Recent() {
+  const info = resolveNextSequentialDay();
+  if (!info.target) return;
+  const ck = chunkKeyForDay(info.target.id);
+  const label = (info.mode === 'next' && info.lastDay)
+    ? `國中100D · 接著做 ${info.target.id}`
+    : `國中100D · 繼續 ${info.target.id}`;
+  const sub = (info.mode === 'next' && info.lastDay)
+    ? `上次完成 ${info.lastDay.id} → 直接跳到 ${info.target.id}`
+    : (info.target.focus_title || '一鍵回到上次檢核區間');
+  recordRecentTarget({
+    kind: 'cap100',
+    label,
+    sub,
+    href: `cap_100days.html#chunk-${ck}`,
+    day_id: info.target.id,
+  });
+}
+function markLastDay(dayId) {
+  if (!dayId) return;
+  state.progress.last_day_id = dayId;
+  saveProgress();
+  if (state.checklist) syncCap100Recent();
+}
 function renderProgressSummary() {
   const days = state.checklist.days;
   const done = days.filter((d) => dayRecord(d.id).done === true).length;
@@ -428,9 +489,21 @@ function renderProgressSummary() {
   $('progressFill').style.width = `${(done / days.length) * 100}%`;
   const nextBtn = $('btnJumpNextTodo');
   if (nextBtn) {
-    const next = days.find((d) => !dayRecord(d.id).done);
-    nextBtn.textContent = next ? `📍 繼續下一個未完成（${next.id}）` : '🎉 100 天全部完成！';
-    nextBtn.disabled = !next;
+    const info = resolveNextSequentialDay();
+    if (!info.target) {
+      nextBtn.textContent = '🎉 100 天全部完成！';
+      nextBtn.disabled = true;
+    } else if (info.mode === 'next' && info.lastDay) {
+      nextBtn.textContent = `▶ 接著做 ${info.target.id}（上次完成 ${info.lastDay.id}）`;
+      nextBtn.disabled = false;
+    } else if (info.mode === 'continue') {
+      nextBtn.textContent = `▶ 繼續 ${info.target.id}（上次停留）`;
+      nextBtn.disabled = false;
+    } else {
+      nextBtn.textContent = `📍 繼續下一個未完成（${info.target.id}）`;
+      nextBtn.disabled = false;
+    }
+    nextBtn.dataset.targetDay = info.target ? info.target.id : '';
   }
 }
 function renderDays() {
@@ -508,10 +581,26 @@ function renderDays() {
 }
 function initChecklist() {
   $('daysList').addEventListener('click', async (ev) => {
+    const reviewLink = ev.target.closest('a[href*="cap_review_preview.html"]');
+    if (reviewLink) {
+      const m = reviewLink.getAttribute('href').match(/unit=([^&]+)/);
+      const code = m ? decodeURIComponent(m[1]) : '';
+      if (code) {
+        recordRecentTarget({
+          kind: 'junior_unit',
+          label: `複習卡 · ${code}`,
+          sub: '一鍵回到上次觀看的國中章節複習卡',
+          href: reviewLink.getAttribute('href'),
+          unit_code: code,
+        });
+      }
+      return;
+    }
     const btn = ev.target.closest('[data-start-day]');
     if (!btn) return;
     const dayId = btn.dataset.startDay;
     if (!READY_DAYS[dayId]) return;
+    markLastDay(dayId);
     try {
       await selectPracticeDay(dayId);
     } catch (err) {
@@ -555,16 +644,19 @@ function initChecklist() {
   const jumpTodo = $('btnJumpNextTodo');
   if (jumpTodo) {
     jumpTodo.addEventListener('click', () => {
-      const next = state.checklist.days.find((d) => !dayRecord(d.id).done);
-      if (next) jumpToDay(next.id);
+      const targetId = jumpTodo.dataset.targetDay;
+      const info = resolveNextSequentialDay();
+      const id = targetId || (info.target && info.target.id);
+      if (id) jumpToDay(id);
     });
   }
   $('daysList').addEventListener('change', (ev) => {
     const el = ev.target;
     if (el.matches('input[data-check]')) {
-      const rec = dayRecord(el.dataset.check);
+      const dayId = el.dataset.check;
+      const rec = dayRecord(dayId);
       rec.done = el.checked;
-      saveProgress();
+      markLastDay(dayId);
       renderDays();
     } else if (el.matches('input[data-err]')) {
       const rec = dayRecord(el.dataset.err);
@@ -1154,7 +1246,7 @@ function initPractice() {
         break;
       case 'checkin':
         dayRecord(state.activeDay).done = true;
-        saveProgress();
+        markLastDay(state.activeDay);
         renderDays();
         renderPractice();
         break;
@@ -1246,6 +1338,24 @@ async function boot() {
   } catch (err) {
     state.retryDegradeReason = err.message;
     console.warn('[cap100] 變形重練題庫載入失敗，降級為原題重練:', err);
+  }
+  const curBox = $('curriculumList');
+  if (curBox) {
+    curBox.addEventListener('click', (ev) => {
+      const a = ev.target.closest('a[href*="cap_review_preview.html"]');
+      if (!a) return;
+      const m = a.getAttribute('href').match(/unit=([^&]+)/);
+      const code = m ? decodeURIComponent(m[1]) : '';
+      if (code) {
+        recordRecentTarget({
+          kind: 'junior_unit',
+          label: `複習卡 · ${code}`,
+          sub: '一鍵回到上次觀看的國中章節複習卡',
+          href: a.getAttribute('href'),
+          unit_code: code,
+        });
+      }
+    });
   }
   initChecklist();
   renderDays();

@@ -22,12 +22,27 @@ const views = ["homeHubView", "gradeView", "stageView", "resultView"];
 
 /* ---------- 記住最後位置（跨國小 / 國中100D / G7–G9） ---------- */
 const LAST_SECTION_KEY = "math108_last_section";
+const RECENT_KEY = "math108_recent_targets";
 const JUNIOR_SECTION_URL = {
   cap100: "cap_100days.html",
   g7: "cap_100days.html#g7",
   g8: "cap_100days.html#g8",
   g9: "cap_100days.html#g9"
 };
+function readRecentTargets() {
+  try {
+    const raw = localStorage.getItem(RECENT_KEY);
+    const list = raw ? JSON.parse(raw) : [];
+    return Array.isArray(list) ? list.filter((x) => x && x.label && x.href).slice(0, 3) : [];
+  } catch (e) { return []; }
+}
+function recordRecentTarget(entry) {
+  try {
+    const list = readRecentTargets().filter((x) => x.kind !== entry.kind);
+    list.unshift(Object.assign({}, entry, { ts: Date.now() }));
+    localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, 3)));
+  } catch (e) {}
+}
 function saveLastSection(sec) {
   try { localStorage.setItem(LAST_SECTION_KEY, sec); } catch (e) {}
 }
@@ -177,11 +192,29 @@ function showView(name) {
   window.scrollTo({ top: 0 });
 }
 
-/* ---------- 總首頁（乾淨學段與年級入口） ---------- */
+/* ---------- 總首頁（乾淨學段與年級入口＋最近 3 筆快捷鍵） ---------- */
 function renderHomeHub() {
   showView("homeHubView");
   const hub = $("homeHubView");
   if (!hub || !state.curriculum) return;
+  const recent = readRecentTargets();
+  const recentHtml = recent.length ? `
+    <div class="hub-section hub-recent-section">
+      <div class="hub-sec-head">
+        <h2>⚡ 一鍵續練（最近使用）</h2>
+        <span>點一下直接回到上次</span>
+      </div>
+      <div class="hub-recent-list">
+        ${recent.map((r, i) => `
+          <button class="hub-recent-btn" type="button" data-recent-idx="${i}">
+            <div class="hub-recent-text">
+              <div class="hub-recent-title">${r.label}</div>
+              <div class="hub-recent-sub">${r.sub || ""}</div>
+            </div>
+            <span class="hub-recent-arrow">→</span>
+          </button>`).join("")}
+      </div>
+    </div>` : "";
   const gradeButtons = state.curriculum.grades.map((g) => {
     const total = g.units.length;
     const ready = g.units.filter((u) => u.status === "ready").length;
@@ -191,7 +224,7 @@ function renderHomeHub() {
       <span class="hub-grade-sub">${sub}</span>
     </button>`;
   }).join("");
-  hub.innerHTML = `
+  hub.innerHTML = `${recentHtml}
     <div class="hub-section">
       <div class="hub-sec-head">
         <h2>📚 國小數學（G1–G6）</h2>
@@ -218,11 +251,40 @@ function renderHomeHub() {
       </div>
     </div>
   `;
+  hub.querySelectorAll("[data-recent-idx]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const r = recent[Number(btn.dataset.recentIdx)];
+      if (!r) return;
+      if (r.kind === "elementary" && r.grade) {
+        state.grade = Number(r.grade);
+        saveLastSection("elementary");
+        saveLastPosition(state.grade, r.unitCode || null, 0);
+        renderNav();
+        if (r.unitCode) {
+          openUnit(r.unitCode, 0);
+        } else {
+          renderGrade();
+        }
+      } else {
+        saveLastSection(r.kind === "junior_unit" ? "g7" : "cap100");
+        window.location.href = r.href;
+      }
+    });
+  });
   hub.querySelectorAll("[data-hub-grade]").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.grade = Number(btn.dataset.hubGrade);
       saveLastSection("elementary");
       saveLastPosition(state.grade, null, 0);
+      const g = state.curriculum.grades.find((x) => x.grade === state.grade);
+      recordRecentTarget({
+        kind: "elementary",
+        label: `國小 · ${g ? g.name : state.grade + "年級"}`,
+        sub: "一鍵回到上次瀏覽的國小年級",
+        grade: state.grade,
+        unitCode: null,
+        href: "#elementary",
+      });
       renderNav();
       renderGrade();
     });
@@ -367,6 +429,15 @@ async function openUnit(code, initialQIndex = 0) {
   state.qIndex = (initialQIndex >= 0 && initialQIndex <= maxIdx) ? initialQIndex : 0;
   state.visited.clear();
   saveLastPosition(state.grade, code, state.qIndex);
+  const gObj = state.curriculum && state.curriculum.grades.find((x) => x.grade === state.grade);
+  recordRecentTarget({
+    kind: "elementary",
+    label: `${gObj ? gObj.name : state.grade + "年級"} · ${code}`,
+    sub: state.unit && state.unit.title ? state.unit.title : "一鍵回到上次練習的國小單元",
+    grade: state.grade,
+    unitCode: code,
+    href: "#elementary",
+  });
   markActiveUnit(code);
   renderStage();
 }
