@@ -1,0 +1,190 @@
+{
+  "schema_version": "2.0",
+  "day_id": "D-99",
+  "phase": "A",
+  "title": "D-99 六大題型示範（每一題型各 1 題）",
+  "source": "原創結構變體與錯題改編示範題包（非官方試題，無年度標示）",
+  "questions": [
+    {
+      "id": "D099-01",
+      "question_type": "mcq",
+      "origin_type": "variant",
+      "origin_label": "結構變體・加減消去法改編",
+      "pass_rate": null,
+      "section": "warmup",
+      "section_label": "六大題型示範・單選題",
+      "unit_code": "G7-04",
+      "stem": "解二元一次聯立方程式 3x + 2y = 16、x − 2y = 0，則 x + y 之值為何？",
+      "clues": [
+        "兩式 y 的係數分別是 +2 與 −2，直接相加可消去 y",
+        "題目問的是 x + y，不是單獨的 x"
+      ],
+      "options": ["4", "5", "6", "8"],
+      "answer_index": 2,
+      "solution_steps": [
+        "兩式相加：(3x + 2y) + (x − 2y) = 16 + 0，化簡得 4x = 16，所以 x = 4",
+        "代回 x − 2y = 0：4 − 2y = 0，得 2y = 4，所以 y = 2",
+        "因此 x + y = 4 + 2 = 6"
+      ],
+      "tactic_fast": "看到 +2y 與 −2y 互為相反數，直接兩式相加：4x = 16 → x = 4；再快速代回得 y = 2，不必用代入法慢慢換。",
+      "verify_check": "把 x = 4、y = 2 代回兩式：3(4) + 2(2) = 12 + 4 = 16，4 − 2(2) = 0，兩式皆成立。",
+      "common_trap": "只算出 x = 4 就急著選答案（選項 A），忘了題目要的是 x + y；或移項時把 y 算成 −2。"
+    },
+    {
+      "id": "D099-02",
+      "question_type": "fill",
+      "origin_type": "variant",
+      "origin_label": "結構變體・分數四則改編",
+      "pass_rate": null,
+      "section": "warmup",
+      "section_label": "六大題型示範・填空題",
+      "unit_code": "G7-02",
+      "stem": "計算 2/3 − (−1/6) × 4 的值，請以最簡分數或帶分數作答。",
+      "clues": [
+        "先乘除、後加減：先算 (−1/6) × 4",
+        "減去一個負數等於加上它的相反數"
+      ],
+      "accepted_answers": ["4/3", "1又1/3", "8/6"],
+      "answer_hint": "請輸入最簡分數（如 4/3）或帶分數（如 1又1/3）",
+      "solution_steps": [
+        "先算乘法：(−1/6) × 4 = −4/6 = −2/3",
+        "再算減法：2/3 − (−2/3) = 2/3 + 2/3 = 4/3",
+        "4/3 已是最簡分數，也可寫成帶分數 1又1/3"
+      ],
+      "tactic_fast": "先把 (−1/6) × 4 看成 −(4/6) = −2/3，再套「減負等於加正」，瞬間變成 2/3 + 2/3 = 4/3。",
+      "verify_check": "用等價寫法反查：4/3 = 8/6 = 1又1/3；且 2/3 − (−2/3) = 2/3 + 2/3 = 4/3，符號一致。",
+      "common_trap": "把「減負數」誤算成「減正數」，得到 2/3 − 2/3 = 0；或先算 2/3 − (−1/6) 而違反先乘除後加減。"
+    },
+    {
+      "id": "D099-03",
+      "question_type": "error_spot",
+      "origin_type": "variant",
+      "origin_label": "錯題改編・一元一次方程式移項",
+      "pass_rate": null,
+      "section": "weak",
+      "section_label": "六大題型示範・糾錯判斷",
+      "unit_code": "G7-03",
+      "stem": "小杰在解方程式 2(x − 3) = 3x + 4 時，寫出下列四個步驟。請問他從哪一步開始出錯？",
+      "clues": [
+        "逐步檢查「去括號」與「移項」時的每一個正負號",
+        "常數項 −6 搬到等號右邊時，必須變號"
+      ],
+      "shown_steps": [
+        "展開左邊：2x − 6 = 3x + 4",
+        "移項：2x − 3x = 4 − 6",
+        "合併同類項：−x = −2",
+        "兩邊同乘 −1：x = 2"
+      ],
+      "wrong_step_index": 1,
+      "fix_explanation": "第 2 步開始出錯：左邊的 −6 搬到等號右邊要變號成 +6，正確應為 2x − 3x = 4 + 6 = 10，接著 −x = 10，所以 x = −10。後面兩步只是沿著錯誤繼續推算。",
+      "solution_steps": [
+        "第 1 步去括號：2(x − 3) = 2x − 6，與 3x + 4 相等，這一步正確",
+        "第 2 步移項：2x − 3x = 4 + 6（不是 4 − 6），可見錯誤從第 2 步開始",
+        "續解：−x = 10，故正解為 x = −10"
+      ],
+      "tactic_fast": "糾錯題別急著重算全部，先盯「括號前負號」與「移項變號」兩個高頻錯點，通常一步就能抓到。",
+      "verify_check": "把正解 x = −10 代回原式：左邊 2(−10 − 3) = 2(−13) = −26，右邊 3(−10) + 4 = −30 + 4 = −26，左右相等。",
+      "common_trap": "誤以為第 3、4 步算錯而選後面的步驟；糾錯題要找的是「第一個」開始出錯的步驟。"
+    },
+    {
+      "id": "D099-04",
+      "question_type": "visual_mcq",
+      "origin_type": "variant",
+      "origin_label": "圖表變體・直線斜率改編",
+      "pass_rate": null,
+      "section": "weak",
+      "section_label": "六大題型示範・看圖選擇",
+      "unit_code": "G8-06",
+      "stem": "如圖，直線 L 通過坐標平面上的 A(0, 2) 與 B(2, 6)，請問直線 L 的斜率為何？",
+      "clues": [
+        "斜率 = (y 的變化量) ÷ (x 的變化量)",
+        "從 A 到 B，x 增加 2、y 增加 4"
+      ],
+      "svg_markup": "<svg viewBox=\"0 0 320 210\" role=\"img\" aria-label=\"坐標平面上的直線 L 通過 A(0,2) 與 B(2,6)\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"210\" rx=\"10\" fill=\"var(--bg-elevated)\"/><g stroke=\"var(--border-color)\" stroke-width=\"1\"><line x1=\"60\" y1=\"35\" x2=\"60\" y2=\"185\"/><line x1=\"120\" y1=\"35\" x2=\"120\" y2=\"185\"/><line x1=\"180\" y1=\"35\" x2=\"180\" y2=\"185\"/><line x1=\"240\" y1=\"35\" x2=\"240\" y2=\"185\"/><line x1=\"30\" y1=\"155\" x2=\"290\" y2=\"155\"/><line x1=\"30\" y1=\"115\" x2=\"290\" y2=\"115\"/><line x1=\"30\" y1=\"75\" x2=\"290\" y2=\"75\"/><line x1=\"30\" y1=\"35\" x2=\"290\" y2=\"35\"/></g><g stroke=\"var(--svg-stroke)\" stroke-width=\"2\"><line x1=\"25\" y1=\"155\" x2=\"295\" y2=\"155\"/><line x1=\"60\" y1=\"190\" x2=\"60\" y2=\"20\"/></g><polygon points=\"295,155 287,151 287,159\" fill=\"var(--svg-stroke)\"/><polygon points=\"60,20 56,28 64,28\" fill=\"var(--svg-stroke)\"/><text x=\"298\" y=\"172\" font-size=\"12\" fill=\"var(--text-primary)\">x</text><text x=\"40\" y=\"24\" font-size=\"12\" fill=\"var(--text-primary)\">y</text><text x=\"42\" y=\"172\" font-size=\"11\" fill=\"var(--text-secondary)\">O</text><text x=\"115\" y=\"173\" font-size=\"11\" fill=\"var(--text-secondary)\">1</text><text x=\"175\" y=\"173\" font-size=\"11\" fill=\"var(--text-secondary)\">2</text><text x=\"42\" y=\"119\" font-size=\"11\" fill=\"var(--text-secondary)\">2</text><text x=\"42\" y=\"79\" font-size=\"11\" fill=\"var(--text-secondary)\">4</text><text x=\"42\" y=\"39\" font-size=\"11\" fill=\"var(--text-secondary)\">6</text><line x1=\"30\" y1=\"135\" x2=\"225\" y2=\"5\" stroke=\"var(--accent-primary)\" stroke-width=\"3\"/><circle cx=\"60\" cy=\"115\" r=\"5\" fill=\"var(--accent-primary)\"/><circle cx=\"180\" cy=\"35\" r=\"5\" fill=\"var(--accent-primary)\"/><text x=\"70\" y=\"110\" font-size=\"12\" font-weight=\"bold\" fill=\"var(--text-primary)\">A(0, 2)</text><text x=\"188\" y=\"30\" font-size=\"12\" font-weight=\"bold\" fill=\"var(--text-primary)\">B(2, 6)</text><text x=\"232\" y=\"20\" font-size=\"12\" font-weight=\"bold\" fill=\"var(--accent-primary)\">L</text></svg>",
+      "options": ["1/2", "1", "2", "4"],
+      "answer_index": 2,
+      "solution_steps": [
+        "由圖讀出兩點坐標：A(0, 2)、B(2, 6)",
+        "代入斜率公式：m = (6 − 2) ÷ (2 − 0) = 4 ÷ 2 = 2",
+        "所以直線 L 的斜率為 2，對應選項 C"
+      ],
+      "tactic_fast": "看圖直接數格子：往右 2 格、往上 4 格，斜率 = 上 4 / 右 2 = 2，不用代公式也行。",
+      "verify_check": "斜截式 y = 2x + 2：代 x = 0 得 y = 2（A 點），代 x = 2 得 y = 6（B 點），兩點皆在直線上。",
+      "common_trap": "把分子分母倒過來算成 2/4 = 1/2（選項 A），或只取 y 的變化量 4 當斜率（選項 D）。"
+    },
+    {
+      "id": "D099-05",
+      "question_type": "non_choice",
+      "origin_type": "variant",
+      "origin_label": "非選仿真・二次函數自評改編",
+      "pass_rate": null,
+      "section": "sprint",
+      "section_label": "六大題型示範・非選擇題",
+      "unit_code": "G9-04",
+      "stem": "已知二次函數 y = x² − 4x + 3。請找出它的頂點座標與兩根，並寫出你的解題理由。",
+      "clues": [
+        "配方：x² − 4x + 3 = (x − 2)² − 1",
+        "令 y = 0，可用 (x − 1)(x − 3) = 0 因式分解"
+      ],
+      "sub_prompts": [
+        "步驟一：將 x² − 4x + 3 配成 (x − h)² + k，寫出頂點 (h, k)",
+        "步驟二：令 y = 0 並因式分解，寫出兩個根",
+        "步驟三：用一句話說明開口方向，以及頂點與兩根的位置關係"
+      ],
+      "rubric": [
+        { "score": 0, "desc": "未作答，或頂點與兩根皆錯誤" },
+        { "score": 1, "desc": "只答對頂點或只答對其中一根，且未說明配方或因式分解" },
+        { "score": 2, "desc": "頂點 (2, −1) 與兩根 1、3 皆正確，但說明不完整" },
+        { "score": 3, "desc": "頂點 (2, −1)、兩根 1、3 全對，且清楚寫出配方 (x − 2)² − 1 與因式分解 (x − 1)(x − 3)" }
+      ],
+      "solution_steps": [
+        "配方：y = x² − 4x + 3 = (x² − 4x + 4) − 4 + 3 = (x − 2)² − 1，故頂點為 (2, −1)",
+        "令 y = 0：x² − 4x + 3 = (x − 1)(x − 3) = 0，故兩根為 x = 1 與 x = 3",
+        "因 x² 係數為正，拋物線開口向上，頂點 (2, −1) 是最低點，且對稱軸 x = 2 恰在兩根 1 與 3 的正中間"
+      ],
+      "tactic_fast": "看到 x² − 4x 直接配 (x − 2)² 再減 1；檢查兩根時用「根和 = 4、根積 = 3」秒驗 1 與 3。",
+      "verify_check": "代 x = 1：1 − 4 + 3 = 0；代 x = 3：9 − 12 + 3 = 0；代頂點 x = 2：4 − 8 + 3 = −1，三值全對。",
+      "common_trap": "配方時忘記把加上的 4 再減掉，誤寫成 (x − 2)² + 3；或把頂點寫成 (−2, −1)。"
+    },
+    {
+      "id": "D099-06",
+      "question_type": "group",
+      "origin_type": "variant",
+      "origin_label": "素養題組變體・機率改編",
+      "pass_rate": null,
+      "section": "sprint",
+      "section_label": "六大題型示範・素養題組",
+      "unit_code": "G9-05",
+      "stem": "一個袋子裡有 3 顆紅球、2 顆藍球、5 顆白球，共 10 顆球，每顆球被抽到的機會相等。請依此情境回答下列兩小題：",
+      "clues": [
+        "總球數為 3 + 2 + 5 = 10 顆",
+        "第二小題是「不放回」抽球，第二次的母數會少 1"
+      ],
+      "svg_markup": "<svg viewBox=\"0 0 320 66\" role=\"img\" aria-label=\"袋中有 3 顆紅球、2 顆藍球、5 顆白球\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"66\" rx=\"10\" fill=\"var(--bg-elevated)\"/><circle cx=\"28\" cy=\"28\" r=\"11\" fill=\"var(--accent-primary)\"/><circle cx=\"54\" cy=\"28\" r=\"11\" fill=\"var(--accent-primary)\"/><circle cx=\"80\" cy=\"28\" r=\"11\" fill=\"var(--accent-primary)\"/><circle cx=\"114\" cy=\"28\" r=\"11\" fill=\"var(--accent-sky)\"/><circle cx=\"140\" cy=\"28\" r=\"11\" fill=\"var(--accent-sky)\"/><circle cx=\"174\" cy=\"28\" r=\"11\" fill=\"var(--bg-card)\" stroke=\"var(--svg-stroke)\" stroke-width=\"2\"/><circle cx=\"200\" cy=\"28\" r=\"11\" fill=\"var(--bg-card)\" stroke=\"var(--svg-stroke)\" stroke-width=\"2\"/><circle cx=\"226\" cy=\"28\" r=\"11\" fill=\"var(--bg-card)\" stroke=\"var(--svg-stroke)\" stroke-width=\"2\"/><circle cx=\"252\" cy=\"28\" r=\"11\" fill=\"var(--bg-card)\" stroke=\"var(--svg-stroke)\" stroke-width=\"2\"/><circle cx=\"278\" cy=\"28\" r=\"11\" fill=\"var(--bg-card)\" stroke=\"var(--svg-stroke)\" stroke-width=\"2\"/><text x=\"30\" y=\"57\" font-size=\"10\" fill=\"var(--text-secondary)\">紅 3</text><text x=\"112\" y=\"57\" font-size=\"10\" fill=\"var(--text-secondary)\">藍 2</text><text x=\"218\" y=\"57\" font-size=\"10\" fill=\"var(--text-secondary)\">白 5</text></svg>",
+      "sub_questions": [
+        {
+          "id": "D099-06-A",
+          "question_type": "mcq",
+          "stem": "抽出一球，抽到藍球的機率為何？",
+          "options": ["1/10", "1/5", "3/10", "1/2"],
+          "answer_index": 1
+        },
+        {
+          "id": "D099-06-B",
+          "question_type": "fill",
+          "stem": "接著再抽一球（不放回），兩球皆為紅球的機率為何？請以最簡分數作答。",
+          "accepted_answers": ["1/15", "6/90"],
+          "answer_hint": "請輸入最簡分數（如 1/15）"
+        }
+      ],
+      "solution_steps": [
+        "小題一：藍球共 2 顆、總數 10 顆，機率 = 2/10 = 1/5，選 B",
+        "小題二：不放回連抽兩紅，第一球機率 3/10，第二球機率 2/9，相乘得 (3 × 2) ÷ (10 × 9) = 6/90 = 1/15",
+        "兩小題各自獨立批改：小題一選 B、小題二填 1/15"
+      ],
+      "tactic_fast": "不放回機率直接寫成「連乘分數」：第一球紅 3/10，第二球剩 2 紅／9 球，故 (3 × 2) ÷ (10 × 9) = 6/90 = 1/15。",
+      "verify_check": "用組合數驗算小題二：C(3,2) ÷ C(10,2) = 3 ÷ 45 = 1/15，與連乘結果一致；小題一 2/10 = 1/5 亦無誤。",
+      "common_trap": "第二小題誤當「放回」而算成 (3/10)² = 9/100；或小題一把紅球 3 顆當成藍球而選 3/10。"
+    }
+  ]
+}

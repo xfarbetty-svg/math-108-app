@@ -10,12 +10,28 @@ const TOTAL_SECONDS = 60 * 60;
 const ERROR_TYPES = ['A', 'B', 'C'];
 const ERROR_LABELS = { A: '觀念', B: '看錯', C: '粗心' };
 const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
+/* 後續 Batch 1–10 只要往 READY_DAYS 新增 day_id → 題包路徑即可無縫載入 */
+const READY_DAYS = {
+  'D-100': '../data/cap_100days/sets/d100_sample.json',
+  'D-99': '../data/cap_100days/sets/d099_multitype_demo.json',
+};
+const Q_TYPES = ['mcq', 'fill', 'error_spot', 'visual_mcq', 'non_choice', 'group'];
+const TYPE_LABELS = {
+  mcq: '單選題',
+  fill: '填空／簡答',
+  error_spot: '糾錯判斷',
+  visual_mcq: '看圖選擇',
+  non_choice: '非選擇／計算說明',
+  group: '素養題組',
+};
 
 const state = {
   curriculum: null,
   checklist: null,
   practiceSet: null,
   practice: null,
+  activeDay: 'D-100',
+  readySets: new Map(),
   progress: loadProgress(),
   phaseFilter: 'all',
   remaining: TOTAL_SECONDS,
@@ -259,8 +275,8 @@ function renderDays() {
         <span class="day-id">${esc(d.id)}</span>
         <span class="pill ${esc(d.phase)}">階段 ${esc(d.phase)}</span>
         <span class="pill">${esc(d.week_label)}</span>
-        ${d.id === 'D-100'
-          ? '<button class="btn-day-start" type="button" data-start-day="D-100">📝 開始練題 →</button>'
+        ${READY_DAYS[d.id]
+          ? `<button class="btn-day-start" type="button" data-start-day="${esc(d.id)}">📝 開始練題 →</button>`
           : '<span class="day-wip">題庫建置中</span>'}
       </div>
       <div class="day-title">${esc(d.focus_title)}</div>
@@ -279,13 +295,19 @@ function renderDays() {
   renderProgressSummary();
 }
 function initChecklist() {
-  $('daysList').addEventListener('click', (ev) => {
+  $('daysList').addEventListener('click', async (ev) => {
     const btn = ev.target.closest('[data-start-day]');
     if (!btn) return;
-    activateTab('practice');
-    if (window.location.hash.toLowerCase() !== '#practice') window.location.hash = 'practice';
-    const tabs = document.querySelector('.tabs');
-    if (tabs) tabs.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const dayId = btn.dataset.startDay;
+    if (!READY_DAYS[dayId]) return;
+    try {
+      await selectPracticeDay(dayId);
+    } catch (err) {
+      const box = $('loadError');
+      box.hidden = false;
+      box.textContent = `${dayId} 題包載入失敗：${err.message}`;
+      console.error('[cap100]', err);
+    }
   });
   $('phaseFilters').addEventListener('click', (ev) => {
     const btn = ev.target.closest('.phase-btn');
@@ -353,7 +375,46 @@ function renderCurriculum() {
     </div>`).join('');
 }
 
-/* ---------- D-100 今日練題（MVP 3：單題互動 × 四合一解析 × 錯題分類） ---------- */
+/* ---------- 今日練題（Schema 2.0：6 大題型 × 四合一解析 × 錯題分類） ---------- */
+async function loadDaySet(dayId) {
+  const url = READY_DAYS[dayId];
+  if (!url) throw new Error(`未註冊的日期題包：${dayId}`);
+  if (state.readySets.has(dayId)) return state.readySets.get(dayId);
+  const res = await fetch(url, { cache: 'no-store' });
+  if (!res.ok) throw new Error(`${dayId} HTTP ${res.status}`);
+  const set = await res.json();
+  if (!set || !Array.isArray(set.questions) || !set.questions.length) {
+    throw new Error(`${dayId} 題包格式不正確`);
+  }
+  state.readySets.set(dayId, set);
+  return set;
+}
+async function selectPracticeDay(dayId) {
+  const set = await loadDaySet(dayId);
+  state.activeDay = dayId;
+  initPracticeState(set);
+  updatePracticeHeader();
+  renderReadyDaySwitcher();
+  renderPractice();
+  activateTab('practice');
+  if (window.location.hash.toLowerCase() !== '#practice') window.location.hash = 'practice';
+  const tabs = document.querySelector('.tabs');
+  if (tabs) tabs.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function updatePracticeHeader() {
+  const label = $('practiceDayLabel');
+  if (label) label.textContent = state.activeDay;
+  const note = $('practiceSourceNote');
+  if (note && state.practiceSet) note.textContent = state.practiceSet.source || '';
+}
+function renderReadyDaySwitcher() {
+  const box = $('readyDaySwitcher');
+  if (!box) return;
+  box.innerHTML = '<span class="day-switcher-label">已上線題包：</span>' +
+    Object.keys(READY_DAYS).map((id) =>
+      `<button class="day-switch-btn${id === state.activeDay ? ' active' : ''}" type="button" data-switch-day="${esc(id)}">${esc(id)}</button>`
+    ).join('');
+}
 function initPracticeState(set) {
   state.practiceSet = set;
   state.practice = {
@@ -371,6 +432,97 @@ function initPracticeState(set) {
 function currentQuestion() {
   const p = state.practice;
   return p && p.queue.length ? p.queue[p.index] : null;
+}
+function qType(q) { return (q && q.question_type) || 'mcq'; }
+function safeSvgMarkup(svg) {
+  return String(svg || '')
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
+    .replace(/<foreignObject\b[^>]*>[\s\S]*?<\/foreignObject>/gi, '')
+    .replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+    .replace(/(?:https?:)?\/\/[^\s"'<>]+/gi, '');
+}
+function svgFigureHtml(markup) {
+  return markup ? `<div class="svg-figure" aria-label="題目附圖">${safeSvgMarkup(markup)}</div>` : '';
+}
+function normalizeAnswer(s) {
+  return String(s == null ? '' : s)
+    .trim()
+    .replace(/[\uFF01-\uFF5E]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+    .replace(/[\u3000\s]+/g, '')
+    .replace(/[−–—﹣﹘]/g, '-')
+    .toLowerCase();
+}
+function numericValue(s) {
+  const t = normalizeAnswer(s);
+  if (/^[+-]?\d+(\.\d+)?$/.test(t)) return Number(t);
+  if (/^[+-]?\d+\/\d+$/.test(t)) {
+    const [a, b] = t.split('/');
+    return Number(b) === 0 ? null : Number(a) / Number(b);
+  }
+  const mixed = t.match(/^([+-]?\d+)又(\d+)\/(\d+)$/);
+  if (mixed) {
+    const den = Number(mixed[3]);
+    return den === 0 ? null : Number(mixed[1]) + Number(mixed[2]) / den;
+  }
+  return null;
+}
+function answerMatches(user, accepted) {
+  const a = normalizeAnswer(user);
+  const b = normalizeAnswer(accepted);
+  if (!a || !b) return false;
+  if (a === b) return true;
+  const na = numericValue(a);
+  const nb = numericValue(b);
+  return na !== null && nb !== null && Number.isFinite(na) && Number.isFinite(nb) && Math.abs(na - nb) < 1e-9;
+}
+function subHasAnswer(qType, ans) {
+  return qType === 'fill' ? (typeof ans === 'string' && ans.trim() !== '') : Number.isInteger(ans);
+}
+function subIsCorrect(sq, ans) {
+  if (qType(sq) === 'fill') {
+    return Array.isArray(sq.accepted_answers) && sq.accepted_answers.some((a) => answerMatches(ans, a));
+  }
+  return ans === sq.answer_index;
+}
+function hasAnswer(q) {
+  const v = state.practice.answers[q.id];
+  switch (qType(q)) {
+    case 'mcq':
+    case 'visual_mcq':
+    case 'error_spot': return Number.isInteger(v);
+    case 'fill': return typeof v === 'string' && v.trim() !== '';
+    case 'non_choice': return !!(v && Number.isInteger(v.selfScore));
+    case 'group': return !!(v && Array.isArray(q.sub_questions)
+      && q.sub_questions.every((sq) => subHasAnswer(qType(sq), v[sq.id])));
+    default: return v !== undefined;
+  }
+}
+function judgeQuestion(q, ans) {
+  switch (qType(q)) {
+    case 'mcq':
+    case 'visual_mcq': return ans === q.answer_index ? 'correct' : 'wrong';
+    case 'fill': return (Array.isArray(q.accepted_answers)
+      && q.accepted_answers.some((a) => answerMatches(ans, a))) ? 'correct' : 'wrong';
+    case 'error_spot': return ans === q.wrong_step_index ? 'correct' : 'wrong';
+    case 'non_choice': return ans && ans.selfScore >= 2 ? 'correct' : 'wrong';
+    case 'group': return (Array.isArray(q.sub_questions)
+      && q.sub_questions.every((sq) => subIsCorrect(sq, ans && ans[sq.id]))) ? 'correct' : 'wrong';
+    default: return 'wrong';
+  }
+}
+function correctAnswerText(q, ans) {
+  switch (qType(q)) {
+    case 'mcq':
+    case 'visual_mcq': return `${OPTION_LETTERS[q.answer_index]}. ${q.options[q.answer_index]}`;
+    case 'fill': return (q.accepted_answers || []).join(' 或 ');
+    case 'error_spot': return `第 ${q.wrong_step_index + 1} 步`;
+    case 'non_choice': return `自評 ${ans && ans.selfScore} / 3 分（請對照下方 0／1／2／3 分評分規準）`;
+    case 'group': return (q.sub_questions || []).map((sq, i) =>
+      `小題 ${i + 1}：${qType(sq) === 'fill'
+        ? (sq.accepted_answers || []).join(' 或 ')
+        : `${OPTION_LETTERS[sq.answer_index]}. ${sq.options[sq.answer_index]}`}`).join('｜');
+    default: return '';
+  }
 }
 function questionNumber(q) {
   const baseId = (q.source_question_id || q.id || '').replace(/-V$/, '');
@@ -414,8 +566,8 @@ function tagQuestion(q, type) {
     };
     if (idx >= 0) list[idx] = rec; else list.push(rec);
   }
-  const d100 = dayRecord('D-100');
-  d100.errors = {
+  const dayRec = dayRecord(state.activeDay);
+  dayRec.errors = {
     A: state.progress.error_counts.A,
     B: state.progress.error_counts.B,
     C: state.progress.error_counts.C,
@@ -444,24 +596,115 @@ function renderSummary() {
   const wrongIds = new Set(p.queue
     .filter((q) => p.results[q.id] === 'wrong' || errorTagFor(q))
     .map((q) => q.source_question_id || q.id));
-  const done = dayRecord('D-100').done === true;
+  const day = state.activeDay;
+  const done = dayRecord(day).done === true;
   return `<div class="summary-card" id="practiceSummary">
-    <h3>🎉 ${p.wrongOnly ? '變形重練小結' : 'D-100 練題小結'}</h3>
+    <h3>🎉 ${p.wrongOnly ? '變形重練小結' : `${day} 練題小結`}</h3>
     <div class="summary-score">答對 ${correct} / ${p.queue.length}</div>
     ${secLines}
     ${originLine}
     <div class="summary-actions">
       <button class="btn-ctrl primary" type="button" data-act="retry-wrong"${wrongIds.size ? '' : ' disabled'}>🔁 錯題變形重練${wrongIds.size ? `（${wrongIds.size} 題）` : ''}</button>
-      <button class="btn-ctrl" type="button" data-act="checkin"${done ? ' disabled' : ''}>${done ? '✅ D-100 已打卡' : '✅ 完成 D-100 打卡'}</button>
-      ${p.wrongOnly ? '<button class="btn-ctrl" type="button" data-act="reset-practice">↩ 返回 D-100 原題</button>' : ''}
+      <button class="btn-ctrl" type="button" data-act="checkin"${done ? ' disabled' : ''}>${done ? `✅ ${day} 已打卡` : `✅ 完成 ${day} 打卡`}</button>
+      ${p.wrongOnly ? `<button class="btn-ctrl" type="button" data-act="reset-practice">↩ 返回 ${day} 原題</button>` : ''}
     </div>
   </div>`;
+}
+function optionsHtml(options, selected, isChecked, answerIndex, btnAttr, extraAttr) {
+  return `<div class="opt-list" role="group" aria-label="選項">${(options || []).map((opt, i) => {
+    const cls = ['opt-btn'];
+    if (selected === i) cls.push('selected');
+    if (isChecked && i === answerIndex) cls.push('correct');
+    else if (isChecked && selected === i) cls.push('incorrect');
+    return `<button class="${cls.join(' ')}" type="button" ${btnAttr}="${i}"${extraAttr || ''}>
+      <span class="opt-letter">${OPTION_LETTERS[i]}</span><span>${esc(opt)}</span>
+    </button>`;
+  }).join('')}</div>`;
+}
+function fillInputHtml(hint, value, isChecked, attr) {
+  return `<div class="fill-area">
+    <label class="input-label">${esc(hint || '請輸入答案')}</label>
+    <input class="answer-input" type="text" autocomplete="off" placeholder="${esc(hint || '輸入答案')}" ${attr} value="${esc(value || '')}"${isChecked ? ' disabled' : ''}>
+  </div>`;
+}
+function renderQuestionInput(q, selected, isChecked, ans) {
+  switch (qType(q)) {
+    case 'mcq':
+      return optionsHtml(q.options, selected, isChecked, q.answer_index, 'data-opt');
+    case 'visual_mcq':
+      return svgFigureHtml(q.svg_markup)
+        + optionsHtml(q.options, selected, isChecked, q.answer_index, 'data-opt');
+    case 'fill':
+      return fillInputHtml(q.answer_hint, selected, isChecked, 'data-fill');
+    case 'error_spot':
+      return `<p class="input-label">請點選「從哪一步開始出錯」：</p>
+        <div class="step-list" role="group" aria-label="錯題步驟">${(q.shown_steps || []).map((s, i) => {
+          const cls = ['step-btn'];
+          if (selected === i) cls.push('selected');
+          if (isChecked && i === q.wrong_step_index) cls.push('correct');
+          else if (isChecked && selected === i) cls.push('incorrect');
+          return `<button class="${cls.join(' ')}" type="button" data-step="${i}">
+            <span class="step-no">第 ${i + 1} 步</span><span>${esc(s)}</span>
+          </button>`;
+        }).join('')}</div>`;
+    case 'non_choice':
+      return `<div class="sub-prompt-box"><b>✍️ 步驟引導：</b><ol>${(q.sub_prompts || []).map((s) => `<li>${esc(s)}</li>`).join('')}</ol></div>
+        <div class="fill-area">
+          <label class="input-label">寫下你的計算過程與最終答案（供自我核對）</label>
+          <textarea class="answer-input" rows="3" placeholder="在此寫出配方、因式分解與答案…" data-nonchoice-text${isChecked ? ' disabled' : ''}>${esc(ans && ans.text ? ans.text : '')}</textarea>
+        </div>
+        <div class="rubric-box">
+          <div class="input-label">📊 對照心測中心 0／1／2／3 分評分規準自評（勾選一項後即可檢查並計入進度）：</div>
+          ${(q.rubric || []).map((r) => `<button class="rubric-btn${ans && ans.selfScore === r.score ? ' selected' : ''}" type="button" data-rubric="${r.score}">
+            <span class="rubric-score">${r.score} 分</span><span>${esc(r.desc)}</span>
+          </button>`).join('')}
+        </div>`;
+    case 'group':
+      return svgFigureHtml(q.svg_markup)
+        + `<div class="sub-q-list">${(q.sub_questions || []).map((sq, si) => {
+          const sv = ans && ans[sq.id] !== undefined ? ans[sq.id] : undefined;
+          const subOk = isChecked && subIsCorrect(sq, sv);
+          const subAnsText = qType(sq) === 'fill'
+            ? (sq.accepted_answers || []).join(' 或 ')
+            : `${OPTION_LETTERS[sq.answer_index]}. ${sq.options[sq.answer_index]}`;
+          const inputPart = qType(sq) === 'fill'
+            ? fillInputHtml(sq.answer_hint || '請輸入最簡分數', sv, isChecked, `data-sub-fill="${esc(sq.id)}"`)
+            : optionsHtml(sq.options, sv, isChecked, sq.answer_index, 'data-sub-opt', ` data-sub-id="${esc(sq.id)}"`);
+          return `<div class="sub-q-card">
+            <div class="sub-q-title">小題 ${si + 1} · ${esc(TYPE_LABELS[qType(sq)] || qType(sq))}</div>
+            <div class="q-stem">${esc(sq.stem)}</div>
+            ${inputPart}
+            ${isChecked ? `<div class="sub-verdict ${subOk ? 'ok' : 'bad'}">${subOk ? '✅ 小題答對' : `❌ 小題答錯　正解：${esc(subAnsText)}`}</div>` : ''}
+          </div>`;
+        }).join('')}</div>`;
+    default:
+      return '';
+  }
+}
+function renderFeedbackHtml(q, selected, isChecked, ok) {
+  if (!isChecked) return '';
+  const type = qType(q);
+  const verdictPrefix = type === 'non_choice'
+    ? (ok ? '✅ 已達通過標準' : '❌ 請對照評分規準再訂正')
+    : (ok ? '✅ 答對了！' : '❌ 答錯了');
+  let html = `<div class="verdict ${ok ? 'ok' : 'bad'}">${verdictPrefix}　正確答案：${esc(correctAnswerText(q, selected))}</div>
+    <div class="feedback-card">
+      <div class="sol-block"><h4>✅ 標準詳解</h4><ol>${(q.solution_steps || []).map((s) => `<li>${esc(s)}</li>`).join('')}</ol></div>`;
+  if (type === 'error_spot' && q.fix_explanation) {
+    html += `<div class="sol-block"><h4>🔧 錯誤成因與修正</h4><div>${esc(q.fix_explanation)}</div></div>`;
+  }
+  html += `<div class="sol-block"><h4>⚡ 速解破題</h4><div>${esc(q.tactic_fast)}</div></div>
+      <div class="sol-block"><h4>🔍 驗算防呆</h4><div>${esc(q.verify_check)}</div></div>
+      <div class="sol-block"><h4>⚠ 常見陷阱</h4><div>${esc(q.common_trap)}</div></div>
+    </div>`;
+  return html;
 }
 function renderPractice() {
   const p = state.practice;
   if (!p || !p.queue.length) return;
   const q = currentQuestion();
   const no = questionNumber(q);
+  const type = qType(q);
   const isChecked = p.checked[q.id] === true;
   const selected = p.answers[q.id];
   const ok = p.results[q.id] === 'correct';
@@ -475,28 +718,12 @@ function renderPractice() {
   }).join('');
 
   const clueHtml = p.clueOpen
-    ? `<div class="clue-box"><ul>${q.clues.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></div>`
+    ? `<div class="clue-box"><ul>${(q.clues || []).map((c) => `<li>${esc(c)}</li>`).join('')}</ul></div>`
     : '';
-
-  const optionsHtml = q.options.map((opt, i) => {
-    const cls = ['opt-btn'];
-    if (selected === i) cls.push('selected');
-    if (isChecked && i === q.answer_index) cls.push('correct');
-    else if (isChecked && selected === i) cls.push('incorrect');
-    return `<button class="${cls.join(' ')}" type="button" data-opt="${i}">
-      <span class="opt-letter">${OPTION_LETTERS[i]}</span><span>${esc(opt)}</span>
-    </button>`;
-  }).join('');
 
   let feedbackHtml = '';
   if (isChecked) {
-    feedbackHtml += `<div class="verdict ${ok ? 'ok' : 'bad'}">${ok ? '✅ 答對了！' : '❌ 答錯了'}　正確答案：${OPTION_LETTERS[q.answer_index]}. ${esc(q.options[q.answer_index])}</div>
-      <div class="feedback-card">
-        <div class="sol-block"><h4>✅ 標準詳解</h4><ol>${q.solution_steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol></div>
-        <div class="sol-block"><h4>⚡ 速解破題</h4><div>${esc(q.tactic_fast)}</div></div>
-        <div class="sol-block"><h4>🔍 驗算防呆</h4><div>${esc(q.verify_check)}</div></div>
-        <div class="sol-block"><h4>⚠ 常見陷阱</h4><div>${esc(q.common_trap)}</div></div>
-      </div>`;
+    feedbackHtml += renderFeedbackHtml(q, selected, isChecked, ok);
     const showTags = !ok || tagged || p.showTagPicker;
     feedbackHtml += `<div class="err-tag-row">
       <span class="err-tag-label">${tagged ? '已標記（可改選／再點取消）：' : '標記錯題類型：'}</span>
@@ -510,17 +737,18 @@ function renderPractice() {
     <div class="q-dots" role="group" aria-label="題號導航">${dots}</div>
     ${p.wrongOnly ? `<div class="mode-banner">${esc(p.notice || `🔁 重練錯題模式：${p.queue.length} 題`)}</div>` : ''}
     <div class="q-head">
-      <span class="q-section">${esc(q.section_label)}</span>
+      <span class="q-section">${esc(q.section_label || state.activeDay + ' 練題')}</span>
+      <span class="q-type-tag">${esc(TYPE_LABELS[type] || type)}</span>
       ${originBadgeHtml(q)}
       <span class="q-meta">${esc(q.unit_code)} · 第 ${no} / ${state.practiceSet.questions.length} 題${p.wrongOnly ? `（重練 ${p.index + 1}/${p.queue.length}）` : ''}</span>
     </div>
     <div class="q-stem">${esc(q.stem)}</div>
     <button class="clue-toggle" type="button" data-act="clue">${p.clueOpen ? '🔎 關鍵圈選提示 ▲ 收合' : '🔎 關鍵圈選提示 ▼ 展開'}</button>
     ${clueHtml}
-    <div class="opt-list" role="group" aria-label="選項">${optionsHtml}</div>
+    ${renderQuestionInput(q, selected, isChecked, selected)}
     <div class="practice-controls">
       <button class="btn-ctrl" type="button" data-act="prev"${p.index === 0 ? ' disabled' : ''}>← 上一題</button>
-      <button class="btn-ctrl primary" type="button" data-act="check"${selected === undefined || isChecked ? ' disabled' : ''}>${isChecked ? '✔ 已檢查' : '✔ 檢查答案'}</button>
+      <button class="btn-ctrl primary" type="button" data-act="check"${!hasAnswer(q) || isChecked ? ' disabled' : ''}>${isChecked ? '✔ 已檢查' : '✔ 檢查答案'}</button>
       <button class="btn-ctrl" type="button" data-act="next"${p.index === p.queue.length - 1 ? ' disabled' : ''}>下一題 →</button>
     </div>
     ${feedbackHtml}
@@ -553,11 +781,21 @@ function retryWrongQuestions() {
   renderPractice();
 }
 
+function setQuestionAnswer(q, value) {
+  const p = state.practice;
+  delete p.checked[q.id];
+  delete p.results[q.id];
+  p.answers[q.id] = value;
+  p.showTagPicker = false;
+}
 function initPractice() {
-  $('practiceBody').addEventListener('click', (ev) => {
+  const body = $('practiceBody');
+  body.addEventListener('click', (ev) => {
     const btn = ev.target.closest('button');
     const p = state.practice;
     if (!btn || !p) return;
+    const q = currentQuestion();
+    if (!q) return;
 
     if (btn.dataset.dot !== undefined) {
       p.index = Number(btn.dataset.dot);
@@ -566,14 +804,32 @@ function initPractice() {
       renderPractice();
       return;
     }
-    if (btn.dataset.opt !== undefined) {
-      const q = currentQuestion();
-      const idx = Number(btn.dataset.opt);
-      if (p.checked[q.id] && p.answers[q.id] === idx) return;
+    if (btn.dataset.opt !== undefined || btn.dataset.step !== undefined) {
+      const val = Number(btn.dataset.opt !== undefined ? btn.dataset.opt : btn.dataset.step);
+      if (p.checked[q.id] && p.answers[q.id] === val) return;
+      setQuestionAnswer(q, val);
+      renderPractice();
+      return;
+    }
+    if (btn.dataset.subOpt !== undefined) {
+      const subId = btn.dataset.subId;
+      const val = Number(btn.dataset.subOpt);
+      const cur = (p.answers[q.id] && typeof p.answers[q.id] === 'object') ? p.answers[q.id] : {};
+      if (p.checked[q.id] && cur[subId] === val) return;
       delete p.checked[q.id];
       delete p.results[q.id];
-      p.answers[q.id] = idx;
-      p.showTagPicker = false;
+      cur[subId] = val;
+      setQuestionAnswer(q, cur);
+      renderPractice();
+      return;
+    }
+    if (btn.dataset.rubric !== undefined) {
+      const cur = (p.answers[q.id] && typeof p.answers[q.id] === 'object') ? p.answers[q.id] : { text: '' };
+      if (p.checked[q.id] && cur.selfScore === Number(btn.dataset.rubric)) return;
+      delete p.checked[q.id];
+      delete p.results[q.id];
+      cur.selfScore = Number(btn.dataset.rubric);
+      setQuestionAnswer(q, cur);
       renderPractice();
       return;
     }
@@ -589,10 +845,9 @@ function initPractice() {
         if (p.index < p.queue.length - 1) { p.index++; p.clueOpen = false; p.showTagPicker = false; renderPractice(); }
         break;
       case 'check': {
-        const q = currentQuestion();
-        if (p.answers[q.id] === undefined) return;
+        if (!hasAnswer(q)) return;
         p.checked[q.id] = true;
-        p.results[q.id] = p.answers[q.id] === q.answer_index ? 'correct' : 'wrong';
+        p.results[q.id] = judgeQuestion(q, p.answers[q.id]);
         p.showTagPicker = false;
         renderPractice();
         break;
@@ -602,7 +857,6 @@ function initPractice() {
         renderPractice();
         break;
       case 'tag': {
-        const q = currentQuestion();
         if (ERROR_TYPES.includes(btn.dataset.type)) {
           tagQuestion(q, btn.dataset.type);
           renderPractice();
@@ -618,7 +872,7 @@ function initPractice() {
         renderPractice();
         break;
       case 'checkin':
-        dayRecord('D-100').done = true;
+        dayRecord(state.activeDay).done = true;
         saveProgress();
         renderDays();
         renderPractice();
@@ -627,6 +881,44 @@ function initPractice() {
         break;
     }
   });
+  body.addEventListener('input', (ev) => {
+    const el = ev.target;
+    const p = state.practice;
+    if (!p) return;
+    const q = currentQuestion();
+    if (!q || p.checked[q.id]) return;
+    if (el.matches('input[data-fill]')) {
+      setQuestionAnswer(q, el.value);
+    } else if (el.matches('textarea[data-nonchoice-text]')) {
+      const cur = (p.answers[q.id] && typeof p.answers[q.id] === 'object') ? p.answers[q.id] : { selfScore: undefined };
+      cur.text = el.value;
+      p.answers[q.id] = cur;
+    } else if (el.matches('input[data-sub-fill]')) {
+      const cur = (p.answers[q.id] && typeof p.answers[q.id] === 'object') ? p.answers[q.id] : {};
+      cur[el.dataset.subFill] = el.value;
+      p.answers[q.id] = cur;
+    } else {
+      return;
+    }
+    const checkBtn = body.querySelector('button[data-act="check"]');
+    if (checkBtn) checkBtn.disabled = !hasAnswer(q);
+  });
+  const switcher = $('readyDaySwitcher');
+  if (switcher) {
+    switcher.addEventListener('click', async (ev) => {
+      const btn = ev.target.closest('[data-switch-day]');
+      if (!btn || btn.dataset.switchDay === state.activeDay) return;
+      try {
+        await selectPracticeDay(btn.dataset.switchDay);
+      } catch (err) {
+        const box = $('loadError');
+        box.hidden = false;
+        box.textContent = `${btn.dataset.switchDay} 題包載入失敗：${err.message}`;
+        console.error('[cap100]', err);
+      }
+    });
+  }
+  renderReadyDaySwitcher();
   renderPractice();
 }
 
@@ -650,9 +942,10 @@ async function boot() {
     if (!sampleSet || !Array.isArray(sampleSet.questions) || sampleSet.questions.length !== 10) {
       throw new Error('D-100 題庫格式不正確（需 10 題）');
     }
+    state.readySets.set('D-100', sampleSet);
+    state.activeDay = 'D-100';
     initPracticeState(sampleSet);
-    const note = $('practiceSourceNote');
-    if (note) note.textContent = sampleSet.source;
+    updatePracticeHeader();
   } catch (err) {
     const box = $('loadError');
     box.hidden = false;
