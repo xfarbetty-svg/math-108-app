@@ -12,8 +12,16 @@ const ERROR_LABELS = { A: '觀念', B: '看錯', C: '粗心' };
 const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
 /* 後續 Batch 1–10 只要往 READY_DAYS 新增 day_id → 題包路徑即可無縫載入 */
 const READY_DAYS = {
-  'D-100': '../data/cap_100days/sets/d100_sample.json',
-  'D-99': '../data/cap_100days/sets/d099_multitype_demo.json',
+  'D-100': '../data/cap_100days/sets/d100.json',
+  'D-99': '../data/cap_100days/sets/d099.json',
+  'D-98': '../data/cap_100days/sets/d098.json',
+  'D-97': '../data/cap_100days/sets/d097.json',
+  'D-96': '../data/cap_100days/sets/d096.json',
+  'D-95': '../data/cap_100days/sets/d095.json',
+  'D-94': '../data/cap_100days/sets/d094.json',
+  'D-93': '../data/cap_100days/sets/d093.json',
+  'D-92': '../data/cap_100days/sets/d092.json',
+  'D-91': '../data/cap_100days/sets/d091.json',
 };
 const Q_TYPES = ['mcq', 'fill', 'error_spot', 'visual_mcq', 'non_choice', 'group'];
 const TYPE_LABELS = {
@@ -648,7 +656,8 @@ function renderQuestionInput(q, selected, isChecked, ans) {
           </button>`;
         }).join('')}</div>`;
     case 'non_choice':
-      return `<div class="sub-prompt-box"><b>✍️ 步驟引導：</b><ol>${(q.sub_prompts || []).map((s) => `<li>${esc(s)}</li>`).join('')}</ol></div>
+      return svgFigureHtml(q.svg_markup)
+        + `<div class="sub-prompt-box"><b>✍️ 步驟引導：</b><ol>${(q.sub_prompts || []).map((s) => `<li>${esc(s)}</li>`).join('')}</ol></div>
         <div class="fill-area">
           <label class="input-label">寫下你的計算過程與最終答案（供自我核對）</label>
           <textarea class="answer-input" rows="3" placeholder="在此寫出配方、因式分解與答案…" data-nonchoice-text${isChecked ? ' disabled' : ''}>${esc(ans && ans.text ? ans.text : '')}</textarea>
@@ -931,7 +940,7 @@ async function boot() {
     const [cRes, kRes, sRes] = await Promise.all([
       fetch('../data/curriculum_g7_g9.json', { cache: 'no-store' }),
       fetch('../data/cap_100days/checklist_100d.json', { cache: 'no-store' }),
-      fetch('../data/cap_100days/sets/d100_sample.json', { cache: 'no-store' }),
+      fetch('../data/cap_100days/sets/d100.json', { cache: 'no-store' }),
     ]);
     if (!cRes.ok || !kRes.ok || !sRes.ok) {
       throw new Error(`資料載入失敗：curriculum=${cRes.status}, checklist=${kRes.status}, d100_sample=${sRes.status}`);

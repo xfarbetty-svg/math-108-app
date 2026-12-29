@@ -1,0 +1,302 @@
+{
+  "schema_version": "2.0",
+  "day_id": "D-93",
+  "phase": "A",
+  "title": "D-93 階段 A 第 8 天：平方根性質與根式化簡運算",
+  "source": "103–106 年國中教育會考數學科官方試題（臺師大心測中心）選編＋結構變體／錯題改編",
+  "questions": [
+    {
+      "id": "D093-01",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "106年會考 Q2",
+      "pass_rate": 0.88,
+      "section": "warmup",
+      "section_label": "官方真題・平方根意義",
+      "unit_code": "G8-02",
+      "stem": "下列哪一個選項中的等式成立？",
+      "clues": [
+        "√(a²) = |a|（當 a > 0 時等於 a）",
+        "根號內若是奇數次方無法完全提出整數次方"
+      ],
+      "options": [
+        "√(2²) = 2",
+        "√(3³) = 3",
+        "√(4⁴) = 4",
+        "√(5⁵) = 5"
+      ],
+      "answer_index": 0,
+      "solution_steps": [
+        "選項 A：√(2²) = √4 = 2，成立",
+        "選項 B：√(3³) = 3√3 ≠ 3；選項 C：√(4⁴) = 4² = 16 ≠ 4；選項 D：√(5⁵) = 25√5 ≠ 5"
+      ],
+      "tactic_fast": "「平方」和「開根號」剛好互消，直接選 √(2²) = 2。",
+      "verify_check": "2² = 4，4 的正平方根就是 2。",
+      "common_trap": "誤以為次方數只要跟底數一樣就可以消掉（如 √(4⁴)=4）。"
+    },
+    {
+      "id": "D093-02",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "104年會考 Q8",
+      "pass_rate": 0.62,
+      "section": "warmup",
+      "section_label": "官方真題・負數偶次方開根號",
+      "unit_code": "G8-02",
+      "stem": "下列哪一個選項中的等式不成立？",
+      "clues": [
+        "正平方根 √(...) 的結果必定是非負數（≥ 0）",
+        "檢查各選項等號右邊是否為負數"
+      ],
+      "options": [
+        "√(3⁸) = 3⁴",
+        "√((−5)⁶) = (−5)³",
+        "√(3⁴ × 5¹⁰) = 3² × 5⁵",
+        "√((−3)⁴ × (−5)⁸) = (−3)² × (−5)⁴"
+      ],
+      "answer_index": 1,
+      "solution_steps": [
+        "正平方根的值恆為正數或 0",
+        "選項 B 左邊為正數 5³ = 125，但右邊 (−5)³ = −125 為負數，兩者不相等",
+        "其餘 A、C、D 等號右邊皆為正數且指數減半正確"
+      ],
+      "tactic_fast": "不用算指數，直接看正負號！選項 B 右邊是 (−5)³ < 0，而根號出來不可能是負的，秒選 B！",
+      "verify_check": "(−5)⁶ = 15625，√15625 = +125 ≠ −125。",
+      "common_trap": "直接把指數 6 除以 2 寫成 (−5)³，忘記加上絕對值 |(−5)³| = 5³。"
+    },
+    {
+      "id": "D093-03",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "103年會考 Q1",
+      "pass_rate": 0.64,
+      "section": "weak",
+      "section_label": "官方真題・根式四則",
+      "unit_code": "G8-02",
+      "stem": "算式 (√6 + √10 × √15) × √3 之值為何？",
+      "clues": [
+        "先乘除後加減：先算 √10 × √15",
+        "再用分配律乘以 √3 並化簡為最簡根式"
+      ],
+      "options": [
+        "2√42",
+        "12√5",
+        "12√13",
+        "18√2"
+      ],
+      "answer_index": 3,
+      "solution_steps": [
+        "先算括號內乘法：√10 × √15 = √150 = 5√6",
+        "括號內合併：√6 + 5√6 = 6√6",
+        "再乘以 √3：6√6 × √3 = 6√18 = 6 × 3√2 = 18√2"
+      ],
+      "tactic_fast": "拆質因數：√10 × √15 = √(2×5×3×5) = 5√6，加上 √6 變 6√6，再乘 √3 = 6√(2×3×3) = 18√2。",
+      "verify_check": "近似值：√6≈2.45, √150≈12.25 → 14.7 × 1.732 ≈ 25.46；18√2 ≈ 18×1.414 = 25.45，吻合。",
+      "common_trap": "先算 √6 + √10 或把 √6 × √3 誤算成 √9 = 3。"
+    },
+    {
+      "id": "D093-04",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "105年會考 Q13",
+      "pass_rate": 0.55,
+      "section": "weak",
+      "section_label": "官方真題・根號估算",
+      "unit_code": "G8-02",
+      "stem": "若一正方形的面積為 20 平方公分，周長為 x 公分，則 x 的值介於下列哪兩個整數之間？",
+      "clues": [
+        "邊長 = √20，周長 x = 4√20",
+        "把 4 放進根號內變成 √(16 × 20) = √320 再比平方數"
+      ],
+      "options": [
+        "16，17",
+        "17，18",
+        "18，19",
+        "19，20"
+      ],
+      "answer_index": 1,
+      "solution_steps": [
+        "正方形邊長為 √20 公分，周長 x = 4√20 = √(4² × 20) = √320",
+        "比較完全平方數：17² = 289，18² = 324",
+        "因 289 < 320 < 324，故 17 < x < 18"
+      ],
+      "tactic_fast": "切忌先用 4.47 估再乘 4 容易有誤差！直接把 4 平方塞回根號：√320，拿 17²=289 和 18²=324 一比秒得 17 與 18 之間。",
+      "verify_check": "√20 ≈ 4.4721，4 × 4.4721 = 17.888，確實在 17 與 18 之間。",
+      "common_trap": "估成 √20 ≈ 4.5，再乘 4 剛好等於 18 而不知道是 17~18 還是 18~19。"
+    },
+    {
+      "id": "D093-05",
+      "question_type": "visual_mcq",
+      "origin_type": "official",
+      "origin_label": "103年會考 Q11",
+      "pass_rate": 0.55,
+      "section": "weak",
+      "section_label": "官方真題・數線根式定位",
+      "unit_code": "G8-02",
+      "stem": "如圖，數線上有 A、B、C、D 四點，根據圖中各點的位置，判斷哪一點所表示的數與 11 − 2√39 最接近？",
+      "clues": [
+        "把 2 放進根號：2√39 = √(4 × 39) = √156",
+        "12² = 144 < 156 < 169 = 13²，故 √156 約 12.5"
+      ],
+      "svg_markup": "<svg viewBox=\"0 0 320 95\" role=\"img\" aria-label=\"數線上 A、B、C、D 四點位置（−3 到 +1）\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"95\" rx=\"10\" fill=\"var(--bg-elevated)\"/><line x1=\"20\" y1=\"52\" x2=\"300\" y2=\"52\" stroke=\"var(--svg-stroke)\" stroke-width=\"2\"/><polygon points=\"300,52 292,48 292,56\" fill=\"var(--svg-stroke)\"/><line x1=\"40\" y1=\"46\" x2=\"40\" y2=\"58\" stroke=\"var(--svg-stroke)\" stroke-width=\"1.5\"/><line x1=\"100\" y1=\"46\" x2=\"100\" y2=\"58\" stroke=\"var(--svg-stroke)\" stroke-width=\"1.5\"/><line x1=\"160\" y1=\"46\" x2=\"160\" y2=\"58\" stroke=\"var(--svg-stroke)\" stroke-width=\"1.5\"/><line x1=\"220\" y1=\"46\" x2=\"220\" y2=\"58\" stroke=\"var(--svg-stroke)\" stroke-width=\"1.5\"/><line x1=\"280\" y1=\"46\" x2=\"280\" y2=\"58\" stroke=\"var(--svg-stroke)\" stroke-width=\"1.5\"/><circle cx=\"70\" cy=\"52\" r=\"4.5\" fill=\"var(--accent-primary)\"/><circle cx=\"130\" cy=\"52\" r=\"4.5\" fill=\"var(--accent-primary)\"/><circle cx=\"190\" cy=\"52\" r=\"4.5\" fill=\"var(--accent-primary)\"/><circle cx=\"250\" cy=\"52\" r=\"4.5\" fill=\"var(--accent-primary)\"/><text x=\"34\" y=\"75\" font-size=\"11\" fill=\"var(--text-secondary)\">−3</text><text x=\"94\" y=\"75\" font-size=\"11\" fill=\"var(--text-secondary)\">−2</text><text x=\"154\" y=\"75\" font-size=\"11\" fill=\"var(--text-secondary)\">−1</text><text x=\"216\" y=\"75\" font-size=\"11\" fill=\"var(--text-secondary)\">0</text><text x=\"276\" y=\"75\" font-size=\"11\" fill=\"var(--text-secondary)\">1</text><text x=\"65\" y=\"38\" font-size=\"12\" font-weight=\"bold\" fill=\"var(--text-primary)\">A</text><text x=\"125\" y=\"38\" font-size=\"12\" font-weight=\"bold\" fill=\"var(--text-primary)\">B</text><text x=\"185\" y=\"38\" font-size=\"12\" font-weight=\"bold\" fill=\"var(--text-primary)\">C</text><text x=\"245\" y=\"38\" font-size=\"12\" font-weight=\"bold\" fill=\"var(--text-primary)\">D</text></svg>",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer_index": 1,
+      "solution_steps": [
+        "先將 2√39 化為 √156",
+        "因為 12² = 144 < 156 < 169 = 13²，所以 12 < √156 < 13（約 12.49）",
+        "因此 11 − 2√39 約為 11 − 12.49 = −1.49，對應數線上 −2 與 −1 之間的 B 點"
+      ],
+      "tactic_fast": "2√39 = √156 ≈ 12.5，11 − 12.5 = −1.5，落在 −2 和 −1 中間的 B！",
+      "verify_check": "11 − √156 ≈ 11 − 12.49 = −1.49，而圖上 A(−2.5), B(−1.5), C(−0.5), D(0.5)，最接近 B。",
+      "common_trap": "誤估 2√39 ≈ 2 × 6.2 = 12.4 後減錯方向，選到 C 或 A。"
+    },
+    {
+      "id": "D093-06",
+      "question_type": "visual_mcq",
+      "origin_type": "official",
+      "origin_label": "106年會考 Q25",
+      "pass_rate": 0.38,
+      "section": "weak",
+      "section_label": "官方真題・根號與週期規律",
+      "unit_code": "G8-02",
+      "stem": "如圖，某計算機中有 √、1/x、x² 三個按鍵（√：正平方根、1/x：倒數、x²：平方）。若螢幕顯示的數為 100 時，小劉第一下按 √，第二下按 1/x，第三下按 x²，之後以 √、1/x、x² 的順序輪流按，則當他按了第 100 下後螢幕顯示的數是多少？",
+      "clues": [
+        "實際列出第 1 下到第 6 下的結果，觀察何時回到 100",
+        "週期為 6，求 100 ÷ 6 的餘數"
+      ],
+      "svg_markup": "<svg viewBox=\"0 0 320 105\" role=\"img\" aria-label=\"計算機螢幕顯示 100 與三個操作按鍵 √、1/x、x²\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"105\" rx=\"10\" fill=\"var(--bg-elevated)\"/><rect x=\"55\" y=\"10\" width=\"210\" height=\"85\" rx=\"8\" fill=\"var(--bg-card)\" stroke=\"var(--svg-stroke)\" stroke-width=\"1.5\"/><rect x=\"68\" y=\"18\" width=\"184\" height=\"26\" rx=\"4\" fill=\"var(--bg-elevated)\" stroke=\"var(--border-color)\"/><text x=\"220\" y=\"36\" font-size=\"14\" font-weight=\"bold\" fill=\"var(--accent-primary)\">100</text><rect x=\"74\" y=\"54\" width=\"48\" height=\"28\" rx=\"5\" fill=\"var(--bg-elevated)\" stroke=\"var(--accent-primary)\"/><rect x=\"136\" y=\"54\" width=\"48\" height=\"28\" rx=\"5\" fill=\"var(--bg-elevated)\" stroke=\"var(--accent-primary)\"/><rect x=\"198\" y=\"54\" width=\"48\" height=\"28\" rx=\"5\" fill=\"var(--bg-elevated)\" stroke=\"var(--accent-primary)\"/><text x=\"92\" y=\"73\" font-size=\"13\" font-weight=\"bold\" fill=\"var(--text-primary)\">√</text><text x=\"150\" y=\"73\" font-size=\"13\" font-weight=\"bold\" fill=\"var(--text-primary)\">1/x</text><text x=\"215\" y=\"73\" font-size=\"13\" font-weight=\"bold\" fill=\"var(--text-primary)\">x²</text></svg>",
+      "options": [
+        "0.01",
+        "0.1",
+        "10",
+        "100"
+      ],
+      "answer_index": 1,
+      "solution_steps": [
+        "初始值 100；第 1 下(√) → 10；第 2 下(1/x) → 0.1；第 3 下(x²) → 0.01",
+        "第 4 下(√) → 0.1；第 5 下(1/x) → 10；第 6 下(x²) → 100（回到起點！）",
+        "每 6 下為一循環週期，100 ÷ 6 = 16 餘 4，故第 100 下結果與第 4 下相同為 0.1"
+      ],
+      "tactic_fast": "寫出前 6 次：10 → 0.1 → 0.01 → 0.1 → 10 → 100（6 次一循環），100 ≡ 4 (mod 6) → 0.1！",
+      "verify_check": "檢查第 4 下：√(0.01) = 0.1，無誤。",
+      "common_trap": "以為三個鍵就 3 次一循環（100 ≡ 1 mod 3 → 誤選 10），忘了按完 x² 後是變成 0.01 而非 100。"
+    },
+    {
+      "id": "D093-07",
+      "question_type": "fill",
+      "origin_type": "variant",
+      "origin_label": "填空變體・同類方根化簡",
+      "pass_rate": null,
+      "section": "sprint",
+      "section_label": "變體填空・最簡根式加減",
+      "unit_code": "G8-02",
+      "stem": "將 √75 − √27 + √12 化簡為最簡根式 a√3 的形式，則 a 之值為何？",
+      "clues": [
+        "將 75、27、12 都拆成「完全平方數 × 3」",
+        "75 = 25×3，27 = 9×3，12 = 4×3"
+      ],
+      "accepted_answers": [
+        "4"
+      ],
+      "answer_hint": "請輸入整數",
+      "solution_steps": [
+        "化為最簡根式：√75 = 5√3，√27 = 3√3，√12 = 2√3",
+        "合併同類方根：5√3 − 3√3 + 2√3 = (5 − 3 + 2)√3 = 4√3",
+        "故 a = 4"
+      ],
+      "tactic_fast": "係數計算：5 − 3 + 2 = 4。",
+      "verify_check": "√75≈8.66, √27≈5.20, √12≈3.46 → 8.66−5.20+3.46 = 6.92 ≈ 4×1.732。",
+      "common_trap": "誤把根號內直接加減寫成 √(75 − 27 + 12) = √60。"
+    },
+    {
+      "id": "D093-08",
+      "question_type": "fill",
+      "origin_type": "variant",
+      "origin_label": "填空變體・根式除法化簡",
+      "pass_rate": null,
+      "section": "sprint",
+      "section_label": "變體填空・根式除算",
+      "unit_code": "G8-02",
+      "stem": "計算 (√18 + √8) ÷ √2 之值為何？",
+      "clues": [
+        "可先把 √18 與 √8 化簡成幾倍的 √2",
+        "或者直接分別除以 √2"
+      ],
+      "accepted_answers": [
+        "5"
+      ],
+      "answer_hint": "請輸入整數",
+      "solution_steps": [
+        "方法一：√18 = 3√2，√8 = 2√2 → (3√2 + 2√2) ÷ √2 = 5√2 ÷ √2 = 5",
+        "方法二：√(18/2) + √(8/2) = √9 + √4 = 3 + 2 = 5"
+      ],
+      "tactic_fast": "分別除進去更快：√(18/2) + √(8/2) = √9 + √4 = 3 + 2 = 5。",
+      "verify_check": "(3√2 + 2√2) / √2 = 5。",
+      "common_trap": "只除了其中一項，算出 3 + 2√2。"
+    },
+    {
+      "id": "D093-09",
+      "question_type": "error_spot",
+      "origin_type": "error_spot_adapted",
+      "origin_label": "錯題改編・根號內直接相加迷思",
+      "pass_rate": null,
+      "section": "sprint",
+      "section_label": "糾錯判斷・根式加法",
+      "unit_code": "G8-02",
+      "stem": "小惠計算 √9 + √16 與 √2 + √8 時寫出下列三個步驟，請問她從哪一步開始出錯？",
+      "clues": [
+        "只有同類方根才能合併係數",
+        "√a + √b 並不等於 √(a + b)"
+      ],
+      "shown_steps": [
+        "計算第一式：√9 + √16 = 3 + 4 = 7",
+        "計算第二式：√2 + √8 = √(2 + 8) = √10",
+        "寫下答案：7 與 √10"
+      ],
+      "wrong_step_index": 1,
+      "fix_explanation": "第 2 步開始出錯：根式相加不能把根號裡面的數字直接相加！應先把 √8 化簡為 2√2，再合併得 √2 + 2√2 = 3√2。",
+      "solution_steps": [
+        "第 1 步 √9 + √16 = 3 + 4 = 7 正確",
+        "第 2 步誤用 √a + √b = √(a+b)",
+        "正解為 √2 + 2√2 = 3√2（約 4.24，不等於 √10 ≈ 3.16）"
+      ],
+      "tactic_fast": "用第 1 式自己反證自己：√9 + √16 = 7 ≠ √25 = 5！所以根號不能直接相加。",
+      "verify_check": "√2 + 2√2 = 3√2 = √18 ≠ √10。",
+      "common_trap": "把根式乘法性質 √a × √b = √(ab) 錯套用到加法上。"
+    },
+    {
+      "id": "D093-10",
+      "question_type": "error_spot",
+      "origin_type": "error_spot_adapted",
+      "origin_label": "錯題改編・負數平方開根號陷阱",
+      "pass_rate": null,
+      "section": "sprint",
+      "section_label": "糾錯判斷・√(a²) 與 |a|",
+      "unit_code": "G8-02",
+      "stem": "阿國化簡 √((−7)²) + √((−3)²) 時寫出下列三個步驟，請問他從哪一步開始出錯？",
+      "clues": [
+        "√(a²) = |a|，根號開出來一定是非負數",
+        "(−7)² = 49，49 的正平方根是多少？"
+      ],
+      "shown_steps": [
+        "因為平方與根號互消，所以 √((−7)²) = −7",
+        "同理 √((−3)²) = −3",
+        "相加得：−7 + (−3) = −10"
+      ],
+      "wrong_step_index": 0,
+      "fix_explanation": "第 1 步就出錯：√((−7)²) = √49 = 7（也就是 |−7| = 7），正平方根不可為負數！同理 √((−3)²) = 3，總和應為 7 + 3 = 10。",
+      "solution_steps": [
+        "第 1 步錯誤：√(a²) = |a|，不可直接把負數照抄出來",
+        "正確值：√49 + √9 = 7 + 3 = 10"
+      ],
+      "tactic_fast": "記住口訣：「先平方再根號，出來必加絕對值」，沒有例外！",
+      "verify_check": "√49 + √9 = 7 + 3 = 10。",
+      "common_trap": "看到平方跟根號就直接畫掉，漏掉外面的正數限制。"
+    }
+  ]
+}

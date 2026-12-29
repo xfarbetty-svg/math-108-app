@@ -1,0 +1,306 @@
+{
+  "schema_version": "2.0",
+  "day_id": "D-97",
+  "phase": "A",
+  "title": "D-97 階段 A 第 4 天：二元一次聯立方程式與等差數列",
+  "source": "103–106 年國中教育會考數學科官方試題（臺師大心測中心）選編＋結構變體／錯題改編",
+  "questions": [
+    {
+      "id": "D097-01",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "103年會考 Q6",
+      "pass_rate": 0.63,
+      "section": "warmup",
+      "section_label": "官方真題・代入消去法",
+      "unit_code": "G7-04",
+      "stem": "若二元一次聯立方程式 { 5x − y = 5 , y = (1/5)x } 的解為 x = a，y = b，則 a + b 之值為何？",
+      "clues": [
+        "直接將 y = (1/5)x 代入第一式",
+        "通分或兩邊同乘 5 消去分母"
+      ],
+      "options": [
+        "5/4",
+        "75/13",
+        "31/25",
+        "29/25"
+      ],
+      "answer_index": 0,
+      "solution_steps": [
+        "將 y = (1/5)x 代入 5x − y = 5：5x − (1/5)x = 5",
+        "化簡得 (24/5)x = 5，所以 a = x = 25/24",
+        "代回得 b = y = (1/5)(25/24) = 5/24，故 a + b = 30/24 = 5/4"
+      ],
+      "tactic_fast": "看 y = x/5 可設 y = k, x = 5k，代第一式得 25k − k = 5 → 24k = 5，要求 a+b = 6k = 5/4！",
+      "verify_check": "5(25/24) − 5/24 = 120/24 = 5，成立。",
+      "common_trap": "把 5x − (1/5)x 誤算成 (26/5)x 或 4x。"
+    },
+    {
+      "id": "D097-02",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "106年會考 Q5",
+      "pass_rate": 0.78,
+      "section": "warmup",
+      "section_label": "官方真題・交點與聯立解",
+      "unit_code": "G7-04",
+      "stem": "已知坐標平面上有兩直線相交於一點 (2, a)，且兩直線的方程式分別為 2x + 3y = 7、3x − 2y = b，其中 a、b 為兩數。求 a + b 之值為何？",
+      "clues": [
+        "交點 (2, a) 同時滿足兩條直線方程式",
+        "先代第一式求 a，再代第二式求 b"
+      ],
+      "options": [
+        "1",
+        "−1",
+        "5",
+        "−5"
+      ],
+      "answer_index": 2,
+      "solution_steps": [
+        "將 (2, a) 代入 2x + 3y = 7：2(2) + 3a = 7 → 3a = 3 → a = 1",
+        "將 (2, 1) 代入 3x − 2y = b：3(2) − 2(1) = b → b = 4",
+        "故 a + b = 1 + 4 = 5"
+      ],
+      "tactic_fast": "x=2 已知，代第一式秒得 y=a=1，再代第二式秒得 b=4，1+4=5。",
+      "verify_check": "2(2)+3(1)=7，3(2)−2(1)=4，兩式全對。",
+      "common_trap": "把 (2, a) 的 x、y 代反，造成計算錯誤。"
+    },
+    {
+      "id": "D097-03",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "105年會考 Q9",
+      "pass_rate": 0.71,
+      "section": "weak",
+      "section_label": "官方真題・等差數列",
+      "unit_code": "G8-05",
+      "stem": "小昱和阿帆均從同一本書的第 1 頁開始，逐頁依順序在每一頁上寫一個數。小昱在第 1 頁寫 1，且之後每一頁寫的數均為他在前一頁寫的數加 2；阿帆在第 1 頁寫 1，且之後每一頁寫的數均為他在前一頁寫的數加 7。若小昱在某頁寫的數為 101，則阿帆在該頁寫的數為何？",
+      "clues": [
+        "兩數列首項都是 1，公差分別為 2 與 7",
+        "先算出小昱寫 101 是第幾頁（n − 1 個公差）"
+      ],
+      "options": [
+        "350",
+        "351",
+        "356",
+        "358"
+      ],
+      "answer_index": 1,
+      "solution_steps": [
+        "第 n 頁經過 (n − 1) 次累加：小昱 1 + 2(n − 1) = 101 → n − 1 = 50（即第 51 頁）",
+        "同一頁阿帆累積了 50 個公差 7：1 + 7 × 50 = 351"
+      ],
+      "tactic_fast": "從第 1 頁往後增加了 101 − 1 = 100（代表 50 頁），阿帆一樣增加 50 次 7 → 1 + 350 = 351。",
+      "verify_check": "第 51 頁：小昱 1 + 2×50 = 101，阿帆 1 + 7×50 = 351。",
+      "common_trap": "誤以為增加 50 倍直接算成 7 × 50 = 350（選項 A），忘了加上第 1 頁的起始值 1。"
+    },
+    {
+      "id": "D097-04",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "103年會考 Q23",
+      "pass_rate": 0.4,
+      "section": "weak",
+      "section_label": "官方真題・等差對稱性質",
+      "unit_code": "G8-05",
+      "stem": "若有一等差數列，前九項和為 54，且第一項、第四項、第七項的和為 36，則此等差數列的公差為何？",
+      "clues": [
+        "前 9 項和 S₉ = 9 × 中間項 a₅",
+        "a₁ + a₄ + a₇ = 3 × a₄"
+      ],
+      "options": [
+        "−6",
+        "−3",
+        "3",
+        "6"
+      ],
+      "answer_index": 0,
+      "solution_steps": [
+        "等差數列前九項和 = 9 × a₅ = 54，故第 5 項 a₅ = 6",
+        "又 a₁ + a₄ + a₇ = 3 × a₄ = 36，故第 4 項 a₄ = 12",
+        "公差 d = a₅ − a₄ = 6 − 12 = −6"
+      ],
+      "tactic_fast": "對稱中間項大法：a₅ = 54÷9 = 6，a₄ = 36÷3 = 12，d = a₅ − a₄ = −6！",
+      "verify_check": "d=−6, a₄=12 → a₁=30, a₇=−6, a₁+a₄+a₇=36；a₅=6, S₉=9×6=54，完全成立。",
+      "common_trap": "把公差順序減反（a₄ − a₅），誤選 +6（選項 D）。"
+    },
+    {
+      "id": "D097-05",
+      "question_type": "visual_mcq",
+      "origin_type": "official",
+      "origin_label": "106年會考 Q23",
+      "pass_rate": 0.38,
+      "section": "weak",
+      "section_label": "官方真題・對話應用聯立",
+      "unit_code": "G7-04",
+      "stem": "如圖為阿輝、小薰一起到商店分別買了數杯飲料與在家分飲料的經過。若每杯飲料的價格均相等，則根據圖中的對話，判斷阿輝買了多少杯飲料？",
+      "clues": [
+        "總金額 2000 元，阿輝先付 1000 元，小薰先付剩下的 1000 元",
+        "回家後小薰又還阿輝 120 元，代表阿輝實際飲料費是 1000 − 120 = 880 元"
+      ],
+      "svg_markup": "<svg viewBox=\"0 0 320 124\" role=\"img\" aria-label=\"阿輝與小薰買飲料與分錢對話紀錄\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"124\" rx=\"10\" fill=\"var(--bg-elevated)\"/><rect x=\"16\" y=\"12\" width=\"288\" height=\"28\" rx=\"6\" fill=\"var(--bg-card)\" stroke=\"var(--border-color)\"/><text x=\"24\" y=\"31\" font-size=\"12\" fill=\"var(--text-primary)\">店員：這些飲料總共 2000 元。</text><rect x=\"16\" y=\"48\" width=\"288\" height=\"28\" rx=\"6\" fill=\"var(--bg-card)\" stroke=\"var(--border-color)\"/><text x=\"24\" y=\"67\" font-size=\"12\" fill=\"var(--text-primary)\">阿輝：我先付 1000 元，不夠你幫我出。</text><rect x=\"16\" y=\"84\" width=\"288\" height=\"28\" rx=\"6\" fill=\"var(--bg-card)\" stroke=\"var(--accent-primary)\"/><text x=\"24\" y=\"103\" font-size=\"12\" fill=\"var(--text-primary)\">小薰：我買的比你多 6 杯，還你 120 元。</text></svg>",
+      "options": [
+        "22",
+        "25",
+        "47",
+        "50"
+      ],
+      "answer_index": 0,
+      "solution_steps": [
+        "阿輝先墊 1000 元，小薰補付店內剩下的 1000 元；回家小薰再給阿輝 120 元",
+        "因此阿輝實際花費 = 1000 − 120 = 880 元，小薰實際花費 = 1000 + 120 = 1120 元",
+        "差額 1120 − 880 = 240 元正好是 6 杯價錢 → 每杯 40 元，故阿輝買了 880 ÷ 40 = 22 杯"
+      ],
+      "tactic_fast": "看誰付得多：兩人各付 1000 後小薰還給阿輝 120，所以兩人總消費相差 2×120 = 240 元 = 多買的 6 杯 → 每杯 40 元 → 880 ÷ 40 = 22 杯。",
+      "verify_check": "阿輝 22 杯 × 40 = 880 元；小薰 28 杯 × 40 = 1120 元；880 + 1120 = 2000 元。",
+      "common_trap": "誤以為兩人的差額只有 120 元（忘記兩人平分線上下各差 120），算出每杯 20 元而誤選 47 或 50。"
+    },
+    {
+      "id": "D097-06",
+      "question_type": "visual_mcq",
+      "origin_type": "variant",
+      "origin_label": "圖表變體・聯立交點求解",
+      "pass_rate": null,
+      "section": "weak",
+      "section_label": "看圖選擇・直線交點",
+      "unit_code": "G7-04",
+      "stem": "如圖，坐標平面上直線 L₁：x + y = 5 與直線 L₂：x − y = 1 交於一點 P，請問點 P 的坐標為何？",
+      "clues": [
+        "兩直線交點即為聯立方程式的解",
+        "兩式相加可直接消去 y"
+      ],
+      "svg_markup": "<svg viewBox=\"0 0 320 190\" role=\"img\" aria-label=\"坐標平面上兩直線 L1: x+y=5 與 L2: x−y=1 交於 P 點\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"190\" rx=\"10\" fill=\"var(--bg-elevated)\"/><g stroke=\"var(--border-color)\" stroke-width=\"1\"><line x1=\"40\" y1=\"30\" x2=\"280\" y2=\"30\"/><line x1=\"40\" y1=\"65\" x2=\"280\" y2=\"65\"/><line x1=\"40\" y1=\"100\" x2=\"280\" y2=\"100\"/><line x1=\"40\" y1=\"135\" x2=\"280\" y2=\"135\"/><line x1=\"80\" y1=\"20\" x2=\"80\" y2=\"165\"/><line x1=\"120\" y1=\"20\" x2=\"120\" y2=\"165\"/><line x1=\"160\" y1=\"20\" x2=\"160\" y2=\"165\"/><line x1=\"200\" y1=\"20\" x2=\"200\" y2=\"165\"/><line x1=\"240\" y1=\"20\" x2=\"240\" y2=\"165\"/></g><g stroke=\"var(--svg-stroke)\" stroke-width=\"2\"><line x1=\"30\" y1=\"135\" x2=\"290\" y2=\"135\"/><line x1=\"80\" y1=\"175\" x2=\"80\" y2=\"15\"/></g><line x1=\"70\" y1=\"15\" x2=\"265\" y2=\"170\" stroke=\"var(--accent-primary)\" stroke-width=\"2.5\"/><line x1=\"75\" y1=\"175\" x2=\"275\" y2=\"25\" stroke=\"var(--accent-sky)\" stroke-width=\"2.5\"/><circle cx=\"185\" cy=\"95\" r=\"5\" fill=\"var(--accent-primary)\"/><text x=\"195\" y=\"92\" font-size=\"13\" font-weight=\"bold\" fill=\"var(--text-primary)\">P</text><text x=\"64\" y=\"150\" font-size=\"11\" fill=\"var(--text-secondary)\">O</text><text x=\"278\" y=\"150\" font-size=\"11\" fill=\"var(--text-primary)\">x</text><text x=\"64\" y=\"24\" font-size=\"11\" fill=\"var(--text-primary)\">y</text></svg>",
+      "options": [
+        "(2, 3)",
+        "(3, 2)",
+        "(4, 1)",
+        "(1, 4)"
+      ],
+      "answer_index": 1,
+      "solution_steps": [
+        "兩式相加：(x + y) + (x − y) = 5 + 1 → 2x = 6 → x = 3",
+        "代回 x + y = 5：3 + y = 5 → y = 2",
+        "故交點 P 坐標為 (3, 2)"
+      ],
+      "tactic_fast": "由圖見 P 在第一象限且 x > y（在直線 y = x 下方），兩式相加 2x = 6 → (3, 2)。",
+      "verify_check": "3 + 2 = 5 且 3 − 2 = 1，兩式皆成立。",
+      "common_trap": "寫坐標時把 x 與 y 顛倒選成 (2, 3)（選項 A）。"
+    },
+    {
+      "id": "D097-07",
+      "question_type": "fill",
+      "origin_type": "variant",
+      "origin_label": "填空變體・對標 106年會考 Q5",
+      "pass_rate": null,
+      "section": "sprint",
+      "section_label": "變體填空・聯立消去",
+      "unit_code": "G7-04",
+      "stem": "解二元一次聯立方程式 { 2x + 3y = 13 , 4x − y = 5 }，則 x + y 之值為何？",
+      "clues": [
+        "第二式乘以 3 得 12x − 3y = 15，與第一式相加消去 y",
+        "或先由第二式表示 y = 4x − 5 代入第一式"
+      ],
+      "accepted_answers": [
+        "5"
+      ],
+      "answer_hint": "請輸入整數",
+      "solution_steps": [
+        "將第二式乘以 3：12x − 3y = 15",
+        "與第一式相加：14x = 28 → x = 2",
+        "代回得 y = 4(2) − 5 = 3，故 x + y = 2 + 3 = 5"
+      ],
+      "tactic_fast": "乘 3 相加立刻得出 14x = 28 → x = 2，再得 y = 3，相加為 5。",
+      "verify_check": "2(2)+3(3)=13，4(2)−3=5，成立。",
+      "common_trap": "把第二式乘以 3 時忘記把右邊的 5 乘以 3。"
+    },
+    {
+      "id": "D097-08",
+      "question_type": "fill",
+      "origin_type": "variant",
+      "origin_label": "填空變體・聯立應用題",
+      "pass_rate": null,
+      "section": "sprint",
+      "section_label": "變體填空・票價聯立",
+      "unit_code": "G7-04",
+      "stem": "某展覽成人票每張 120 元，學生票每張 80 元。小華共買了 15 張票，總共花費 1480 元，請問他買了幾張成人票？",
+      "clues": [
+        "設成人票 x 張、學生票 y 張，x + y = 15 且 120x + 80y = 1480",
+        "可用全部先當成學生票來算差額"
+      ],
+      "accepted_answers": [
+        "7"
+      ],
+      "answer_hint": "請輸入整數",
+      "solution_steps": [
+        "設成人票 x 張，則學生票 (15 − x) 張",
+        "依總價列式：120x + 80(15 − x) = 1480",
+        "40x + 1200 = 1480 → 40x = 280 → x = 7"
+      ],
+      "tactic_fast": "假設全買學生票只需 80×15 = 1200 元，多花了 280 元；每換 1 張成人票多 40 元，280 ÷ 40 = 7 張。",
+      "verify_check": "7 × 120 + 8 × 80 = 840 + 640 = 1480 元，共 7 + 8 = 15 張。",
+      "common_trap": "把 80 × 15 算錯，或算出來後答成學生票 8 張。"
+    },
+    {
+      "id": "D097-09",
+      "question_type": "error_spot",
+      "origin_type": "error_spot_adapted",
+      "origin_label": "錯題改編・聯立代回移項失誤",
+      "pass_rate": null,
+      "section": "sprint",
+      "section_label": "糾錯判斷・加減消去法",
+      "unit_code": "G7-04",
+      "stem": "小芳用加減消去法解聯立方程式 { 3x + 2y = 12 (第一式) , x + 2y = 4 (第二式) } 時寫出下列四個步驟，請問她從哪一步開始出錯？",
+      "clues": [
+        "檢查消去 y 之後求出的 x 是否正確",
+        "檢查將 x 代回第一式後的移項方向"
+      ],
+      "shown_steps": [
+        "第一式減第二式：(3x + 2y) − (x + 2y) = 12 − 4",
+        "化簡得：2x = 8，所以 x = 4",
+        "將 x = 4 代回第一式：3(4) + 2y = 12，得 2y = 12 + 12 = 24",
+        "故 y = 12"
+      ],
+      "wrong_step_index": 2,
+      "fix_explanation": "第 3 步開始出錯：12 + 2y = 12 移項時應為 2y = 12 − 12 = 0，因此 y = 0，不是 y = 12。",
+      "solution_steps": [
+        "第 1、2 步正確求出 x = 4",
+        "第 3 步移項錯誤：3(4) = 12 搬到右邊應變為 −12",
+        "正確結果為 2y = 0 → y = 0"
+      ],
+      "tactic_fast": "代回求出另一未知數後，再代回「另一條式子」驗算即可立刻抓錯：4 + 2(12) = 28 ≠ 4。",
+      "verify_check": "x = 4, y = 0 代回：3(4)+0=12，4+0=4，兩式全對。",
+      "common_trap": "把移項變號弄錯，直接把同號常數相加。"
+    },
+    {
+      "id": "D097-10",
+      "question_type": "error_spot",
+      "origin_type": "error_spot_adapted",
+      "origin_label": "錯題改編・代入消去法漏乘係數",
+      "pass_rate": null,
+      "section": "sprint",
+      "section_label": "糾錯判斷・代入消去法",
+      "unit_code": "G7-04",
+      "stem": "阿哲用代入消去法解聯立方程式 { y = 2x − 1 , 3x + 2y = 12 } 時寫出下列四個步驟，請問他從哪一步開始出錯？",
+      "clues": [
+        "代入整段算式時必須加括號",
+        "檢查係數 2 是否乘進括號內的每一項"
+      ],
+      "shown_steps": [
+        "將 y = 2x − 1 代入第二式：3x + 2(2x − 1) = 12",
+        "去括號展開：3x + 4x − 1 = 12",
+        "合併同類項：7x = 13",
+        "解得：x = 13/7"
+      ],
+      "wrong_step_index": 1,
+      "fix_explanation": "第 2 步開始出錯：2(2x − 1) = 4x − 2，不能漏乘常數項 −1！正確為 3x + 4x − 2 = 12 → 7x = 14 → x = 2、y = 3。",
+      "solution_steps": [
+        "第 1 步代入加括號正確",
+        "第 2 步展開漏乘 2 × (−1) = −2",
+        "正確解為 7x = 14 → x = 2、y = 3"
+      ],
+      "tactic_fast": "去括號時口訣「雨露均沾」，括號外面乘以幾，裡面每項都要乘幾。",
+      "verify_check": "x = 2, y = 3 代回：3 = 2(2)−1，3(2)+2(3)=12，成立。",
+      "common_trap": "只乘括號內第一項、忘記乘常數項。"
+    }
+  ]
+}

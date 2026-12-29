@@ -1,0 +1,304 @@
+{
+  "schema_version": "2.0",
+  "day_id": "D-94",
+  "phase": "A",
+  "title": "D-94 階段 A 第 7 天：乘法公式、多項式與直角坐標",
+  "source": "103–106 年國中教育會考數學科官方試題（臺師大心測中心）選編＋結構變體／錯題改編",
+  "questions": [
+    {
+      "id": "D094-01",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "106年會考 Q3",
+      "pass_rate": 0.8,
+      "section": "warmup",
+      "section_label": "官方真題・單項式乘多項式",
+      "unit_code": "G8-01",
+      "stem": "計算 6x · (3 − 2x) 的結果，與下列哪一個式子相同？",
+      "clues": [
+        "使用分配律：6x 分別乘以 3 與 −2x",
+        "x · x = x²"
+      ],
+      "options": [
+        "−12x² + 18x",
+        "−12x² + 3",
+        "16x",
+        "6x"
+      ],
+      "answer_index": 0,
+      "solution_steps": [
+        "分配律展開：6x × 3 − 6x × 2x",
+        "= 18x − 12x²",
+        "依降冪排列為 −12x² + 18x"
+      ],
+      "tactic_fast": "6x 乘進括號兩項，常數項會變成 18x，x² 項為 −12x²，秒選 A。",
+      "verify_check": "代 x = 1：原式 6(3 − 2) = 6；選項 A = −12 + 18 = 6，相等。",
+      "common_trap": "分配律忘記乘第一項的 6x 或把 18x − 12x² 誤以為是同類項相減。"
+    },
+    {
+      "id": "D094-02",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "105年會考 Q3",
+      "pass_rate": 0.7,
+      "section": "warmup",
+      "section_label": "官方真題・多項式四則",
+      "unit_code": "G8-01",
+      "stem": "計算 (2x + 1)(x − 1) − (x² + x − 2) 的結果，與下列哪一個式子相同？",
+      "clues": [
+        "先展開 (2x + 1)(x − 1)",
+        "減去後面整個括號時，裡面的每一項都要變號"
+      ],
+      "options": [
+        "x² − 2x + 1",
+        "x² − 2x − 3",
+        "x² + x − 3",
+        "x² − 3"
+      ],
+      "answer_index": 0,
+      "solution_steps": [
+        "展開前式：(2x + 1)(x − 1) = 2x² − 2x + x − 1 = 2x² − x − 1",
+        "去掉後括號並變號：− x² − x + 2",
+        "合併同類項：(2 − 1)x² + (−1 − 1)x + (−1 + 2) = x² − 2x + 1"
+      ],
+      "tactic_fast": "先看常數項：(1)(−1) − (−2) = −1 + 2 = +1，四個選項中只有 A 常數項是 +1！",
+      "verify_check": "代 x = 2：原式 (5)(1) − (4+2−2) = 5 − 4 = 1；選項 A = 4 − 4 + 1 = 1。",
+      "common_trap": "忘記把 −(−2) 變號成 +2，算成 −1 − 2 = −3 而誤選 B。"
+    },
+    {
+      "id": "D094-03",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "104年會考 Q16",
+      "pass_rate": 0.55,
+      "section": "weak",
+      "section_label": "官方真題・平方差比較",
+      "unit_code": "G8-01",
+      "stem": "判斷下列各式的值，何者最大？",
+      "clues": [
+        "25 = 5²、16 = 4²、9 = 3²、4 = 2²，全部改寫成 a² − b²",
+        "套用平方差公式 (a + b)(a − b)"
+      ],
+      "options": [
+        "25 × 13² − 15²",
+        "16 × 17² − 18²",
+        "9 × 21² − 13²",
+        "4 × 31² − 12²"
+      ],
+      "answer_index": 1,
+      "solution_steps": [
+        "選項 A：(5×13)² − 15² = 65² − 15² = (65+15)(65−15) = 80 × 50 = 4000",
+        "選項 B：(4×17)² − 18² = 68² − 18² = (68+18)(68−18) = 86 × 50 = 4300",
+        "選項 C：(3×21)² − 13² = 63² − 13² = 76 × 50 = 3800",
+        "選項 D：(2×31)² − 12² = 62² − 12² = 74 × 50 = 3700；故選項 B 最大"
+      ],
+      "tactic_fast": "把係數收進平方裡：65²−15²、68²−18²、63²−13²、62²−12²，剛好兩數差都是 50，只要比兩數和誰最大即可（68+18=86 最大）！",
+      "verify_check": "4300 > 4000 > 3800 > 3700，確實為 B。",
+      "common_trap": "把 16 × 17² 硬乘出來，既耗時又容易計算錯誤。"
+    },
+    {
+      "id": "D094-04",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "103年會考 Q15",
+      "pass_rate": 0.4,
+      "section": "weak",
+      "section_label": "官方真題・多項式除法餘式",
+      "unit_code": "G8-01",
+      "stem": "計算多項式 10x³ + 7x² + 15x − 5 除以 5x² 後，得餘式為何？",
+      "clues": [
+        "多項式除法中，餘式的次數必須嚴格小於除式 (5x²) 的次數",
+        "只須留下不能被 5x² 整除的低次項"
+      ],
+      "options": [
+        "(15x − 5) / 5x²",
+        "2x² + 15x − 5",
+        "3x − 1",
+        "15x − 5"
+      ],
+      "answer_index": 3,
+      "solution_steps": [
+        "將被除式拆成可被 x² 整除的部分與剩餘部分：(10x³ + 7x²) + (15x − 5)",
+        "其中 10x³ + 7x² = 5x² · (2x + 7/5)，商式為 2x + 7/5",
+        "剩餘的 15x − 5 次數為 1，低於除式 5x² 的次數 2，故餘式為 15x − 5"
+      ],
+      "tactic_fast": "除以單項式 5x²，凡是次方小於 2 的項（15x − 5）通通原封不動掉進餘式！",
+      "verify_check": "5x²(2x + 7/5) + (15x − 5) = 10x³ + 7x² + 15x − 5，還原正確。",
+      "common_trap": "誤以為 15x − 5 也能除以 5 而寫成 3x − 1（選項 C），或寫成分式形式（選項 A）。"
+    },
+    {
+      "id": "D094-05",
+      "question_type": "visual_mcq",
+      "origin_type": "official",
+      "origin_label": "104年會考 Q2",
+      "pass_rate": 0.84,
+      "section": "weak",
+      "section_label": "官方真題・直角坐標直線",
+      "unit_code": "G7-05",
+      "stem": "已知直線 L 的方程式為 x = 3，直線 M 的方程式為 y = −2，判斷下列何者為直線 L、直線 M 畫在坐標平面上的圖形？",
+      "clues": [
+        "x = 3 是通過 (3, 0) 的鉛垂線（在 y 軸右側）",
+        "y = −2 是通過 (0, −2) 的水平線（在 x 軸下方）"
+      ],
+      "svg_markup": "<svg viewBox=\"0 0 320 175\" role=\"img\" aria-label=\"四個坐標平面選項的直線 L 與 M\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"175\" rx=\"10\" fill=\"var(--bg-elevated)\"/><text x=\"14\" y=\"22\" font-size=\"11\" font-weight=\"bold\" fill=\"var(--text-primary)\">(A)</text><line x1=\"22\" y1=\"48\" x2=\"114\" y2=\"48\" stroke=\"var(--border-color)\" stroke-width=\"1.5\"/><line x1=\"65\" y1=\"14\" x2=\"65\" y2=\"84\" stroke=\"var(--border-color)\" stroke-width=\"1.5\"/><line x1=\"89\" y1=\"18\" x2=\"89\" y2=\"78\" stroke=\"var(--accent-primary)\" stroke-width=\"2\"/><line x1=\"30\" y1=\"32\" x2=\"100\" y2=\"32\" stroke=\"var(--accent-sky)\" stroke-width=\"2\"/><text x=\"92\" y=\"28\" font-size=\"10\" font-weight=\"bold\" fill=\"var(--accent-primary)\">L</text><text x=\"101\" y=\"35\" font-size=\"10\" font-weight=\"bold\" fill=\"var(--accent-sky)\">M</text><text x=\"169\" y=\"22\" font-size=\"11\" font-weight=\"bold\" fill=\"var(--text-primary)\">(B)</text><line x1=\"177\" y1=\"48\" x2=\"269\" y2=\"48\" stroke=\"var(--border-color)\" stroke-width=\"1.5\"/><line x1=\"220\" y1=\"14\" x2=\"220\" y2=\"84\" stroke=\"var(--border-color)\" stroke-width=\"1.5\"/><line x1=\"244\" y1=\"18\" x2=\"244\" y2=\"78\" stroke=\"var(--accent-primary)\" stroke-width=\"2\"/><line x1=\"185\" y1=\"64\" x2=\"255\" y2=\"64\" stroke=\"var(--accent-sky)\" stroke-width=\"2\"/><text x=\"247\" y=\"28\" font-size=\"10\" font-weight=\"bold\" fill=\"var(--accent-primary)\">L</text><text x=\"256\" y=\"67\" font-size=\"10\" font-weight=\"bold\" fill=\"var(--accent-sky)\">M</text><text x=\"14\" y=\"108\" font-size=\"11\" font-weight=\"bold\" fill=\"var(--text-primary)\">(C)</text><line x1=\"22\" y1=\"134\" x2=\"114\" y2=\"134\" stroke=\"var(--border-color)\" stroke-width=\"1.5\"/><line x1=\"65\" y1=\"100\" x2=\"65\" y2=\"170\" stroke=\"var(--border-color)\" stroke-width=\"1.5\"/><line x1=\"30\" y1=\"110\" x2=\"100\" y2=\"110\" stroke=\"var(--accent-primary)\" stroke-width=\"2\"/><line x1=\"81\" y1=\"104\" x2=\"81\" y2=\"164\" stroke=\"var(--accent-sky)\" stroke-width=\"2\"/><text x=\"101\" y=\"113\" font-size=\"10\" font-weight=\"bold\" fill=\"var(--accent-primary)\">L</text><text x=\"84\" y=\"114\" font-size=\"10\" font-weight=\"bold\" fill=\"var(--accent-sky)\">M</text><text x=\"169\" y=\"108\" font-size=\"11\" font-weight=\"bold\" fill=\"var(--text-primary)\">(D)</text><line x1=\"177\" y1=\"134\" x2=\"269\" y2=\"134\" stroke=\"var(--border-color)\" stroke-width=\"1.5\"/><line x1=\"220\" y1=\"100\" x2=\"220\" y2=\"170\" stroke=\"var(--border-color)\" stroke-width=\"1.5\"/><line x1=\"185\" y1=\"110\" x2=\"255\" y2=\"110\" stroke=\"var(--accent-primary)\" stroke-width=\"2\"/><line x1=\"204\" y1=\"104\" x2=\"204\" y2=\"164\" stroke=\"var(--accent-sky)\" stroke-width=\"2\"/><text x=\"256\" y=\"113\" font-size=\"10\" font-weight=\"bold\" fill=\"var(--accent-primary)\">L</text><text x=\"207\" y=\"114\" font-size=\"10\" font-weight=\"bold\" fill=\"var(--accent-sky)\">M</text></svg>",
+      "options": [
+        "圖 (A)",
+        "圖 (B)",
+        "圖 (C)",
+        "圖 (D)"
+      ],
+      "answer_index": 1,
+      "solution_steps": [
+        "x = 3 上所有點 x 坐標都是 3（正數），故為 y 軸右側的鉛直線 L",
+        "y = −2 上所有點 y 坐標都是 −2（負數），故為 x 軸下方的水平線 M",
+        "對照四圖，只有圖 (B) 的 L 在 y 軸右方且垂直 x 軸、M 在 x 軸下方且平行 x 軸"
+      ],
+      "tactic_fast": "「x = 常數」是直的（x = 3 在右邊）；「y = 常數」是橫的（y = −2 在下面），立刻鎖定圖 (B)。",
+      "verify_check": "圖 (B) 兩線交於 (3, −2) 在第四象限，完全符合 x=3, y=−2。",
+      "common_trap": "把 x = 3 與 y = 3 搞混（選成水平的 L），或把 y = −2 畫到 x 軸上方（選成圖 A）。"
+    },
+    {
+      "id": "D094-06",
+      "question_type": "visual_mcq",
+      "origin_type": "official",
+      "origin_label": "106年會考 Q13",
+      "pass_rate": 0.64,
+      "section": "weak",
+      "section_label": "官方真題・坐標旋轉",
+      "unit_code": "G7-05",
+      "stem": "已知坐標平面上有一長方形 ABCD，其坐標分別為 A(0, 0)、B(2, 0)、C(2, 1)、D(0, 1)。今固定 B 點並將此長方形依順時針方向旋轉，如圖所示。若旋轉後 C 點的坐標為 (3, 0)，則旋轉後 D 點的坐標為何？",
+      "clues": [
+        "原本 AB = CD = 2、BC = AD = 1",
+        "順時針旋轉 90° 後，原本水平的長邊 CD 變成鉛直向上"
+      ],
+      "svg_markup": "<svg viewBox=\"0 0 320 130\" role=\"img\" aria-label=\"坐標平面上長方形 ABCD 繞 B 點順時針旋轉\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"130\" rx=\"10\" fill=\"var(--bg-elevated)\"/><line x1=\"30\" y1=\"100\" x2=\"290\" y2=\"100\" stroke=\"var(--svg-stroke)\" stroke-width=\"1.5\"/><line x1=\"70\" y1=\"115\" x2=\"70\" y2=\"15\" stroke=\"var(--svg-stroke)\" stroke-width=\"1.5\"/><rect x=\"70\" y=\"65\" width=\"70\" height=\"35\" fill=\"var(--border-color)\" stroke=\"var(--svg-stroke)\" stroke-width=\"1.5\"/><rect x=\"140\" y=\"30\" width=\"35\" height=\"70\" fill=\"none\" stroke=\"var(--accent-primary)\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><text x=\"54\" y=\"63\" font-size=\"11\" fill=\"var(--text-primary)\">D(0,1)</text><text x=\"54\" y=\"114\" font-size=\"11\" fill=\"var(--text-secondary)\">A</text><text x=\"132\" y=\"114\" font-size=\"11\" fill=\"var(--text-primary)\">B(2,0)</text><text x=\"144\" y=\"62\" font-size=\"11\" fill=\"var(--text-primary)\">C</text><text x=\"180\" y=\"96\" font-size=\"11\" fill=\"var(--accent-primary)\">C'(3,0)</text><text x=\"180\" y=\"34\" font-size=\"11\" font-weight=\"bold\" fill=\"var(--accent-primary)\">D'(?)</text></svg>",
+      "options": [
+        "(2, 2)",
+        "(2, 3)",
+        "(3, 3)",
+        "(3, 2)"
+      ],
+      "answer_index": 3,
+      "solution_steps": [
+        "B(2, 0) 固定不動，原本 C(2, 1) 轉到 C'(3, 0)，代表長方形繞 B 順時針旋轉了 90°",
+        "旋轉後長邊 B'C' 變成沿正 x 軸長 1（從 (2,0) 到 (3,0)）",
+        "長邊 C'D' 與 B'C' 垂直且長為 2（朝正 y 軸上方），故 D' 坐標為 (3, 0 + 2) = (3, 2)"
+      ],
+      "tactic_fast": "從 B(2,0) 出發：旋轉前長 2、寬 1 躺在 x 軸上；順時針轉 90° 站起來，寬 1 在 x 軸 (2→3)、長 2 往上 (0→2)，對角頂點 D' 就是 (3, 2)！",
+      "verify_check": "檢查兩點距離：C'(3,0) 到 D'(3,2) 長為 2 = CD，且 ∠B C' D' = 90°。",
+      "common_trap": "把寬 1 與長 2 搞反，選成 (2, 3) 或 (3, 3)。"
+    },
+    {
+      "id": "D094-07",
+      "question_type": "fill",
+      "origin_type": "variant",
+      "origin_label": "填空變體・對標 104年會考 Q16",
+      "pass_rate": null,
+      "section": "sprint",
+      "section_label": "變體填空・平方差公式",
+      "unit_code": "G8-01",
+      "stem": "利用乘法公式計算 103² − 97² 之值為何？",
+      "clues": [
+        "套用平方差公式 a² − b² = (a + b)(a − b)",
+        "103 + 97 = 200"
+      ],
+      "accepted_answers": [
+        "1200"
+      ],
+      "answer_hint": "請輸入整數",
+      "solution_steps": [
+        "套用平方差公式：103² − 97² = (103 + 97)(103 − 97)",
+        "= 200 × 6 = 1200"
+      ],
+      "tactic_fast": "兩數和 200 × 兩數差 6 = 1200，心算秒殺。",
+      "verify_check": "103² = 10609，97² = 9409，10609 − 9409 = 1200。",
+      "common_trap": "誤以為 (103 − 97)² = 36。"
+    },
+    {
+      "id": "D094-08",
+      "question_type": "fill",
+      "origin_type": "variant",
+      "origin_label": "填空變體・和平方公式求值",
+      "pass_rate": null,
+      "section": "sprint",
+      "section_label": "變體填空・乘法公式變形",
+      "unit_code": "G8-01",
+      "stem": "若 a + b = 9，ab = 14，則 a² + b² 之值為何？",
+      "clues": [
+        "利用和平方公式：(a + b)² = a² + 2ab + b²",
+        "移項得 a² + b² = (a + b)² − 2ab"
+      ],
+      "accepted_answers": [
+        "53"
+      ],
+      "answer_hint": "請輸入整數",
+      "solution_steps": [
+        "由 (a + b)² = a² + 2ab + b²，得 a² + b² = (a + b)² − 2ab",
+        "代入 a + b = 9、ab = 14：9² − 2(14) = 81 − 28 = 53"
+      ],
+      "tactic_fast": "a + b = 9 且 ab = 14，可直接猜出 2 與 7！2² + 7² = 4 + 49 = 53。",
+      "verify_check": "81 − 28 = 53，與 2² + 7² = 53 完全一致。",
+      "common_trap": "忘記減去 2ab 只減了一個 ab（算出 67），或直接答成 9² = 81。"
+    },
+    {
+      "id": "D094-09",
+      "question_type": "error_spot",
+      "origin_type": "error_spot_adapted",
+      "origin_label": "錯題改編・差平方公式漏掉中間項",
+      "pass_rate": null,
+      "section": "sprint",
+      "section_label": "糾錯判斷・差平方公式",
+      "unit_code": "G8-01",
+      "stem": "小敏利用乘法公式展開 (3x − 2)² 時寫出下列三個步驟，請問她從哪一步開始出錯？",
+      "clues": [
+        "(a − b)² = a² − 2ab + b²",
+        "不可直接把平方分配給括號內的每一項"
+      ],
+      "shown_steps": [
+        "套用差平方公式：(3x)² − 2²",
+        "計算平方項：9x² − 4",
+        "寫下結果：9x² − 4"
+      ],
+      "wrong_step_index": 0,
+      "fix_explanation": "第 1 步就出錯：(3x − 2)² 必須依差平方公式展開為 (3x)² − 2(3x)(2) + 2² = 9x² − 12x + 4，不可漏掉 −2ab 且最後一項應為 +4。",
+      "solution_steps": [
+        "第 1 步錯誤地寫成 (a − b)² = a² − b²",
+        "正確套用差平方公式：(3x)² − 2(3x)(2) + 2²",
+        "正解為 9x² − 12x + 4"
+      ],
+      "tactic_fast": "代 x = 1 檢查：(3−2)² = 1，但 9(1)−4 = 5 ≠ 1，一眼識破！",
+      "verify_check": "x = 1 時 9(1) − 12(1) + 4 = 1，吻合。",
+      "common_trap": "把 (a − b)² 與平方差 (a + b)(a − b) 搞混。"
+    },
+    {
+      "id": "D094-10",
+      "question_type": "error_spot",
+      "origin_type": "error_spot_adapted",
+      "origin_label": "錯題改編・多項式減法常數項變號",
+      "pass_rate": null,
+      "section": "sprint",
+      "section_label": "糾錯判斷・多項式減法",
+      "unit_code": "G8-01",
+      "stem": "阿達化簡多項式 (5x² − 3x + 2) − (2x² − 4x + 7) 時寫出下列三個步驟，請問他從哪一步開始出錯？",
+      "clues": [
+        "減去後面整個括號時，括號內三項的符號都要反轉",
+        "檢查常數項 +7 變號後是什麼"
+      ],
+      "shown_steps": [
+        "去括號：5x² − 3x + 2 − 2x² + 4x + 7",
+        "同類項合併：(5 − 2)x² + (−3 + 4)x + (2 + 7)",
+        "寫下答案：3x² + x + 9"
+      ],
+      "wrong_step_index": 0,
+      "fix_explanation": "第 1 步就出錯：−(2x² − 4x + 7) 去括號後，+7 也要變號成 −7，不是 +7！正確合併應為 3x² + x − 5。",
+      "solution_steps": [
+        "第 1 步漏變最後一項符號：−(+7) = −7",
+        "正確去括號：5x² − 3x + 2 − 2x² + 4x − 7",
+        "正解為 3x² + x − 5"
+      ],
+      "tactic_fast": "括號前面有負號，用紅筆從負號畫三條線連到括號裡的三個數提醒自己變號三次。",
+      "verify_check": "常數項 2 − 7 = −5。",
+      "common_trap": "變了前兩項的符號，到了最後一項就忘記變。"
+    }
+  ]
+}

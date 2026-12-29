@@ -1,0 +1,306 @@
+{
+  "schema_version": "2.0",
+  "day_id": "D-98",
+  "phase": "A",
+  "title": "D-98 階段 A 第 3 天：一元一次方程式與不等式列式",
+  "source": "103–106 年國中教育會考數學科官方試題（臺師大心測中心）選編＋結構變體／錯題改編",
+  "questions": [
+    {
+      "id": "D098-01",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "104年會考 Q22",
+      "pass_rate": 0.31,
+      "section": "warmup",
+      "section_label": "官方真題・比例與代數",
+      "unit_code": "G7-03",
+      "stem": "已知甲校原有 1016 人，乙校原有 1028 人，寒假期間甲、乙兩校人數變動的原因只有轉出與轉入兩種，且轉出的人數比為 1 : 3，轉入的人數比也為 1 : 3。若寒假結束開學時甲、乙兩校人數相同，則乙校開學時的人數與原有的人數相差多少？",
+      "clues": [
+        "設甲轉出 x、乙轉出 3x；甲轉入 y、乙轉入 3y",
+        "甲變動量 = y − x，乙變動量 = 3(y − x)"
+      ],
+      "options": [
+        "6",
+        "9",
+        "12",
+        "18"
+      ],
+      "answer_index": 3,
+      "solution_steps": [
+        "設甲淨變動量為 d = y − x，則乙淨變動量為 3d",
+        "開學時兩校人數相同：1016 + d = 1028 + 3d",
+        "解得 2d = −12，故 d = −6；乙校變動量為 |3 × (−6)| = 18（人）"
+      ],
+      "tactic_fast": "兩校原來相差 12 人，乙變動量是甲的 3 倍，差距 2 倍 = 12 → 甲少 6、乙少 18！",
+      "verify_check": "甲 = 1016 − 6 = 1010；乙 = 1028 − 18 = 1010，兩校人數相同。",
+      "common_trap": "算出 |d| = 6 就直接選 A，忘了題目問的是乙校（3d）。"
+    },
+    {
+      "id": "D098-02",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "105年會考 Q1",
+      "pass_rate": 0.85,
+      "section": "warmup",
+      "section_label": "官方真題・方程式的解",
+      "unit_code": "G7-04",
+      "stem": "x = −3，y = 1 為下列哪一個二元一次方程式的解？",
+      "clues": [
+        "將 x = −3、y = 1 依序代入各選項",
+        "使等號左右兩邊相等者即為解"
+      ],
+      "options": [
+        "x + 2y = −1",
+        "x − 2y = 1",
+        "2x + 3y = 6",
+        "2x − 3y = −6"
+      ],
+      "answer_index": 0,
+      "solution_steps": [
+        "代入選項 A：−3 + 2(1) = −3 + 2 = −1，等式成立",
+        "驗證 B：−3 − 2 = −5 ≠ 1；C：−6 + 3 = −3 ≠ 6；D：−6 − 3 = −9 ≠ −6"
+      ],
+      "tactic_fast": "直接把 (−3, 1) 代入選項 A，第一眼就成立，節省時間。",
+      "verify_check": "(−3) + 2×(1) = −1，左右完全相等。",
+      "common_trap": "代負數時看漏負號，把 2(−3)+3(1) 算成 +9。"
+    },
+    {
+      "id": "D098-03",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "106年會考 Q10",
+      "pass_rate": 0.73,
+      "section": "weak",
+      "section_label": "官方真題・折扣不等式",
+      "unit_code": "G7-07",
+      "stem": "已知在卡樂芙超市內購物總金額超過 190 元時，購物總金額有打八折的優惠。安妮帶 200 元到卡樂芙超市買棒棒糖，若棒棒糖每根 9 元，則她最多可買多少根棒棒糖？",
+      "clues": [
+        "超過 190 元可打八折（× 0.8）",
+        "9 × 22 = 198 > 190，代表買到 22 根以上就有八折"
+      ],
+      "options": [
+        "22",
+        "23",
+        "27",
+        "28"
+      ],
+      "answer_index": 2,
+      "solution_steps": [
+        "設買 x 根（先假設原價超過 190 元，即 x ≥ 22）",
+        "打八折後金額為 9x × 0.8 = 7.2x ≤ 200",
+        "解得 x ≤ 200 ÷ 7.2 ≈ 27.77，因 x 為整數且 9×27 = 243 > 190，故最多 27 根"
+      ],
+      "tactic_fast": "先確認超過 190 元（買 22 根以上）就打八折，用 200 ÷ (9×0.8) = 200 ÷ 7.2 ≈ 27.7 → 27。",
+      "verify_check": "27 根原價 243 元 > 190，八折為 243 × 0.8 = 194.4 ≤ 200；28 根為 252 × 0.8 = 201.6 > 200。",
+      "common_trap": "沒注意到超過 190 元打八折，直接算 200 ÷ 9 ≈ 22.2 而誤選 22（選項 A）。"
+    },
+    {
+      "id": "D098-04",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "104年會考 Q14",
+      "pass_rate": 0.55,
+      "section": "weak",
+      "section_label": "官方真題・整數解判斷",
+      "unit_code": "G8-04",
+      "stem": "判斷一元二次方程式 x² − 8x − a = 0 中的 a 為下列哪一個數時，可使得此方程式的兩根均為整數？",
+      "clues": [
+        "配方：x² − 8x + 16 = a + 16",
+        "兩根為整數代表 16 + a 必須是完全平方數"
+      ],
+      "options": [
+        "12",
+        "16",
+        "20",
+        "24"
+      ],
+      "answer_index": 2,
+      "solution_steps": [
+        "將 x² − 8x − a = 0 移項配方：(x − 4)² = 16 + a",
+        "兩根為 4 ± √(16 + a)，欲為整數則 16 + a 必須是完全平方數",
+        "逐項代入：16+12=28、16+16=32、16+20=36=6²、16+24=40，故選 a = 20"
+      ],
+      "tactic_fast": "直接配方 (x−4)² = 16 + a，把四個選項加 16，只有 36 是完全平方數。",
+      "verify_check": "a = 20 時 x² − 8x − 20 = (x − 10)(x + 2) = 0，兩根 10 與 −2 皆為整數。",
+      "common_trap": "未移項就代入，誤算 16 − a 而找不到對應選項或代錯符號。"
+    },
+    {
+      "id": "D098-05",
+      "question_type": "visual_mcq",
+      "origin_type": "official",
+      "origin_label": "104年會考 Q19",
+      "pass_rate": 0.46,
+      "section": "weak",
+      "section_label": "官方真題・線段重疊代數",
+      "unit_code": "G7-03",
+      "stem": "如圖為甲、乙、丙三根筆直的木棍平行擺放在地面上的情形。已知乙有一部分只與甲重疊，其餘部分只與丙重疊，甲沒有與乙重疊的部分的長度為 1 公尺，丙沒有與乙重疊的部分的長度為 2 公尺。若乙的長度最長且甲、乙的長度相差 x 公尺，乙、丙的長度相差 y 公尺，則乙的長度為多少公尺？",
+      "clues": [
+        "乙長度 = (甲與乙重疊) + (乙與丙重疊)",
+        "甲 = 乙 − x，丙 = 乙 − y"
+      ],
+      "svg_markup": "<svg viewBox=\"0 0 320 130\" role=\"img\" aria-label=\"甲、乙、丙三根筆直木棍平行擺放重疊示意圖\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"130\" rx=\"10\" fill=\"var(--bg-elevated)\"/><rect x=\"30\" y=\"36\" width=\"120\" height=\"12\" rx=\"2\" fill=\"var(--accent-sky)\" stroke=\"var(--svg-stroke)\" stroke-width=\"1\"/><rect x=\"75\" y=\"54\" width=\"160\" height=\"12\" rx=\"2\" fill=\"var(--accent-primary)\" stroke=\"var(--svg-stroke)\" stroke-width=\"1\"/><rect x=\"150\" y=\"72\" width=\"130\" height=\"12\" rx=\"2\" fill=\"var(--bg-card)\" stroke=\"var(--svg-stroke)\" stroke-width=\"1.5\"/><line x1=\"30\" y1=\"22\" x2=\"75\" y2=\"22\" stroke=\"var(--text-secondary)\" stroke-width=\"1.5\"/><line x1=\"235\" y1=\"96\" x2=\"280\" y2=\"96\" stroke=\"var(--text-secondary)\" stroke-width=\"1.5\"/><text x=\"16\" y=\"46\" font-size=\"12\" font-weight=\"bold\" fill=\"var(--text-primary)\">甲</text><text x=\"148\" y=\"46\" font-size=\"12\" font-weight=\"bold\" fill=\"var(--text-primary)\">乙</text><text x=\"286\" y=\"82\" font-size=\"12\" font-weight=\"bold\" fill=\"var(--text-primary)\">丙</text><text x=\"38\" y=\"18\" font-size=\"11\" fill=\"var(--text-secondary)\">1 公尺</text><text x=\"240\" y=\"114\" font-size=\"11\" fill=\"var(--text-secondary)\">2 公尺</text></svg>",
+      "options": [
+        "x + y + 3",
+        "x + y + 1",
+        "x + y − 1",
+        "x + y − 3"
+      ],
+      "answer_index": 0,
+      "solution_steps": [
+        "設乙長 L，則甲長 L − x、丙長 L − y",
+        "乙分成兩段：左段為甲與乙重疊 = (L − x) − 1，右段為乙與丙重疊 = (L − y) − 2",
+        "相加等於乙長：L = (L − x − 1) + (L − y − 2) = 2L − x − y − 3，移項得 L = x + y + 3"
+      ],
+      "tactic_fast": "代數字秒殺：設甲=4, 乙=5 (x=1), 丙=5 (y=0)？不行，檢查：重疊段=(4−1)+(5−2)=6≠5；設乙=6, 甲=5(x=1), 丙=4(y=2) → 重疊=(5−1)+(4−2)=6=乙，此時 x+y+3 = 1+2+3 = 6 吻合！",
+      "verify_check": "代數反檢：(乙−x−1)+(乙−y−2) = (x+y+2)+(x+y+1)... 若乙=x+y+3，則甲=y+2、丙=x+1，重疊合計=(y+1)+(x−1)=x+y... 注意這題重疊加起來等於乙：甲重疊=甲−1=y+2, 丙重疊=丙−2=x+1, 和=x+y+3=乙！",
+      "common_trap": "把甲、丙未重疊長度當成加負號，誤選 x + y − 3（選項 D）。"
+    },
+    {
+      "id": "D098-06",
+      "question_type": "visual_mcq",
+      "origin_type": "official",
+      "origin_label": "105年會考 Q19",
+      "pass_rate": 0.36,
+      "section": "weak",
+      "section_label": "官方真題・資費方案不等式",
+      "unit_code": "G7-07",
+      "stem": "表(一)為小潔打算在某電信公司購買一支 MAT 手機與搭配一個門號的兩種方案（兩年內不可變更月租費）。此公司每個月收取通話費與月租費的方式如下：若通話費超過月租費，只收通話費；若通話費不超過月租費，只收月租費。若小潔每個月的通話費均為 x 元，x 為 400 到 600 之間的整數，則在不考慮其他費用並使用兩年的情況下，x 至少為多少才會使得選擇乙方案的總花費比甲方案便宜？",
+      "clues": [
+        "使用兩年共 24 個月；因 400 ≤ x ≤ 600，甲每月付 x 元，乙每月付 600 元",
+        "列不等式：乙總花費 < 甲總花費"
+      ],
+      "svg_markup": "<svg viewBox=\"0 0 320 130\" role=\"img\" aria-label=\"表(一)甲乙兩方案月租費與手機價格對照表\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"130\" rx=\"10\" fill=\"var(--bg-elevated)\"/><rect x=\"18\" y=\"14\" width=\"284\" height=\"102\" rx=\"6\" fill=\"var(--bg-card)\" stroke=\"var(--border-color)\" stroke-width=\"1.5\"/><line x1=\"18\" y1=\"46\" x2=\"302\" y2=\"46\" stroke=\"var(--border-color)\" stroke-width=\"1.5\"/><line x1=\"18\" y1=\"80\" x2=\"302\" y2=\"80\" stroke=\"var(--border-color)\" stroke-width=\"1.5\"/><line x1=\"138\" y1=\"14\" x2=\"138\" y2=\"116\" stroke=\"var(--border-color)\" stroke-width=\"1.5\"/><line x1=\"220\" y1=\"14\" x2=\"220\" y2=\"116\" stroke=\"var(--border-color)\" stroke-width=\"1.5\"/><text x=\"160\" y=\"35\" font-size=\"12\" font-weight=\"bold\" fill=\"var(--text-primary)\">甲方案</text><text x=\"242\" y=\"35\" font-size=\"12\" font-weight=\"bold\" fill=\"var(--text-primary)\">乙方案</text><text x=\"28\" y=\"68\" font-size=\"12\" fill=\"var(--text-primary)\">門號月租費(元)</text><text x=\"168\" y=\"68\" font-size=\"12\" font-weight=\"bold\" fill=\"var(--accent-primary)\">400</text><text x=\"250\" y=\"68\" font-size=\"12\" font-weight=\"bold\" fill=\"var(--accent-primary)\">600</text><text x=\"28\" y=\"102\" font-size=\"12\" fill=\"var(--text-primary)\">MAT手機價格(元)</text><text x=\"160\" y=\"102\" font-size=\"12\" font-weight=\"bold\" fill=\"var(--text-primary)\">15000</text><text x=\"242\" y=\"102\" font-size=\"12\" font-weight=\"bold\" fill=\"var(--text-primary)\">13000</text></svg>",
+      "options": [
+        "500",
+        "516",
+        "517",
+        "600"
+      ],
+      "answer_index": 2,
+      "solution_steps": [
+        "400 ≤ x ≤ 600 時，甲方案每月通話費不低於 400，故每月繳 x 元；乙方案不超過 600，每月固定繳 600 元",
+        "兩年（24 個月）總花費：甲 = 15000 + 24x，乙 = 13000 + 24 × 600 = 27400",
+        "乙比甲便宜：27400 < 15000 + 24x → 12400 < 24x → x > 516.66...，故最小整數 x = 517"
+      ],
+      "tactic_fast": "乙手機便宜 2000 元，換算到 24 個月平均每月可多折抵 2000/24 ≈ 83.33 元，故 600 − 83.33 = 516.67，x 至少要 517！",
+      "verify_check": "x = 516 時甲 = 15000 + 12384 = 27384 < 27400（乙較貴）；x = 517 時甲 = 27408 > 27400（乙較便宜）。",
+      "common_trap": "算出 516.67 卻無條件捨去選成 516（選項 B）。"
+    },
+    {
+      "id": "D098-07",
+      "question_type": "fill",
+      "origin_type": "variant",
+      "origin_label": "填空變體・一元一次方程式求解",
+      "pass_rate": null,
+      "section": "sprint",
+      "section_label": "變體填空・去括號解方程式",
+      "unit_code": "G7-03",
+      "stem": "解一元一次方程式 3(2x − 5) − 2(x − 4) = 13，則 x 之值為何？",
+      "clues": [
+        "注意 −2(x − 4) = −2x + 8",
+        "合併 x 項與常數項後再移項"
+      ],
+      "accepted_answers": [
+        "5"
+      ],
+      "answer_hint": "請輸入整數",
+      "solution_steps": [
+        "展開括號：6x − 15 − 2x + 8 = 13",
+        "化簡：4x − 7 = 13",
+        "移項：4x = 20，故 x = 5"
+      ],
+      "tactic_fast": "小心 −2 × (−4) = +8，−15 + 8 = −7，移過去變 13 + 7 = 20，除以 4 得 5。",
+      "verify_check": "代回 x = 5：3(10 − 5) − 2(5 − 4) = 15 − 2 = 13。",
+      "common_trap": "把 −2(x − 4) 展開成 −2x − 8，導致算出錯誤答案。"
+    },
+    {
+      "id": "D098-08",
+      "question_type": "fill",
+      "origin_type": "variant",
+      "origin_label": "填空變體・一元一次方程式列式",
+      "pass_rate": null,
+      "section": "sprint",
+      "section_label": "變體填空・文字轉列式",
+      "unit_code": "G7-03",
+      "stem": "某數的 3 倍減去 7，恰好等於該數的 1/2 加上 8，則此數為何？",
+      "clues": [
+        "設此數為 x，依序寫出 3x − 7 = (1/2)x + 8",
+        "先移項整理或兩邊同乘 2"
+      ],
+      "accepted_answers": [
+        "6"
+      ],
+      "answer_hint": "請輸入整數",
+      "solution_steps": [
+        "設此數為 x，依題意列式：3x − 7 = (1/2)x + 8",
+        "移項得：(3 − 1/2)x = 8 + 7 → (5/2)x = 15",
+        "兩邊同乘 2/5：x = 6"
+      ],
+      "tactic_fast": "2.5x = 15，15 ÷ 2.5 = 6。",
+      "verify_check": "6 的 3 倍減 7 = 18 − 7 = 11；6 的一半加 8 = 3 + 8 = 11，相等。",
+      "common_trap": "移項變號弄反，把 8 + 7 算成 8 − 7 = 1。"
+    },
+    {
+      "id": "D098-09",
+      "question_type": "error_spot",
+      "origin_type": "error_spot_adapted",
+      "origin_label": "錯題改編・同乘去分母漏乘常數項",
+      "pass_rate": null,
+      "section": "sprint",
+      "section_label": "糾錯判斷・去分母陷阱",
+      "unit_code": "G7-03",
+      "stem": "小美在解方程式 (x + 1)/2 − (x − 2)/3 = 1 時寫出下列四個步驟，請問她從哪一步開始出錯？",
+      "clues": [
+        "等量乘法公理要求等號兩邊「每一項」都要同乘以 6",
+        "檢查常數項 1 是否有乘以 6"
+      ],
+      "shown_steps": [
+        "兩邊同乘以 6 去分母：3(x + 1) − 2(x − 2) = 1",
+        "去括號展開：3x + 3 − 2x + 4 = 1",
+        "合併同類項：x + 7 = 1",
+        "移項得：x = −6"
+      ],
+      "wrong_step_index": 0,
+      "fix_explanation": "第 1 步就出錯：等號左邊乘以 6，右邊的常數 1 也必須同乘以 6 變成 6！正確應為 3(x + 1) − 2(x − 2) = 6，解得 x + 7 = 6 → x = −1。",
+      "solution_steps": [
+        "第 1 步漏乘右邊的 1：應為 3(x + 1) − 2(x − 2) = 6",
+        "展開合併得 x + 7 = 6",
+        "正解為 x = −1"
+      ],
+      "tactic_fast": "去分母最常錯在「沒分母的常數項忘記乘以公倍數」。",
+      "verify_check": "代 x = −1 回原式：(0)/2 − (−3)/3 = 0 − (−1) = 1，成立。",
+      "common_trap": "看到分數被消掉了就很開心，忘記右邊的整數也要跟著乘以 6。"
+    },
+    {
+      "id": "D098-10",
+      "question_type": "error_spot",
+      "origin_type": "error_spot_adapted",
+      "origin_label": "錯題改編・括號前負號未分配",
+      "pass_rate": null,
+      "section": "sprint",
+      "section_label": "糾錯判斷・負號展開",
+      "unit_code": "G7-03",
+      "stem": "阿凱在解方程式 5 − 2(3x − 1) = 19 時寫出下列四個步驟，請問他從哪一步開始出錯？",
+      "clues": [
+        "−2 要乘以括號內的每一項",
+        "注意 −2 × (−1) 的正負號"
+      ],
+      "shown_steps": [
+        "去括號：5 − 6x − 2 = 19",
+        "化簡左邊：3 − 6x = 19",
+        "移項：−6x = 16",
+        "解得：x = −8/3"
+      ],
+      "wrong_step_index": 0,
+      "fix_explanation": "第 1 步就出錯：−2(3x − 1) = −6x + 2，常數項應為 +2 而非 −2。正確為 5 − 6x + 2 = 19 → 7 − 6x = 19 → −6x = 12 → x = −2。",
+      "solution_steps": [
+        "第 1 步錯將 −2 × (−1) 寫成 −2",
+        "正確展開為 5 − 6x + 2 = 19",
+        "解得 −6x = 12，故 x = −2"
+      ],
+      "tactic_fast": "括號前面有負號與係數時，用箭頭標出「兩次乘法」就不會漏掉後面的負負得正。",
+      "verify_check": "代 x = −2：5 − 2(−6 − 1) = 5 − 2(−7) = 5 + 14 = 19。",
+      "common_trap": "只把負號給第一項 −6x，第二項卻照抄 −2。"
+    }
+  ]
+}

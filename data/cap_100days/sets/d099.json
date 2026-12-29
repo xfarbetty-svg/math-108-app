@@ -1,0 +1,318 @@
+{
+  "schema_version": "2.0",
+  "day_id": "D-99",
+  "phase": "A",
+  "spec_version": "v1.3.1",
+  "title": "D-99 階段 A 第 2 天：100% 官方真題（9 單選＋1 非選）",
+  "source": "臺師大心測中心 104–106 年國中教育會考數學科官方試題（零變體・零改編）",
+  "questions": [
+    {
+      "id": "D099-01",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "104年會考 Q1",
+      "pass_rate": 0.82,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G7-02",
+      "stem": "算式 (−1又1/2) × (−3又1/4) × 2/3 之值為何？",
+      "clues": [
+        "帶分數先化成假分數",
+        "負負得正，先約分再乘"
+      ],
+      "options": [
+        "1/4",
+        "11/12",
+        "11/4",
+        "13/4"
+      ],
+      "answer_index": 3,
+      "solution_steps": [
+        "化為假分數：−1又1/2 = −3/2，−3又1/4 = −13/4",
+        "負負得正：(+3/2) × (13/4) × (2/3)",
+        "分子分母約掉 3 與 2，得 13/4"
+      ],
+      "tactic_fast": "(−3/2) × (2/3) 乘積 = −1，直接乘 (−13/4) 得 +13/4。",
+      "verify_check": "估算：1.5 × 3.25 × 0.67 ≈ 3.25 = 13/4。",
+      "common_trap": "把 3又1/4 錯算成 11/4，導致誤選 C。"
+    },
+    {
+      "id": "D099-02",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "105年會考 Q2",
+      "pass_rate": 0.84,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G7-02",
+      "stem": "算式 [−5 − (−11)] ÷ (3/2 × 4) 之值為何？",
+      "clues": [
+        "先算中括號與小括號內部",
+        "減負等於加正"
+      ],
+      "options": [
+        "1",
+        "16",
+        "−8/3",
+        "−128/3"
+      ],
+      "answer_index": 0,
+      "solution_steps": [
+        "左括號：−5 − (−11) = −5 + 11 = 6",
+        "右括號：3/2 × 4 = 6",
+        "兩者相除：6 ÷ 6 = 1"
+      ],
+      "tactic_fast": "左右兩邊括號各自算完都是 6，6 ÷ 6 = 1 秒殺。",
+      "verify_check": "(11 − 5) ÷ (1.5 × 4) = 6 ÷ 6 = 1。",
+      "common_trap": "把 −5 − (−11) 算成 −16，或把 ÷ (3/2 × 4) 漏掉括號直接寫 ÷ 3/2 × 4。"
+    },
+    {
+      "id": "D099-03",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "106年會考 Q8",
+      "pass_rate": 0.52,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G7-02",
+      "stem": "下列選項中所表示的數，哪一個與 252 的最大公因數為 42？",
+      "clues": [
+        "先將 252 與 42 做質因數分解",
+        "最大公因數取共同質因數的最小次方"
+      ],
+      "options": [
+        "2 × 3 × 5² × 7²",
+        "2 × 3² × 5 × 7²",
+        "2² × 3 × 5² × 7",
+        "2² × 3² × 5 × 7"
+      ],
+      "answer_index": 0,
+      "solution_steps": [
+        "252 = 2² × 3² × 7，42 = 2¹ × 3¹ × 7¹",
+        "最大公因數為 42 代表該數的 2 與 3 的次方都必須剛好是 1 次，且至少有 7¹",
+        "檢查選項：只有選項 A (2¹ × 3¹ × 5² × 7²) 滿足 2 與 3 皆為 1 次方"
+      ],
+      "tactic_fast": "看到 252 = 2²×3²×7 而 42 = 2×3×7，選項的 2 和 3 都只能有 1 次，直接秒殺 A。",
+      "verify_check": "gcd(2×3×5²×7², 2²×3²×7) = 2¹×3¹×7¹ = 42。",
+      "common_trap": "誤選選項 B 導致 3² 與 252 的 3² 取出 3² = 9，最大公因數變成 126。"
+    },
+    {
+      "id": "D099-04",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "104年會考 Q24",
+      "pass_rate": 0.26,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G7-02",
+      "stem": "將甲、乙、丙三個正分數化為最簡分數後，其分子分別為 6、15、10，其分母的最小公倍數為 360。判斷甲、乙、丙三數的大小關係為何？",
+      "clues": [
+        "360 = 2³ × 3² × 5",
+        "最簡分數的分子與分母互質"
+      ],
+      "options": [
+        "乙 > 甲 > 丙",
+        "乙 > 丙 > 甲",
+        "甲 > 乙 > 丙",
+        "甲 > 丙 > 乙"
+      ],
+      "answer_index": 0,
+      "solution_steps": [
+        "360 = 2³ × 3² × 5",
+        "甲分子 6 = 2×3，分母必不含 2 與 3，只能取 5 → 甲 = 6/5 = 1.2",
+        "乙分子 15 = 3×5，分母不含 3 與 5，必為 2³ = 8 → 乙 = 15/8 = 1.875",
+        "丙分子 10 = 2×5，分母不含 2 與 5，必為 3² = 9 → 丙 = 10/9 ≈ 1.11，故 乙 > 甲 > 丙"
+      ],
+      "tactic_fast": "「既約分數互質」＋「分母 LCM = 2³×3²×5」，把 2³、3²、5 分別塞給分子不含它的分數。",
+      "verify_check": "lcm(5, 8, 9) = 360，且 gcd(6,5)=gcd(15,8)=gcd(10,9)=1。",
+      "common_trap": "忘記「最簡分數」代表分子分母互質，無法推出唯一分母。"
+    },
+    {
+      "id": "D099-05",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "104年會考 Q6",
+      "pass_rate": 0.66,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G8-01",
+      "stem": "計算多項式 −2x(3x − 2)² + 3 除以 3x − 2 後，所得商式與餘式兩者之和為何？",
+      "clues": [
+        "被除式直接提取公因式 (3x − 2)",
+        "商式為 −2x(3x − 2)，餘式為常數 3"
+      ],
+      "options": [
+        "−2x + 3",
+        "−6x² + 4x",
+        "−6x² + 4x + 3",
+        "−6x² − 4x + 3"
+      ],
+      "answer_index": 2,
+      "solution_steps": [
+        "將被除式改寫為 [−2x(3x − 2)] · (3x − 2) + 3",
+        "因此商式 = −2x(3x − 2) = −6x² + 4x，餘式 = 3",
+        "商式 + 餘式 = (−6x² + 4x) + 3 = −6x² + 4x + 3"
+      ],
+      "tactic_fast": "完全不用長除法！直接劃掉一個 (3x − 2) 就是商式，剩下的 +3 就是餘式。",
+      "verify_check": "代 x = 1：被除式 −2(1)²+3=1，除式 1，商 −2、餘 3，和=1；選項 (C) 為 −6+4+3=1，吻合。",
+      "common_trap": "去括號時 −2x × (−2) 忘記負負得正，誤選 D (−6x² − 4x + 3)。"
+    },
+    {
+      "id": "D099-06",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "105年會考 Q3",
+      "pass_rate": 0.70,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G8-01",
+      "stem": "計算 (2x + 1)(x − 1) − (x² + x − 2) 的結果，與下列哪一個式子相同？",
+      "clues": [
+        "展開第一組乘積",
+        "去第二組括號時每一項都要變號"
+      ],
+      "options": [
+        "x² − 2x + 1",
+        "x² − 2x − 3",
+        "x² + x − 3",
+        "x² − 3"
+      ],
+      "answer_index": 0,
+      "solution_steps": [
+        "(2x + 1)(x − 1) = 2x² − 2x + x − 1 = 2x² − x − 1",
+        "減去 (x² + x − 2) 得：2x² − x − 1 − x² − x + 2",
+        "合併同類項：x² − 2x + 1"
+      ],
+      "tactic_fast": "直接看常數項：(1)(−1) − (−2) = −1 + 2 = +1，四個選項只有 (A) 常數項是 +1，秒殺！",
+      "verify_check": "代 x = 0：原式 (1)(−1) − (−2) = 1；選項 (A) 0 − 0 + 1 = 1，吻合。",
+      "common_trap": "−(−2) 忘記變號成 +2，誤算出常數項 −3（選項 B、C、D）。"
+    },
+    {
+      "id": "D099-07",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "105年會考 Q6",
+      "pass_rate": 0.65,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G8-03",
+      "stem": "多項式 77x² − 13x − 30 可因式分解成 (7x + a)(bx + c)，其中 a、b、c 均為整數，求 a + b + c 之值為何？",
+      "clues": [
+        "由 x² 項係數：7b = 77",
+        "由常數項 ac = −30 與一次項 7c + ab = −13"
+      ],
+      "options": [
+        "0",
+        "10",
+        "12",
+        "22"
+      ],
+      "answer_index": 2,
+      "solution_steps": [
+        "由 x² 項係數 7b = 77，得 b = 11",
+        "需滿足 ac = −30 且 7c + 11a = −13",
+        "十字交乘試算：a = −5、c = 6 時，ac = −30 且 7(6) + 11(−5) = 42 − 55 = −13",
+        "故 a + b + c = −5 + 11 + 6 = 12"
+      ],
+      "tactic_fast": "先鎖定 b = 11，再把 30 拆成 5 與 6 十字交乘，立刻湊出 −55 + 42 = −13。",
+      "verify_check": "展開 (7x − 5)(11x + 6) = 77x² + 42x − 55x − 30 = 77x² − 13x − 30，完全吻合。",
+      "common_trap": "把正負號弄反，拆成 (7x + 5)(11x − 6) 得到中間項 +13x。"
+    },
+    {
+      "id": "D099-08",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "106年會考 Q3",
+      "pass_rate": 0.80,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G8-01",
+      "stem": "計算 6x · (3 − 2x) 的結果，與下列哪一個式子相同？",
+      "clues": [
+        "使用分配律，把 6x 分別乘進括號內的兩項",
+        "注意 x · x = x² 與正負號"
+      ],
+      "options": [
+        "−12x² + 18x",
+        "−12x² + 3",
+        "16x",
+        "6x"
+      ],
+      "answer_index": 0,
+      "solution_steps": [
+        "分配律展開：6x · 3 + 6x · (−2x)",
+        "= 18x − 12x²",
+        "按降冪排列為 −12x² + 18x"
+      ],
+      "tactic_fast": "6x × 3 = 18x，直接選出唯一含 +18x 的選項 (A)。",
+      "verify_check": "代 x = 1：6(1)(3−2) = 6；選項 (A) −12 + 18 = 6，吻合。",
+      "common_trap": "分配律漏乘常數項 3，誤選 B (−12x² + 3)。"
+    },
+    {
+      "id": "D099-09",
+      "question_type": "visual_mcq",
+      "origin_type": "official",
+      "origin_label": "105年會考 Q4",
+      "pass_rate": 0.77,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G9-02",
+      "stem": "如圖，已知扇形 AOB 的半徑為 10 公分，圓心角為 54°，則此扇形面積為多少平方公分？",
+      "clues": [
+        "扇形面積 = 圓面積 × (圓心角 / 360°)",
+        "54° / 360° 可先約分成 3/20"
+      ],
+      "svg_markup": "<svg viewBox=\"0 0 260 150\" role=\"img\" aria-label=\"扇形 AOB，半徑 10 公分，圓心角 54 度\"><rect x=\"0\" y=\"0\" width=\"260\" height=\"150\" rx=\"10\" fill=\"var(--bg-elevated)\"/><path d=\"M 70 120 L 180 120 A 110 110 0 0 0 134.7 31.0 Z\" fill=\"var(--accent-primary)\" fill-opacity=\"0.22\" stroke=\"var(--svg-stroke)\" stroke-width=\"2\"/><path d=\"M 96 120 A 26 26 0 0 0 85.3 99.0\" fill=\"none\" stroke=\"var(--accent-primary)\" stroke-width=\"2\"/><text x=\"55\" y=\"132\" font-size=\"13\" font-weight=\"bold\" fill=\"var(--text-primary)\">O</text><text x=\"186\" y=\"125\" font-size=\"13\" font-weight=\"bold\" fill=\"var(--text-primary)\">A</text><text x=\"130\" y=\"24\" font-size=\"13\" font-weight=\"bold\" fill=\"var(--text-primary)\">B</text><text x=\"102\" y=\"107\" font-size=\"12\" font-weight=\"bold\" fill=\"var(--accent-primary)\">54°</text><text x=\"122\" y=\"137\" font-size=\"12\" fill=\"var(--text-secondary)\">10 cm</text></svg>",
+      "options": [
+        "100π",
+        "20π",
+        "15π",
+        "5π"
+      ],
+      "answer_index": 2,
+      "solution_steps": [
+        "整圓面積 = π × 10² = 100π",
+        "扇形面積 = 100π × (54 / 360)",
+        "54/360 = 3/20，故 100π × (3/20) = 15π（平方公分）"
+      ],
+      "tactic_fast": "先用 100 和 360 約分：5400 ÷ 360 = 540 ÷ 36 = 15，秒選 15π。",
+      "verify_check": "36° 是圓的 1/10 (10π)，54° 是 36° 的 1.5 倍，10π × 1.5 = 15π。",
+      "common_trap": "誤把扇形面積當成周長或弧長計算，或忘記平方只寫 10π。"
+    },
+    {
+      "id": "D099-10",
+      "question_type": "non_choice",
+      "origin_type": "official",
+      "origin_label": "106年會考 非選 Q1",
+      "pass_rate": null,
+      "section": "official_non_choice",
+      "section_label": "官方非選（第 10 題）",
+      "unit_code": "G7-08",
+      "stem": "今有甲、乙、丙三名候選人參與某村村長選舉，共發出 1800 張選票，得票數最高者為當選人，且廢票不計入任何一位候選人之得票數內。全村設有四個投開票所，目前第一、第二、第三投開票所已開完所有選票，剩下第四投開票所尚未開票，結果如表(一)所示：\n(1) 請分別寫出目前甲、乙、丙三名候選人的得票數。\n(2) 承(1)，請分別判斷甲、乙兩名候選人是否還有機會當選村長，並詳細解釋或完整寫出你的解題過程。",
+      "clues": [
+        "先將第一、二、三投開票所的甲、乙、丙得票數直向相加",
+        "判斷是否有機會當選：假設第四投開票所 250 張全部投給自己，比較是否超過目前最高者"
+      ],
+      "svg_markup": "<svg viewBox=\"0 0 340 165\" role=\"img\" aria-label=\"表(一) 投開票所開票結果表\"><rect x=\"0\" y=\"0\" width=\"340\" height=\"165\" rx=\"8\" fill=\"var(--bg-elevated)\"/><text x=\"170\" y=\"20\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"var(--text-primary)\">表(一) 開票結果（單位：票）</text><g stroke=\"var(--svg-stroke)\" stroke-width=\"1\" fill=\"none\"><rect x=\"12\" y=\"28\" width=\"316\" height=\"124\"/><line x1=\"12\" y1=\"56\" x2=\"328\" y2=\"56\"/><line x1=\"12\" y1=\"80\" x2=\"328\" y2=\"80\"/><line x1=\"12\" y1=\"104\" x2=\"328\" y2=\"104\"/><line x1=\"12\" y1=\"128\" x2=\"328\" y2=\"128\"/><line x1=\"74\" y1=\"28\" x2=\"74\" y2=\"152\"/><line x1=\"126\" y1=\"28\" x2=\"126\" y2=\"152\"/><line x1=\"178\" y1=\"28\" x2=\"178\" y2=\"152\"/><line x1=\"230\" y1=\"28\" x2=\"230\" y2=\"152\"/><line x1=\"280\" y1=\"28\" x2=\"280\" y2=\"152\"/></g><g font-size=\"12\" text-anchor=\"middle\" fill=\"var(--text-primary)\"><text x=\"43\" y=\"46\" font-weight=\"bold\">開票所</text><text x=\"100\" y=\"46\" font-weight=\"bold\">甲</text><text x=\"152\" y=\"46\" font-weight=\"bold\">乙</text><text x=\"204\" y=\"46\" font-weight=\"bold\">丙</text><text x=\"255\" y=\"46\" font-weight=\"bold\">廢票</text><text x=\"304\" y=\"46\" font-weight=\"bold\">合計</text><text x=\"43\" y=\"72\">一</text><text x=\"100\" y=\"72\">200</text><text x=\"152\" y=\"72\">211</text><text x=\"204\" y=\"72\">147</text><text x=\"255\" y=\"72\">12</text><text x=\"304\" y=\"72\">570</text><text x=\"43\" y=\"96\">二</text><text x=\"100\" y=\"96\">286</text><text x=\"152\" y=\"96\">85</text><text x=\"204\" y=\"96\">244</text><text x=\"255\" y=\"96\">15</text><text x=\"304\" y=\"96\">630</text><text x=\"43\" y=\"120\">三</text><text x=\"100\" y=\"120\">97</text><text x=\"152\" y=\"120\">41</text><text x=\"204\" y=\"120\">205</text><text x=\"255\" y=\"120\">7</text><text x=\"304\" y=\"120\">350</text><text x=\"43\" y=\"144\">四</text><text x=\"100\" y=\"144\" fill=\"var(--text-secondary)\">未開</text><text x=\"152\" y=\"144\" fill=\"var(--text-secondary)\">未開</text><text x=\"204\" y=\"144\" fill=\"var(--text-secondary)\">未開</text><text x=\"255\" y=\"144\" fill=\"var(--text-secondary)\">未開</text><text x=\"304\" y=\"144\" font-weight=\"bold\">250</text></g></svg>",
+      "sub_prompts": [
+        "計算目前甲、乙、丙三人各自的得票總數（前三個投開票所相加）。",
+        "將第四投開票所尚未開出的 250 票全加給甲，比較是否大於目前最高的丙。",
+        "將 250 票全加給乙，比較是否仍小於丙目前的得票數，寫出明確結論。"
+      ],
+      "rubric": [
+        { "score": 3, "desc": "正確算出甲 583、乙 337、丙 596，並完整說明甲有機會（最高 833 > 596）且乙沒機會（最高 587 < 596）。" },
+        { "score": 2, "desc": "第 (1) 小題計算完全正確，第 (2) 小題結論正確但理由略簡（例如只判斷出其中一人之極端票數）。" },
+        { "score": 1, "desc": "僅正確算出第 (1) 小題部分或全部得票數，或僅寫出正確猜測但無有效算式。" },
+        { "score": 0, "desc": "空白或策略完全錯誤。" }
+      ],
+      "solution_steps": [
+        "(1) 目前得票數：甲 = 200 + 286 + 97 = 583（票）；乙 = 211 + 85 + 41 = 337（票）；丙 = 147 + 244 + 205 = 596（票）",
+        "(2) 剩下第四投開票所共 250 票。甲最高可達 583 + 250 = 833 票 > 596 票（丙），所以甲有機會當選",
+        "乙即使 250 票全拿，最高也只有 337 + 250 = 587 票 < 596 票（丙），所以乙沒有機會當選"
+      ],
+      "tactic_fast": "「有沒有機會當選」永遠看極端情況：把未開的 250 票全灌給他，贏得了目前第 1 名就有機會。",
+      "verify_check": "橫向驗算：甲+乙+丙+廢票 = 583+337+596+34 = 1550 = 570+630+350；再加第四所 250 = 1800，零誤差。",
+      "common_trap": "忘記「廢票不計入任何候選人」而誤加廢票，或沒有比較「最高可能票數 vs 丙目前票數」。"
+    }
+  ]
+}

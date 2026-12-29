@@ -1,0 +1,309 @@
+{
+  "schema_version": "2.0",
+  "day_id": "D-92",
+  "phase": "A",
+  "title": "D-92 階段 A 第 9 天：因式分解與多項式結構",
+  "source": "103–106 年國中教育會考數學科官方試題（臺師大心測中心）選編＋結構變體／錯題改編",
+  "questions": [
+    {
+      "id": "D092-01",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "105年會考 Q6",
+      "pass_rate": 0.65,
+      "section": "warmup",
+      "section_label": "官方真題・十字交乘法",
+      "unit_code": "G8-03",
+      "stem": "多項式 77x² − 13x − 30 可因式分解成 (7x + a)(bx + c)，其中 a、b、c 均為整數，求 a + b + c 之值為何？",
+      "clues": [
+        "77x² = 7x × 11x，故 b = 11",
+        "湊出 −13x：嘗試 −30 的因數配對 (7x + a)(11x + c)"
+      ],
+      "options": [
+        "0",
+        "10",
+        "12",
+        "22"
+      ],
+      "answer_index": 2,
+      "solution_steps": [
+        "由 7x · bx = 77x²，得 b = 11",
+        "利用十字交乘拆 −30：7×6 + 11×(−5) = 42 − 55 = −13",
+        "故 77x² − 13x − 30 = (7x − 5)(11x + 6)，得 a = −5、b = 11、c = 6",
+        "計算 a + b + c = −5 + 11 + 6 = 12"
+      ],
+      "tactic_fast": "b 固定是 11，試 (−5, +6) 一眼就對：42 − 55 = −13，−5 + 11 + 6 = 12！",
+      "verify_check": "(7x − 5)(11x + 6) = 77x² + 42x − 55x − 30 = 77x² − 13x − 30。",
+      "common_trap": "把正負號配反寫成 (7x + 5)(11x − 6) 得到 +13x，算出 5 + 11 − 6 = 10（選項 B）。"
+    },
+    {
+      "id": "D092-02",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "103年會考 Q17",
+      "pass_rate": 0.55,
+      "section": "warmup",
+      "section_label": "官方真題・提公因式化簡",
+      "unit_code": "G8-03",
+      "stem": "(3x + 2)(−x⁶ + 3x⁵) + (3x + 2)(−2x⁶ + x⁵) + (x + 1)(3x⁶ − 4x⁵) 與下列哪一個式子相同？",
+      "clues": [
+        "前兩項都有公因式 (3x + 2)，先合併裡面的六次多項式",
+        "合併後會出現 −(3x⁶ − 4x⁵)，即可再提出 (3x⁶ − 4x⁵)"
+      ],
+      "options": [
+        "(3x⁶ − 4x⁵)(2x + 1)",
+        "(3x⁶ − 4x⁵)(2x + 3)",
+        "−(3x⁶ − 4x⁵)(2x + 1)",
+        "−(3x⁶ − 4x⁵)(2x + 3)"
+      ],
+      "answer_index": 2,
+      "solution_steps": [
+        "前兩項提公因式 (3x + 2)：(3x + 2)[(−x⁶ + 3x⁵) + (−2x⁶ + x⁵)] = (3x + 2)(−3x⁶ + 4x⁵)",
+        "注意到 (−3x⁶ + 4x⁵) = −(3x⁶ − 4x⁵)",
+        "全式變為 −(3x + 2)(3x⁶ − 4x⁵) + (x + 1)(3x⁶ − 4x⁵) = (3x⁶ − 4x⁵)[−(3x + 2) + (x + 1)]",
+        "中括號 = −3x − 2 + x + 1 = −2x − 1 = −(2x + 1)，故為 −(3x⁶ − 4x⁵)(2x + 1)"
+      ],
+      "tactic_fast": "代 x = 1 秒驗：原式 = 5(2) + 5(−1) + 2(−1) = 10 − 5 − 2 = 3；選項 C = −(−1)(3) = +3，其餘 A=−3, B=−5, D=+5。",
+      "verify_check": "展開中括號 −2x − 1 提出負號確實得 −(3x⁶ − 4x⁵)(2x + 1)。",
+      "common_trap": "變號時把 +(x + 1) 誤當成 −(x + 1)，算出 −4x − 3 而誤選 D。"
+    },
+    {
+      "id": "D092-03",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "104年會考 Q6",
+      "pass_rate": 0.66,
+      "section": "weak",
+      "section_label": "官方真題・商式與餘式和",
+      "unit_code": "G8-01",
+      "stem": "計算多項式 −2x(3x − 2)² + 3 除以 3x − 2 後，所得商式與餘式兩者之和為何？",
+      "clues": [
+        "被除式已經寫成 (3x − 2) 的倍數加上 3",
+        "直接對照「被除式 = 除式 × 商式 + 餘式」"
+      ],
+      "options": [
+        "−2x + 3",
+        "−6x² + 4x",
+        "−6x² + 4x + 3",
+        "−6x² − 4x + 3"
+      ],
+      "answer_index": 2,
+      "solution_steps": [
+        "改寫原式為 (3x − 2) · [−2x(3x − 2)] + 3",
+        "直接讀出：商式為 −2x(3x − 2) = −6x² + 4x，餘式為 3",
+        "商式 + 餘式 = (−6x² + 4x) + 3 = −6x² + 4x + 3"
+      ],
+      "tactic_fast": "不用展開硬除！已經是 (3x−2) × [−2x(3x−2)] + 3 了，商就是 −2x(3x−2) = −6x² + 4x，加餘式 3 得 C。",
+      "verify_check": "展開原式再除一次：−2x(9x²−12x+4)+3 = −18x³+24x²−8x+3，商 −6x²+4x、餘 3。",
+      "common_trap": "負負得正看錯，把 −2x(−2) 算成 −4x（選項 D），或忘記算上 3x−2 的平方直接答 −2x+3（選項 A）。"
+    },
+    {
+      "id": "D092-04",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "103年會考 Q4",
+      "pass_rate": 0.67,
+      "section": "weak",
+      "section_label": "官方真題・不放回抽牌機率",
+      "unit_code": "G9-05",
+      "stem": "有一箱子裝有 3 張分別標示 4、5、6 的號碼牌，已知小武以每次取一張且取後不放回的方式，先後取出 2 張牌，組成一個二位數，取出第 1 張牌的號碼為十位數，第 2 張牌的號碼為個位數。若先後取出 2 張牌組成二位數的每一種結果發生的機會都相同，則組成的二位數為 6 的倍數的機率為何？",
+      "clues": [
+        "全部共有 3 × 2 = 6 種二位數",
+        "6 的倍數必須同時是偶數（個位 4 或 6）且各位數字和為 3 的倍數"
+      ],
+      "options": [
+        "1/6",
+        "1/4",
+        "1/3",
+        "1/2"
+      ],
+      "answer_index": 0,
+      "solution_steps": [
+        "列舉所有可能的二位數：45、46、54、56、64、65，共 6 個",
+        "逐一檢查是否為 6 的倍數：45(奇)、46(÷6餘4)、54(6×9=54 ✔)、56(÷6餘2)、64(÷6餘4)、65(奇)",
+        "僅有 54 這 1 個符合，故機率 = 1/6"
+      ],
+      "tactic_fast": "6 的倍數要「偶數＋數字和 3 的倍數」，4,5,6 中只有 4+5=9 是 3 的倍數，做成偶數只能是 54 → 1/6！",
+      "verify_check": "只有 1 個數 54 能被 6 整除，總共 6 個，1/6。",
+      "common_trap": "把 45 也當成 6 的倍數，或漏數不放回誤算為 9 種。"
+    },
+    {
+      "id": "D092-05",
+      "question_type": "visual_mcq",
+      "origin_type": "variant",
+      "origin_label": "圖表變體・幾何拼圖因式分解",
+      "pass_rate": null,
+      "section": "weak",
+      "section_label": "看圖選擇・面積拼圖周長",
+      "unit_code": "G8-03",
+      "stem": "如圖，將 1 個邊長為 x 的大正方形、5 個長為 x 寬為 1 的長方形，以及 6 個邊長為 1 的小正方形，恰好無重疊地拼成一個大長方形（x > 0）。請問拼成的大長方形的周長為何？",
+      "clues": [
+        "總面積 = x² + 5x + 6 = (x + 2)(x + 3)",
+        "大長方形周長 = 2 × (長 + 寬)"
+      ],
+      "svg_markup": "<svg viewBox=\"0 0 320 120\" role=\"img\" aria-label=\"拼圖面積 x² + 5x + 6 組成大長方形 (x+3)(x+2)\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"120\" rx=\"10\" fill=\"var(--bg-elevated)\"/><rect x=\"30\" y=\"18\" width=\"90\" height=\"58\" fill=\"var(--accent-primary)\" fill-opacity=\"0.25\" stroke=\"var(--svg-stroke)\" stroke-width=\"1.5\"/><rect x=\"120\" y=\"18\" width=\"90\" height=\"58\" fill=\"var(--accent-sky)\" fill-opacity=\"0.25\" stroke=\"var(--svg-stroke)\" stroke-width=\"1.5\"/><rect x=\"30\" y=\"76\" width=\"90\" height=\"28\" fill=\"var(--accent-sky)\" fill-opacity=\"0.25\" stroke=\"var(--svg-stroke)\" stroke-width=\"1.5\"/><rect x=\"120\" y=\"76\" width=\"90\" height=\"28\" fill=\"var(--bg-card)\" stroke=\"var(--svg-stroke)\" stroke-width=\"1.5\"/><text x=\"68\" y=\"52\" font-size=\"13\" font-weight=\"bold\" fill=\"var(--text-primary)\">x²</text><text x=\"158\" y=\"52\" font-size=\"12\" fill=\"var(--text-primary)\">3x</text><text x=\"68\" y=\"95\" font-size=\"12\" fill=\"var(--text-primary)\">2x</text><text x=\"160\" y=\"95\" font-size=\"12\" fill=\"var(--text-primary)\">6</text><text x=\"230\" y=\"55\" font-size=\"11\" fill=\"var(--text-secondary)\">寬：x + 2</text><text x=\"230\" y=\"75\" font-size=\"11\" fill=\"var(--text-secondary)\">長：x + 3</text></svg>",
+      "options": [
+        "2x + 5",
+        "4x + 5",
+        "4x + 10",
+        "x² + 5x + 6"
+      ],
+      "answer_index": 2,
+      "solution_steps": [
+        "大長方形面積 = x² + 5x + 6 = (x + 2)(x + 3)",
+        "故大長方形的長與寬分別為 (x + 3) 與 (x + 2)",
+        "周長 = 2 × [(x + 3) + (x + 2)] = 2(2x + 5) = 4x + 10"
+      ],
+      "tactic_fast": "圖上已標長 x+3、寬 x+2，長加寬 = 2x + 5，周長乘以 2 = 4x + 10！",
+      "verify_check": "2(x+3) + 2(x+2) = 2x + 6 + 2x + 4 = 4x + 10。",
+      "common_trap": "只算了「長 + 寬」就選 2x + 5（選項 A），忘記周長要乘以 2。"
+    },
+    {
+      "id": "D092-06",
+      "question_type": "visual_mcq",
+      "origin_type": "variant",
+      "origin_label": "圖表變體・平方差圖形分解",
+      "pass_rate": null,
+      "section": "weak",
+      "section_label": "看圖選擇・挖去正方形面積",
+      "unit_code": "G8-03",
+      "stem": "如圖，在邊長為 (3x + 1) 的大正方形紙片中，剪去一個邊長為 (x − 1) 的小正方形（x > 1），將剩餘面積因式分解，則剩餘面積可用下列哪一個式子表示？",
+      "clues": [
+        "剩餘面積 = (3x + 1)² − (x − 1)²",
+        "利用平方差公式 A² − B² = (A + B)(A − B)"
+      ],
+      "svg_markup": "<svg viewBox=\"0 0 320 120\" role=\"img\" aria-label=\"邊長 (3x+1) 的正方形挖去邊長 (x−1) 的小正方形\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"120\" rx=\"10\" fill=\"var(--bg-elevated)\"/><rect x=\"75\" y=\"16\" width=\"88\" height=\"88\" fill=\"var(--accent-primary)\" fill-opacity=\"0.2\" stroke=\"var(--svg-stroke)\" stroke-width=\"2\"/><rect x=\"128\" y=\"16\" width=\"35\" height=\"35\" fill=\"var(--bg-elevated)\" stroke=\"var(--accent-primary)\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><text x=\"180\" y=\"45\" font-size=\"11\" fill=\"var(--text-primary)\">大邊長：3x + 1</text><text x=\"180\" y=\"68\" font-size=\"11\" fill=\"var(--accent-primary)\">挖去邊長：x − 1</text></svg>",
+      "options": [
+        "8x(x + 1)",
+        "8x(x − 1)",
+        "4x(2x + 1)",
+        "2x(4x + 1)"
+      ],
+      "answer_index": 0,
+      "solution_steps": [
+        "剩餘面積 = (3x + 1)² − (x − 1)²",
+        "套用平方差公式：[(3x + 1) + (x − 1)][(3x + 1) − (x − 1)]",
+        "= (4x)(2x + 2) = 4x · 2(x + 1) = 8x(x + 1)"
+      ],
+      "tactic_fast": "代 x = 2 驗算：大邊長 7、小邊長 1，面積 = 49 − 1 = 48；選項 A = 8(2)(3) = 48，吻合！",
+      "verify_check": "(9x²+6x+1) − (x²−2x+1) = 8x² + 8x = 8x(x + 1)。",
+      "common_trap": "計算 (3x + 1) − (x − 1) 時常數項忘記變號，算成 2x 而得出 8x²。"
+    },
+    {
+      "id": "D092-07",
+      "question_type": "fill",
+      "origin_type": "variant",
+      "origin_label": "填空變體・對標 105年會考 Q6",
+      "pass_rate": null,
+      "section": "sprint",
+      "section_label": "變體填空・十字交乘分解",
+      "unit_code": "G8-03",
+      "stem": "多項式 6x² + 11x − 10 可因式分解成 (2x + a)(bx + c)，其中 a、b、c 均為整數且 b > 0，求 a + b + c 之值為何？",
+      "clues": [
+        "由 2x · bx = 6x² 知 b = 3",
+        "利用十字交乘湊出 +11x：2c + 3a = 11 且 ac = −10"
+      ],
+      "accepted_answers": [
+        "6"
+      ],
+      "answer_hint": "請輸入整數",
+      "solution_steps": [
+        "b = 6 ÷ 2 = 3",
+        "十字交乘：2x × (−2) + 3x × (+5) = −4x + 15x = +11x",
+        "故 6x² + 11x − 10 = (2x + 5)(3x − 2)，a = 5、b = 3、c = −2",
+        "a + b + c = 5 + 3 + (−2) = 6"
+      ],
+      "tactic_fast": "2×(−2) + 3×5 = 11，係數 5 + 3 − 2 = 6。",
+      "verify_check": "(2x + 5)(3x − 2) = 6x² + 11x − 10。",
+      "common_trap": "把 a 與 c 放錯括號位置，分解成 (2x − 2)(3x + 5)。"
+    },
+    {
+      "id": "D092-08",
+      "question_type": "fill",
+      "origin_type": "variant",
+      "origin_label": "填空變體・因式反推係數",
+      "pass_rate": null,
+      "section": "sprint",
+      "section_label": "變體填空・因式判斷",
+      "unit_code": "G8-03",
+      "stem": "若 x − 3 是多項式 2x² + kx − 15 的因式，則常數 k 之值為何？",
+      "clues": [
+        "設另一個一次因式為 (2x + m)",
+        "由常數項 (−3) × m = −15 求出 m"
+      ],
+      "accepted_answers": [
+        "-1",
+        "−1"
+      ],
+      "answer_hint": "請輸入整數（含正負號）",
+      "solution_steps": [
+        "因首項為 2x²、常數項為 −15，且有一因式為 (x − 3)",
+        "另一因式必為 (2x + 5)（因為 −3 × 5 = −15）",
+        "展開：(x − 3)(2x + 5) = 2x² + 5x − 6x − 15 = 2x² − x − 15，故 k = −1"
+      ],
+      "tactic_fast": "用因式定理更秒殺：代入 x = 3 使多項式為 0 → 2(9) + 3k − 15 = 0 → 3k = −3 → k = −1！",
+      "verify_check": "(x − 3)(2x + 5) = 2x² − x − 15。",
+      "common_trap": "算錯 5x − 6x 的正負號，寫成 k = +1。"
+    },
+    {
+      "id": "D092-09",
+      "question_type": "error_spot",
+      "origin_type": "error_spot_adapted",
+      "origin_label": "錯題改編・提公因式整項提出忘留 1",
+      "pass_rate": null,
+      "section": "sprint",
+      "section_label": "糾錯判斷・提公因式",
+      "unit_code": "G8-03",
+      "stem": "小華因式分解 3x²(x − 2) − (2 − x) 時寫出下列三個步驟，請問他從哪一步開始出錯？",
+      "clues": [
+        "(x − 2) 整項被提出後，原本的位置要留下係數 1",
+        "把結果展開乘回去看看是否等於原式"
+      ],
+      "shown_steps": [
+        "先變號改寫：3x²(x − 2) + (x − 2)",
+        "提出公因式 (x − 2)：= (x − 2)(3x²)",
+        "寫下結果：3x²(x − 2)"
+      ],
+      "wrong_step_index": 1,
+      "fix_explanation": "第 2 步開始出錯：+(x − 2) 就是 +1·(x − 2)，把公因式 (x − 2) 提出來後括號內必須留下「+ 1」，正解為 (x − 2)(3x² + 1)。",
+      "solution_steps": [
+        "第 1 步 −(2 − x) = +(x − 2) 變號正確",
+        "第 2 步提公因式後遺漏了 +1",
+        "正解為 (x − 2)(3x² + 1)"
+      ],
+      "tactic_fast": "習慣在單獨括號前面補上隱藏的「1」，寫成 + 1·(x − 2) 就不會忘記！",
+      "verify_check": "(x − 2)(3x² + 1) = 3x²(x − 2) + (x − 2) = 3x²(x − 2) − (2 − x)。",
+      "common_trap": "整組括號提出後直接當成 0 消失不見。"
+    },
+    {
+      "id": "D092-10",
+      "question_type": "error_spot",
+      "origin_type": "error_spot_adapted",
+      "origin_label": "錯題改編・十字交乘橫寫與斜寫搞混",
+      "pass_rate": null,
+      "section": "sprint",
+      "section_label": "糾錯判斷・十字交乘配對",
+      "unit_code": "G8-03",
+      "stem": "阿明用十字交乘法因式分解 2x² − 5x − 3 時寫出下列三個步驟，請問他從哪一步開始出錯？",
+      "clues": [
+        "十字交乘是「交叉相乘檢查中間項，橫向寫出兩因式」",
+        "把第 3 步的兩個括號乘開檢查中間項是不是 −5x"
+      ],
+      "shown_steps": [
+        "拆解係數：將 2x² 拆成 2x 與 x，−3 拆成 +1 與 −3",
+        "計算交叉相乘之和：2x × (−3) + x × (+1) = −5x",
+        "寫出因式分解結果：(2x − 3)(x + 1)"
+      ],
+      "wrong_step_index": 2,
+      "fix_explanation": "第 3 步開始出錯：計算 2x×(−3) + x×(+1) = −5x 時，2x 是與 +1 同一橫列、x 是與 −3 同一橫列，因此橫向寫出因式應為 (2x + 1)(x − 3)，而不是交叉配成 (2x − 3)(x + 1)！",
+      "solution_steps": [
+        "第 1、2 步拆解與交叉相乘檢查均正確",
+        "第 3 步寫因式時錯拿對角線配對",
+        "正解為 (2x + 1)(x − 3) = 2x² − 6x + x − 3 = 2x² − 5x − 3"
+      ],
+      "tactic_fast": "口訣「十字交乘驗中間，橫著抄寫變括號」，寫完花 2 秒展開中間項驗真。",
+      "verify_check": "(2x − 3)(x + 1) = 2x² − x − 3 ≠ 原式；(2x + 1)(x − 3) = 2x² − 5x − 3 ✔。",
+      "common_trap": "做完交叉乘法就直接把交叉線的兩組寫進同一括號。"
+    }
+  ]
+}

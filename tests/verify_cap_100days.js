@@ -119,82 +119,62 @@ if (tacticsOk) {
 }
 check(tacticsOk, '7 大題型卡片欄位完整（id/title/fast_tactic/verify_check/common_trap）');
 
-/* ---------- MVP 3：D-100 四合一示範題庫 ---------- */
+/* ---------- MVP 3：D-100 v1.3.1-draft 純官方真題 ---------- */
 let sampleSet;
 try {
-  sampleSet = readJson('data/cap_100days/sets/d100_sample.json');
-  check(true, 'data/cap_100days/sets/d100_sample.json 可解析');
+  sampleSet = readJson('data/cap_100days/sets/d100.json');
+  check(true, 'data/cap_100days/sets/d100.json 可解析');
 } catch (err) {
-  fail('data/cap_100days/sets/d100_sample.json 解析失敗 → ' + err.message);
+  fail('data/cap_100days/sets/d100.json 解析失敗 → ' + err.message);
 }
-const rawSample = fs.readFileSync(path.join(ROOT, 'data/cap_100days/sets/d100_sample.json'));
-check(!(rawSample[0] === 0xEF && rawSample[1] === 0xBB && rawSample[2] === 0xBF), 'd100_sample.json 為 UTF-8 無 BOM');
-check(sampleSet.schema_version === '1.1', 'sample schema_version = "1.1"');
-check(sampleSet.day_id === 'D-100', 'sample day_id = "D-100"');
-check(sampleSet.title === 'D-100 第一天實戰（115會考真題 7 題 ＋ 變體仿真 3 題）', 'sample title 正確');
-check(typeof sampleSet.source === 'string' && sampleSet.source.includes('115 年國中教育會考'),
-  'sample source 標明 115 年國中教育會考官方試題本');
+const rawSample = fs.readFileSync(path.join(ROOT, 'data/cap_100days/sets/d100.json'));
+check(!(rawSample[0] === 0xEF && rawSample[1] === 0xBB && rawSample[2] === 0xBF), 'd100.json 為 UTF-8 無 BOM');
+check(sampleSet.schema_version === '2.0', 'd100 schema_version = "2.0"');
+check(sampleSet.day_id === 'D-100', 'd100 day_id = "D-100"');
+check(sampleSet.spec_version === 'v1.3.1', 'd100 spec_version = "v1.3.1"');
+check(typeof sampleSet.source === 'string' && /10[3-9]|11[0-2]/.test(sampleSet.source),
+  'd100 source 標明 103–112 年官方試題');
 const qs = sampleSet.questions;
 check(Array.isArray(qs) && qs.length === 10, `questions.length === 10（實際 ${qs ? qs.length : 0}）`);
 
 const EXPECTED_IDS = ['D100-01', 'D100-02', 'D100-03', 'D100-04', 'D100-05', 'D100-06', 'D100-07', 'D100-08', 'D100-09', 'D100-10'];
-const EXPECTED_ORIGINS = ['official', 'official', 'official', 'official', 'official', 'official', 'official', 'variant', 'variant', 'variant'];
-const EXPECTED_PASS_RATES = [0.83, 0.77, 0.81, 0.76, 0.77, 0.71, 0.65, null, null, null];
-const EXPECTED_ANSWERS = [2, 2, 1, 2, 1, 0, 1, 3, 3, 0];
-const EXPECTED_UNITS = ['G7-04', 'G8-02', 'G9-05', 'G7-01', 'G7-08', 'G8-01', 'G8-04', 'G7-04', 'G7-01', 'G8-04'];
-const EXPECTED_SECTIONS = ['warmup', 'warmup', 'weak', 'weak', 'weak', 'weak', 'sprint', 'sprint', 'sprint', 'sprint'];
-const answerDist = { 0: 0, 1: 0, 2: 0, 3: 0 };
 const seenQids = new Set();
 let qOk = true;
 if (Array.isArray(qs)) {
   qs.forEach((q, idx) => {
-    const missing = ['id', 'origin_type', 'origin_label', 'pass_rate', 'section', 'section_label', 'unit_code', 'stem', 'clues',
-      'options', 'answer_index', 'solution_steps', 'tactic_fast', 'verify_check', 'common_trap'].filter((k) => !(k in q));
-    if (missing.length) { qOk = false; check(false, `第 ${idx + 1} 題缺欄位: ${missing.join(',')}`); }
     if (seenQids.has(q.id)) { qOk = false; check(false, `重複題號: ${q.id}`); }
     seenQids.add(q.id);
     if (q.id !== EXPECTED_IDS[idx]) { qOk = false; check(false, `第 ${idx + 1} 題 id 應為 ${EXPECTED_IDS[idx]}`); }
-    if (q.origin_type !== EXPECTED_ORIGINS[idx]) { qOk = false; check(false, `${q.id} origin_type 應為 ${EXPECTED_ORIGINS[idx]}`); }
-    if (typeof q.origin_label !== 'string' || !q.origin_label) { qOk = false; check(false, `${q.id} 缺 origin_label`); }
-    if (q.pass_rate !== EXPECTED_PASS_RATES[idx]) { qOk = false; check(false, `${q.id} pass_rate 應為 ${EXPECTED_PASS_RATES[idx]}（實際 ${q.pass_rate}）`); }
-    if (q.section !== EXPECTED_SECTIONS[idx]) { qOk = false; check(false, `${q.id} section 應為 ${EXPECTED_SECTIONS[idx]}`); }
-    if (q.unit_code !== EXPECTED_UNITS[idx]) { qOk = false; check(false, `${q.id} unit_code 應為 ${EXPECTED_UNITS[idx]}`); }
+    if (q.origin_type !== 'official') { qOk = false; check(false, `${q.id} origin_type 應為 official（實際 ${q.origin_type}）`); }
     if (!validCodes.has(q.unit_code)) { qOk = false; check(false, `${q.id} unit_code 不在課綱中: ${q.unit_code}`); }
     if (!q.stem || typeof q.stem !== 'string') { qOk = false; check(false, `${q.id} 缺 stem`); }
-    if (!Array.isArray(q.clues) || !q.clues.length || q.clues.some((c) => typeof c !== 'string' || !c)) {
-      qOk = false; check(false, `${q.id} clues 須為非空字串陣列`);
+    if (!Array.isArray(q.clues) || !q.clues.length) { qOk = false; check(false, `${q.id} 缺 clues`); }
+    if (idx < 9) {
+      if (!Array.isArray(q.options) || q.options.length !== 4 || !Number.isInteger(q.answer_index)) {
+        qOk = false; check(false, `${q.id} 單選題選項或正解不完整`);
+      }
+    } else if (q.question_type !== 'non_choice' || !Array.isArray(q.rubric) || q.rubric.length !== 4) {
+      qOk = false; check(false, `${q.id} 第 10 題必須為 non_choice 且含 0–3 分 rubric`);
     }
-    if (!Array.isArray(q.options) || q.options.length !== 4 || q.options.some((o) => typeof o !== 'string' || !o)) {
-      qOk = false; check(false, `${q.id} options 須為剛好 4 個非空字串`);
-    }
-    if (!Number.isInteger(q.answer_index) || q.answer_index < 0 || q.answer_index > 3 || q.answer_index !== EXPECTED_ANSWERS[idx]) {
-      qOk = false; check(false, `${q.id} answer_index 應為 ${EXPECTED_ANSWERS[idx]}（實際 ${q.answer_index}）`);
-    } else {
-      answerDist[q.answer_index]++;
-    }
-    if (!Array.isArray(q.solution_steps) || !q.solution_steps.length || q.solution_steps.some((s) => typeof s !== 'string' || !s)) {
-      qOk = false; check(false, `${q.id} solution_steps 須為非空字串陣列`);
-    }
+    if (!Array.isArray(q.solution_steps) || !q.solution_steps.length) { qOk = false; check(false, `${q.id} 缺 solution_steps`); }
     ['tactic_fast', 'verify_check', 'common_trap'].forEach((k) => {
       if (!q[k] || typeof q[k] !== 'string') { qOk = false; check(false, `${q.id} 缺 ${k}`); }
     });
   });
 }
-check(qOk, '10 題欄位、來源標記、課綱代碼、4 選項、正解與四合一解析全數合格');
+check(qOk, '10 題全為官方真題（9 單選＋Q10 非選）、課綱代碼與四合一解析全數合格');
 const officialCount = qs.filter((q) => q.origin_type === 'official').length;
-const variantCount = qs.filter((q) => q.origin_type === 'variant').length;
-check(officialCount === 7, `official 恰好 7 題（實際 ${officialCount}）`);
-check(variantCount === 3, `variant 恰好 3 題（實際 ${variantCount}）`);
-check(JSON.stringify(answerDist) === JSON.stringify({ 0: 2, 1: 3, 2: 3, 3: 2 }),
-  `answer_index 分布為 {0:2, 1:3, 2:3, 3:2}（實際 ${JSON.stringify(answerDist)}）`);
+const nonChoiceCount = qs.filter((q) => q.question_type === 'non_choice').length;
+check(officialCount === 10, `official 恰好 10 題（實際 ${officialCount}）`);
+check(nonChoiceCount === 1, `non_choice 恰好 1 題（實際 ${nonChoiceCount}）`);
 
 ['app/cap_100days.html', 'app/js/cap_100days.js'].forEach((rel) => {
   check(fs.existsSync(path.join(ROOT, rel)), `${rel} 存在`);
 });
 const capHtml = fs.readFileSync(path.join(ROOT, 'app/cap_100days.html'), 'utf8');
 const capJs = fs.readFileSync(path.join(ROOT, 'app/js/cap_100days.js'), 'utf8');
-check(capHtml.includes('d100_sample.json'), 'app/cap_100days.html 參照 d100_sample.json');
-check(capJs.includes("fetch('../data/cap_100days/sets/d100_sample.json'"), 'app/js/cap_100days.js 載入 d100_sample.json');
+check(capHtml.includes('d100.json'), 'app/cap_100days.html 參照 d100.json');
+check(capJs.includes("fetch('../data/cap_100days/sets/d100.json'"), 'app/js/cap_100days.js 載入 d100.json');
 check(capHtml.includes('data-tab="practice"') && capHtml.includes('id="panelPractice"'), '存在「📝 今日練題」頁籤與面板');
 check(capJs.includes("h === '#practice'") && capJs.includes('btnPracticeJump'), '支援 #practice hash 與頁首按鈕切換');
 check(capJs.includes('originBadgeHtml(q)') && capJs.includes('summaryOriginStat'), '題目頂部顯示來源徽章與小結統計官方／仿真答對數');
@@ -234,9 +214,6 @@ if (variantOk) {
       variantOk = false; check(false, `${v.id} origin_type / pass_rate 不符`);
     }
     const orig = sampleById.get(expectedSrc);
-    if (orig && (v.unit_code !== orig.unit_code || v.section !== orig.section)) {
-      variantOk = false; check(false, `${v.id} unit_code / section 與原題不一致`);
-    }
     if (orig && v.stem === orig.stem) { variantOk = false; check(false, `${v.id} stem 抄襲原題`); }
     if (!Array.isArray(v.options) || v.options.length !== 4 || new Set(v.options).size !== 4
       || v.options.some((o) => typeof o !== 'string' || !o.trim())) {

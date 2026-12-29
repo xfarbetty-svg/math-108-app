@@ -1,0 +1,305 @@
+{
+  "schema_version": "2.0",
+  "day_id": "D-95",
+  "phase": "A",
+  "title": "D-95 階段 A 第 6 天：統計圖表、平均中位數與古典機率",
+  "source": "103–106 年國中教育會考數學科官方試題（臺師大心測中心）選編＋結構變體／錯題改編",
+  "questions": [
+    {
+      "id": "D095-01",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "106年會考 Q9",
+      "pass_rate": 0.59,
+      "section": "warmup",
+      "section_label": "官方真題・平均數反推",
+      "unit_code": "G7-08",
+      "stem": "某高中的籃球隊成員中，一、二年級的成員共有 8 人，三年級的成員有 3 人。一、二年級的成員身高（單位：公分）如下：172、172、174、174、176、176、178、178。若隊中所有成員的平均身高為 178 公分，則隊中三年級成員的平均身高為幾公分？",
+      "clues": [
+        "全隊共 8 + 3 = 11 人，總身高 = 11 × 178",
+        "也可以用「離均差總和為 0」來秒算"
+      ],
+      "options": [
+        "178",
+        "181",
+        "183",
+        "186"
+      ],
+      "answer_index": 3,
+      "solution_steps": [
+        "全隊 11 人總身高 = 11 × 178 = 1958（公分）",
+        "一、二年級 8 人總身高 = 2 × (172 + 174 + 176 + 178) = 2 × 700 = 1400（公分）",
+        "三年級 3 人總身高 = 1958 − 1400 = 558（公分），平均 = 558 ÷ 3 = 186（公分）"
+      ],
+      "tactic_fast": "離均差法：前 8 人對 178 各自少 6,6,4,4,2,2,0,0，合計少了 24 公分，由 3 個高三學長平攤補齊 → 每人多 24÷3 = 8 公分 → 178 + 8 = 186！",
+      "verify_check": "(1400 + 3 × 186) ÷ 11 = (1400 + 558) ÷ 11 = 1958 ÷ 11 = 178，吻合。",
+      "common_trap": "誤把總人數當成 10 人或把前 8 人的平均 175 直接與高三取未加權平均 (175+x)/2 = 178。"
+    },
+    {
+      "id": "D095-02",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "103年會考 Q25",
+      "pass_rate": 0.28,
+      "section": "warmup",
+      "section_label": "官方真題・中位數推理",
+      "unit_code": "G9-05",
+      "stem": "有甲、乙兩個箱子，其中甲箱內有 98 顆球，分別標記號碼 1～98，且號碼為不重複的整數，乙箱內沒有球。已知小育從甲箱內拿出 49 顆球放入乙箱後，乙箱內球的號碼的中位數為 40。若此時甲箱內有 a 顆球的號碼小於 40，有 b 顆球的號碼大於 40，則關於 a、b 之值，下列何者正確？",
+      "clues": [
+        "乙箱有 49 顆球，中位數為 40 → 第 25 顆球是 40",
+        "因此乙箱有 24 顆小於 40、24 顆大於 40"
+      ],
+      "options": [
+        "a = 16",
+        "a = 24",
+        "b = 24",
+        "b = 34"
+      ],
+      "answer_index": 3,
+      "solution_steps": [
+        "乙箱共 49 顆球且中位數為 40（第 25 顆），代表乙箱內恰好有 24 顆小於 40、1 顆等於 40、24 顆大於 40",
+        "原本 1～98 中：小於 40 的有 1～39 共 39 顆；大於 40 的有 41～98 共 58 顆",
+        "故甲箱剩下：a = 39 − 24 = 15（顆），b = 58 − 24 = 34（顆）"
+      ],
+      "tactic_fast": "從 40 號切開：左邊原本 39 顆、右邊原本 58 顆；乙箱左右各拿走 24 顆，所以甲箱左剩 15、右剩 34！",
+      "verify_check": "a + b = 15 + 34 = 49（顆），剛好是甲箱剩下的總球數。",
+      "common_trap": "誤以為小於 40 與大於 40 一樣多（或誤把 40 也算進大於/小於），算出 24。"
+    },
+    {
+      "id": "D095-03",
+      "question_type": "visual_mcq",
+      "origin_type": "official",
+      "origin_label": "105年會考 Q7",
+      "pass_rate": 0.65,
+      "section": "weak",
+      "section_label": "官方真題・長條圖眾數與中位數",
+      "unit_code": "G7-08",
+      "stem": "圖(三)、圖(四)分別為甲、乙兩班學生參加投籃測驗的投進球數長條圖。若甲、乙兩班學生的投進球數的眾數分別為 a、b；中位數分別為 c、d，則下列關於 a、b、c、d 的大小關係，何者正確？",
+      "clues": [
+        "眾數看長條圖最高的那一柱對應的進球數",
+        "兩班總人數皆為 55 人，中位數為由小到大第 28 人"
+      ],
+      "svg_markup": "<svg viewBox=\"0 0 320 155\" role=\"img\" aria-label=\"甲班與乙班學生投進球數長條圖\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"155\" rx=\"10\" fill=\"var(--bg-elevated)\"/><text x=\"68\" y=\"20\" font-size=\"12\" font-weight=\"bold\" fill=\"var(--text-primary)\">甲班(共55人)</text><line x1=\"25\" y1=\"120\" x2=\"145\" y2=\"120\" stroke=\"var(--svg-stroke)\" stroke-width=\"1.5\"/><rect x=\"34\" y=\"102\" width=\"14\" height=\"18\" fill=\"var(--accent-primary)\"/><rect x=\"78\" y=\"66\" width=\"14\" height=\"54\" fill=\"var(--accent-primary)\"/><rect x=\"100\" y=\"48\" width=\"14\" height=\"72\" fill=\"var(--accent-primary)\"/><rect x=\"122\" y=\"66\" width=\"14\" height=\"54\" fill=\"var(--accent-primary)\"/><text x=\"36\" y=\"136\" font-size=\"10\" fill=\"var(--text-secondary)\">5  6  7  8  9</text><text x=\"35\" y=\"98\" font-size=\"9\" fill=\"var(--text-secondary)\">5</text><text x=\"78\" y=\"62\" font-size=\"9\" fill=\"var(--text-secondary)\">15</text><text x=\"100\" y=\"44\" font-size=\"9\" fill=\"var(--text-secondary)\">20</text><text x=\"122\" y=\"62\" font-size=\"9\" fill=\"var(--text-secondary)\">15</text><text x=\"210\" y=\"20\" font-size=\"12\" font-weight=\"bold\" fill=\"var(--text-primary)\">乙班(共55人)</text><line x1=\"175\" y1=\"120\" x2=\"295\" y2=\"120\" stroke=\"var(--svg-stroke)\" stroke-width=\"1.5\"/><rect x=\"206\" y=\"30\" width=\"14\" height=\"90\" fill=\"var(--accent-sky)\"/><rect x=\"228\" y=\"102\" width=\"14\" height=\"18\" fill=\"var(--accent-sky)\"/><rect x=\"250\" y=\"66\" width=\"14\" height=\"54\" fill=\"var(--accent-sky)\"/><rect x=\"272\" y=\"84\" width=\"14\" height=\"36\" fill=\"var(--accent-sky)\"/><text x=\"186\" y=\"136\" font-size=\"10\" fill=\"var(--text-secondary)\">5  6  7  8  9</text><text x=\"206\" y=\"26\" font-size=\"9\" fill=\"var(--text-secondary)\">25</text><text x=\"230\" y=\"98\" font-size=\"9\" fill=\"var(--text-secondary)\">5</text><text x=\"250\" y=\"62\" font-size=\"9\" fill=\"var(--text-secondary)\">15</text><text x=\"272\" y=\"80\" font-size=\"9\" fill=\"var(--text-secondary)\">10</text></svg>",
+      "options": [
+        "a > b，c > d",
+        "a > b，c < d",
+        "a < b，c > d",
+        "a < b，c < d"
+      ],
+      "answer_index": 0,
+      "solution_steps": [
+        "甲班最高柱在 8 球（20 人），故眾數 a = 8；乙班最高柱在 6 球（25 人），故眾數 b = 6 → a > b",
+        "甲班總人數 5+15+20+15 = 55 人，第 28 人落在 8 球，故中位數 c = 8",
+        "乙班總人數 25+5+15+10 = 55 人，第 28 人落在 7 球（前 25 人為 6 球，26~30 人為 7 球），故中位數 d = 7 → c > d"
+      ],
+      "tactic_fast": "甲班柱子整體偏右（8、9 球多），乙班最高柱在最左的 6 球，眾數與中位數都是甲大於乙！",
+      "verify_check": "a=8 > b=6，c=8 > d=7，確定選 A。",
+      "common_trap": "把縱軸「人數」誤當成中位數或眾數來比較。"
+    },
+    {
+      "id": "D095-04",
+      "question_type": "visual_mcq",
+      "origin_type": "official",
+      "origin_label": "104年會考 Q3",
+      "pass_rate": 0.69,
+      "section": "weak",
+      "section_label": "官方真題・盒狀圖四分位距",
+      "unit_code": "G9-05",
+      "stem": "下列各選項中的盒狀圖分別呈現出某班四次小考數學成績的分布情形，哪一個盒狀圖呈現的資料其四分位距最大？",
+      "clues": [
+        "四分位距 IQR = Q₃ − Q₁",
+        "即盒狀圖「中間矩形盒子的寬度」"
+      ],
+      "svg_markup": "<svg viewBox=\"0 0 320 140\" role=\"img\" aria-label=\"四次小考數學成績盒狀圖比較\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"140\" rx=\"10\" fill=\"var(--bg-elevated)\"/><text x=\"10\" y=\"36\" font-size=\"11\" font-weight=\"bold\" fill=\"var(--text-primary)\">(A)</text><line x1=\"26\" y1=\"48\" x2=\"136\" y2=\"48\" stroke=\"var(--border-color)\" stroke-width=\"1\"/><line x1=\"37\" y1=\"32\" x2=\"48\" y2=\"32\" stroke=\"var(--svg-stroke)\" stroke-width=\"1.5\"/><line x1=\"92\" y1=\"32\" x2=\"114\" y2=\"32\" stroke=\"var(--svg-stroke)\" stroke-width=\"1.5\"/><rect x=\"48\" y=\"22\" width=\"44\" height=\"20\" fill=\"var(--bg-card)\" stroke=\"var(--accent-primary)\" stroke-width=\"2\"/><line x1=\"70\" y1=\"22\" x2=\"70\" y2=\"42\" stroke=\"var(--accent-primary)\" stroke-width=\"2\"/><text x=\"42\" y=\"60\" font-size=\"9\" fill=\"var(--text-secondary)\">20</text><text x=\"86\" y=\"60\" font-size=\"9\" fill=\"var(--text-secondary)\">60</text><text x=\"166\" y=\"36\" font-size=\"11\" font-weight=\"bold\" fill=\"var(--text-primary)\">(B)</text><line x1=\"182\" y1=\"48\" x2=\"292\" y2=\"48\" stroke=\"var(--border-color)\" stroke-width=\"1\"/><line x1=\"193\" y1=\"32\" x2=\"204\" y2=\"32\" stroke=\"var(--svg-stroke)\" stroke-width=\"1.5\"/><line x1=\"270\" y1=\"32\" x2=\"281\" y2=\"32\" stroke=\"var(--svg-stroke)\" stroke-width=\"1.5\"/><rect x=\"204\" y=\"22\" width=\"66\" height=\"20\" fill=\"var(--bg-card)\" stroke=\"var(--accent-primary)\" stroke-width=\"2\"/><line x1=\"237\" y1=\"22\" x2=\"237\" y2=\"42\" stroke=\"var(--accent-primary)\" stroke-width=\"2\"/><text x=\"198\" y=\"60\" font-size=\"9\" fill=\"var(--text-secondary)\">20</text><text x=\"264\" y=\"60\" font-size=\"9\" fill=\"var(--text-secondary)\">80</text><text x=\"10\" y=\"100\" font-size=\"11\" font-weight=\"bold\" fill=\"var(--text-primary)\">(C)</text><line x1=\"26\" y1=\"112\" x2=\"136\" y2=\"112\" stroke=\"var(--border-color)\" stroke-width=\"1\"/><line x1=\"48\" y1=\"96\" x2=\"70\" y2=\"96\" stroke=\"var(--svg-stroke)\" stroke-width=\"1.5\"/><line x1=\"114\" y1=\"96\" x2=\"131\" y2=\"96\" stroke=\"var(--svg-stroke)\" stroke-width=\"1.5\"/><rect x=\"70\" y=\"86\" width=\"44\" height=\"20\" fill=\"var(--bg-card)\" stroke=\"var(--accent-primary)\" stroke-width=\"2\"/><line x1=\"92\" y1=\"86\" x2=\"92\" y2=\"106\" stroke=\"var(--accent-primary)\" stroke-width=\"2\"/><text x=\"64\" y=\"124\" font-size=\"9\" fill=\"var(--text-secondary)\">40</text><text x=\"108\" y=\"124\" font-size=\"9\" fill=\"var(--text-secondary)\">80</text><text x=\"166\" y=\"100\" font-size=\"11\" font-weight=\"bold\" fill=\"var(--text-primary)\">(D)</text><line x1=\"182\" y1=\"112\" x2=\"292\" y2=\"112\" stroke=\"var(--border-color)\" stroke-width=\"1\"/><line x1=\"193\" y1=\"96\" x2=\"215\" y2=\"96\" stroke=\"var(--svg-stroke)\" stroke-width=\"1.5\"/><line x1=\"259\" y1=\"96\" x2=\"281\" y2=\"96\" stroke=\"var(--svg-stroke)\" stroke-width=\"1.5\"/><rect x=\"215\" y=\"86\" width=\"44\" height=\"20\" fill=\"var(--bg-card)\" stroke=\"var(--accent-primary)\" stroke-width=\"2\"/><line x1=\"243\" y1=\"86\" x2=\"243\" y2=\"106\" stroke=\"var(--accent-primary)\" stroke-width=\"2\"/><text x=\"209\" y=\"124\" font-size=\"9\" fill=\"var(--text-secondary)\">30</text><text x=\"253\" y=\"124\" font-size=\"9\" fill=\"var(--text-secondary)\">70</text></svg>",
+      "options": [
+        "圖 (A)",
+        "圖 (B)",
+        "圖 (C)",
+        "圖 (D)"
+      ],
+      "answer_index": 1,
+      "solution_steps": [
+        "四分位距 = 第 3 四分位數 Q₃ − 第 1 四分位數 Q₁（盒子左右兩邊緣的距離）",
+        "圖 (A)：60 − 20 = 40；圖 (B)：80 − 20 = 60；圖 (C)：80 − 40 = 40；圖 (D)：70 − 30 = 40",
+        "故圖 (B) 的四分位距 60 最大"
+      ],
+      "tactic_fast": "四分位距 = 中間那格盒子的長度，用眼睛看或算 Q₃ − Q₁，圖 (B) 盒子橫跨 20 到 80 最寬！",
+      "verify_check": "60 > 40，圖 (B) 最大無誤。",
+      "common_trap": "誤以為「全距（最大值 − 最小值）」就是四分位距，去看整個鬚狀線的長度。"
+    },
+    {
+      "id": "D095-05",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "104年會考 Q12",
+      "pass_rate": 0.65,
+      "section": "weak",
+      "section_label": "官方真題・剩餘樣本機率",
+      "unit_code": "G9-05",
+      "stem": "怡君手上有 24 張卡片，其中 12 張卡片被畫上 O 記號，另外 12 張卡片被畫上 X 記號。怡君從手上拿出 6 張卡片放在桌面，其中有 4 張是 O 記號、2 張是 X 記號，且她打算從手上剩下的卡片中抽出一張卡片。若怡君手上剩下的每張卡片被抽出的機會相等，則她抽出 O 記號卡片的機率為何？",
+      "clues": [
+        "先扣掉放在桌面的 6 張卡片，算出手上剩幾張",
+        "手上剩下的 O 記號卡片數量 = 12 − 4 = 8 張"
+      ],
+      "options": [
+        "1/2",
+        "1/3",
+        "4/9",
+        "5/9"
+      ],
+      "answer_index": 2,
+      "solution_steps": [
+        "手上剩下的總張數 = 24 − 6 = 18（張）",
+        "手上剩下的 O 記號張數 = 12 − 4 = 8（張）",
+        "抽出 O 記號卡片的機率 = 8/18 = 4/9"
+      ],
+      "tactic_fast": "總數扣 6 剩 18，O 扣 4 剩 8，8/18 約分得 4/9。",
+      "verify_check": "剩下的 X 有 12 − 2 = 10 張，機率 10/18 = 5/9；4/9 + 5/9 = 1。",
+      "common_trap": "誤算成剩下的 X 機率 5/9（選項 D），或忘記扣掉拿出的卡片誤選 1/2。"
+    },
+    {
+      "id": "D095-06",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "106年會考 Q6",
+      "pass_rate": 0.68,
+      "section": "weak",
+      "section_label": "官方真題・古典機率",
+      "unit_code": "G9-05",
+      "stem": "阿信、小怡兩人打算搭乘同一班次電車上學。若此班次電車共有 5 節車廂，且阿信從任意一節車廂上車的機會相等，小怡從任意一節車廂上車的機會相等，則兩人從同一節車廂上車的機率為何？",
+      "clues": [
+        "兩人上車方式共有 5 × 5 = 25 種等機率組合",
+        "同一節車廂共有 (1,1)、(2,2)、(3,3)、(4,4)、(5,5) 這 5 種"
+      ],
+      "options": [
+        "1/2",
+        "1/5",
+        "1/10",
+        "1/25"
+      ],
+      "answer_index": 1,
+      "solution_steps": [
+        "總樣本空間 = 5 × 5 = 25 種組合",
+        "兩人同車廂的組合有 (1,1)、(2,2)、(3,3)、(4,4)、(5,5) 共 5 種",
+        "所求機率 = 5/25 = 1/5"
+      ],
+      "tactic_fast": "阿信不管上哪一節車廂，小怡只要「選到跟阿信同一節」就好，機率直接就是 1/5！",
+      "verify_check": "5 ÷ 25 = 1/5。",
+      "common_trap": "只想到都搭第 1 節車廂一種情況，誤選 1/25（選項 D）。"
+    },
+    {
+      "id": "D095-07",
+      "question_type": "fill",
+      "origin_type": "variant",
+      "origin_label": "填空變體・對標 106年會考 Q9",
+      "pass_rate": null,
+      "section": "sprint",
+      "section_label": "變體填空・加入新資料後平均",
+      "unit_code": "G7-08",
+      "stem": "某組共有 6 筆資料，已知前 5 筆資料的平均數為 14，若第 6 筆資料為 26，則這 6 筆資料的平均數為何？",
+      "clues": [
+        "前 5 筆總和 = 5 × 14 = 70",
+        "加上第 6 筆 26 後除以 6"
+      ],
+      "accepted_answers": [
+        "16"
+      ],
+      "answer_hint": "請輸入整數",
+      "solution_steps": [
+        "前 5 筆總和 = 5 × 14 = 70",
+        "6 筆總和 = 70 + 26 = 96",
+        "6 筆平均數 = 96 ÷ 6 = 16"
+      ],
+      "tactic_fast": "第 6 筆比原本平均 14 多出 12，平均分給 6 筆每人多 12 ÷ 6 = 2 → 14 + 2 = 16。",
+      "verify_check": "(70 + 26) ÷ 6 = 96 ÷ 6 = 16。",
+      "common_trap": "直接把 14 與 26 平均算成 (14 + 26) ÷ 2 = 20。"
+    },
+    {
+      "id": "D095-08",
+      "question_type": "fill",
+      "origin_type": "variant",
+      "origin_label": "填空變體・平均與中位數結合",
+      "pass_rate": null,
+      "section": "sprint",
+      "section_label": "變體填空・中位數反推",
+      "unit_code": "G7-08",
+      "stem": "已知一組由小到大排列的數據為 4、7、x、12、15，若這組數據的平均數為 10，則其中位數為何？",
+      "clues": [
+        "先利用 5 筆數據平均為 10 算出總和 50，求出 x",
+        "已由小到大排列，中位數就是正中間第 3 筆"
+      ],
+      "accepted_answers": [
+        "12"
+      ],
+      "answer_hint": "請輸入整數",
+      "solution_steps": [
+        "5 筆數據總和 = 5 × 10 = 50",
+        "x = 50 − (4 + 7 + 12 + 15) = 50 − 38 = 12",
+        "數據為 4、7、12、12、15，中位數為第 3 筆 = 12"
+      ],
+      "tactic_fast": "總和 50 扣掉已知四數 38 得 x = 12，正中間就是 12。",
+      "verify_check": "(4 + 7 + 12 + 12 + 15) ÷ 5 = 50 ÷ 5 = 10，且 7 ≤ 12 ≤ 12。",
+      "common_trap": "忘記求 x 就隨便猜，或把 38 算錯。"
+    },
+    {
+      "id": "D095-09",
+      "question_type": "error_spot",
+      "origin_type": "error_spot_adapted",
+      "origin_label": "錯題改編・求中位數未先排序",
+      "pass_rate": null,
+      "section": "sprint",
+      "section_label": "糾錯判斷・中位數步驟",
+      "unit_code": "G7-08",
+      "stem": "小琳想求一組測驗分數「85、60、90、70、75、80」的中位數，她寫出下列三個步驟，請問她從哪一步開始出錯？",
+      "clues": [
+        "求中位數的第一要務：必須先由小到大排列",
+        "未排序直接抓中間位置會得到錯誤結果"
+      ],
+      "shown_steps": [
+        "計算資料總筆數 n = 6（偶數筆）",
+        "直接取原本數列第 3 筆與第 4 筆的平均：(90 + 70) ÷ 2 = 80",
+        "寫下答案：中位數為 80"
+      ],
+      "wrong_step_index": 1,
+      "fix_explanation": "第 2 步開始出錯：求中位數前必須先「由小到大排序」為 60、70、75、80、85、90，再取第 3 筆與第 4 筆的平均 (75 + 80) ÷ 2 = 77.5。",
+      "solution_steps": [
+        "第 1 步數出 n = 6 正確",
+        "第 2 步未先排序直接抓取中間兩筆是致命錯誤",
+        "排序後 60, 70, 75, 80, 85, 90 → 中位數 = (75+80)/2 = 77.5"
+      ],
+      "tactic_fast": "看到求中位數，第一動永遠是「先排大小，再找中間」。",
+      "verify_check": "排序後兩側各 3 筆：(75+80)/2 = 77.5。",
+      "common_trap": "題目給的數列刻意沒排序，沒看清就直接取第 3、4 個數。"
+    },
+    {
+      "id": "D095-10",
+      "question_type": "error_spot",
+      "origin_type": "error_spot_adapted",
+      "origin_label": "錯題改編・忽略人數權重的平均誤區",
+      "pass_rate": null,
+      "section": "sprint",
+      "section_label": "糾錯判斷・加權平均",
+      "unit_code": "G7-08",
+      "stem": "某次段考，甲班 20 人平均 70 分，乙班 30 人平均 80 分。阿宏算兩班總平均時寫出下列三個步驟，請問他從哪一步開始出錯？",
+      "clues": [
+        "兩班人數不同（20 人 vs 30 人），不能直接把兩班平均相加除以 2",
+        "總平均 = 兩班總分 ÷ 兩班總人數"
+      ],
+      "shown_steps": [
+        "確認兩班人數：甲班 20 人、乙班 30 人，共 50 人",
+        "計算總平均：(70 + 80) ÷ 2 = 75（分）",
+        "寫下答案：兩班總平均為 75 分"
+      ],
+      "wrong_step_index": 1,
+      "fix_explanation": "第 2 步開始出錯：兩班人數不同不可直接平分！應先算總分 20×70 + 30×80 = 1400 + 2400 = 3800 分，再除以 50 人得 76 分。",
+      "solution_steps": [
+        "第 1 步確認人數共 50 人正確",
+        "第 2 步未依人數加權計算總分",
+        "正解：(20×70 + 30×80) ÷ 50 = 3800 ÷ 50 = 76 分"
+      ],
+      "tactic_fast": "只要人數不一樣，平均一定要靠 80 分人數較多的那邊，不可能剛好在正中間 75。",
+      "verify_check": "(1400 + 2400) ÷ 50 = 76。",
+      "common_trap": "看到兩個平均數就反射性地相加除以 2。"
+    }
+  ]
+}

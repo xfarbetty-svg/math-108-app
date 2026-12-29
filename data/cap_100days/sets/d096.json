@@ -1,0 +1,308 @@
+{
+  "schema_version": "2.0",
+  "day_id": "D-96",
+  "phase": "A",
+  "title": "D-96 階段 A 第 5 天：比與比例、比例尺與直線象限",
+  "source": "103–106 年國中教育會考數學科官方試題（臺師大心測中心）選編＋結構變體／錯題改編",
+  "questions": [
+    {
+      "id": "D096-01",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "106年會考 Q15",
+      "pass_rate": 0.53,
+      "section": "warmup",
+      "section_label": "官方真題・比例換算",
+      "unit_code": "G7-06",
+      "stem": "威立到小吃店買水餃，他身上帶的錢恰好等於 15 粒蝦仁水餃或 20 粒韭菜水餃的價錢。若威立先買了 9 粒蝦仁水餃，則他身上剩下的錢恰好可買多少粒韭菜水餃？",
+      "clues": [
+        "買 9 粒蝦仁水餃花掉 9/15 = 3/5 的錢",
+        "剩下的錢占原本總金額的 2/5"
+      ],
+      "options": [
+        "6",
+        "8",
+        "9",
+        "12"
+      ],
+      "answer_index": 1,
+      "solution_steps": [
+        "先買 9 粒蝦仁水餃，用去總金額的 9/15 = 3/5",
+        "剩餘金額為總金額的 1 − 3/5 = 2/5",
+        "可買韭菜水餃數量 = 20 × (2/5) = 8（粒）"
+      ],
+      "tactic_fast": "15 粒蝦仁 = 20 粒韭菜（3:4 換），剩下 15 − 9 = 6 粒蝦仁的錢，換成 6 × (4/3) = 8 粒韭菜。",
+      "verify_check": "設總金額 60 元：蝦仁每粒 4 元、韭菜每粒 3 元；剩 60 − 9×4 = 24 元，24 ÷ 3 = 8 粒。",
+      "common_trap": "誤算成用掉 9 粒的錢對應 20 − 9 = 11 或拿 9 × 2/3 = 6。"
+    },
+    {
+      "id": "D096-02",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "103年會考 Q7",
+      "pass_rate": 0.63,
+      "section": "warmup",
+      "section_label": "官方真題・線型函數",
+      "unit_code": "G8-06",
+      "stem": "已知果農販賣的番茄，其重量與價錢成線型函數關係，今小華向果農買一竹籃的番茄，含竹籃秤得總重量為 15 公斤，付番茄的錢 250 元。若他再加買 0.5 公斤的番茄，需多付 10 元，則空竹籃的重量為多少公斤？",
+      "clues": [
+        "多買 0.5 公斤番茄多付 10 元 → 每公斤番茄 20 元",
+        "總重量 = 番茄重量 + 空竹籃重量"
+      ],
+      "options": [
+        "1.5",
+        "2",
+        "2.5",
+        "3"
+      ],
+      "answer_index": 2,
+      "solution_steps": [
+        "由加買 0.5 公斤多付 10 元，知番茄單價 = 10 ÷ 0.5 = 20（元/公斤）",
+        "付了 250 元代表番茄重量 = 250 ÷ 20 = 12.5（公斤）",
+        "空竹籃重量 = 15 − 12.5 = 2.5（公斤）"
+      ],
+      "tactic_fast": "0.5 公斤 10 元 → 1 公斤 20 元 → 250 元買 12.5 公斤，15 − 12.5 = 2.5 公斤。",
+      "verify_check": "(15 − 2.5) × 20 = 12.5 × 20 = 250 元，完全符合。",
+      "common_trap": "誤把 250 ÷ 10 × 0.5 當成 25 × 0.5 計算錯誤，或把 15 − 12.5 算成 3.5。"
+    },
+    {
+      "id": "D096-03",
+      "question_type": "visual_mcq",
+      "origin_type": "official",
+      "origin_label": "103年會考 Q19",
+      "pass_rate": 0.39,
+      "section": "weak",
+      "section_label": "官方真題・連比與體積",
+      "unit_code": "G7-06",
+      "stem": "桌面上有甲、乙、丙三個圓柱形的杯子，杯深均為 15 公分，各裝有 10 公分高的水，且表(一)記錄了甲、乙、丙三個杯子的底面積。今小明將甲、乙兩杯內一些水倒入丙杯，過程中水沒溢出，使得甲、乙、丙三杯內水的高度比變為 3 : 4 : 5。若不計杯子厚度，則甲杯內水的高度變為多少公分？",
+      "clues": [
+        "倒水過程中，三杯水的總體積不變",
+        "設後來三杯水高為 3k、4k、5k"
+      ],
+      "svg_markup": "<svg viewBox=\"0 0 320 130\" role=\"img\" aria-label=\"甲、乙、丙三個圓柱形杯子底面積對照表\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"130\" rx=\"10\" fill=\"var(--bg-elevated)\"/><rect x=\"20\" y=\"14\" width=\"280\" height=\"102\" rx=\"6\" fill=\"var(--bg-card)\" stroke=\"var(--border-color)\"/><line x1=\"20\" y1=\"42\" x2=\"300\" y2=\"42\" stroke=\"var(--border-color)\"/><line x1=\"20\" y1=\"67\" x2=\"300\" y2=\"67\" stroke=\"var(--border-color)\"/><line x1=\"20\" y1=\"92\" x2=\"300\" y2=\"92\" stroke=\"var(--border-color)\"/><line x1=\"120\" y1=\"14\" x2=\"120\" y2=\"116\" stroke=\"var(--border-color)\"/><text x=\"145\" y=\"33\" font-size=\"12\" font-weight=\"bold\" fill=\"var(--text-primary)\">底面積(平方公分)</text><text x=\"50\" y=\"59\" font-size=\"12\" fill=\"var(--text-primary)\">甲杯</text><text x=\"195\" y=\"59\" font-size=\"12\" font-weight=\"bold\" fill=\"var(--accent-primary)\">60</text><text x=\"50\" y=\"84\" font-size=\"12\" fill=\"var(--text-primary)\">乙杯</text><text x=\"195\" y=\"84\" font-size=\"12\" font-weight=\"bold\" fill=\"var(--accent-primary)\">80</text><text x=\"50\" y=\"109\" font-size=\"12\" fill=\"var(--text-primary)\">丙杯</text><text x=\"192\" y=\"109\" font-size=\"12\" font-weight=\"bold\" fill=\"var(--accent-primary)\">100</text></svg>",
+      "options": [
+        "5.4",
+        "5.7",
+        "7.2",
+        "7.5"
+      ],
+      "answer_index": 2,
+      "solution_steps": [
+        "原本總水體積 = 10 × (60 + 80 + 100) = 2400（立方公分）",
+        "設後來甲、乙、丙水高為 3k、4k、5k 公分",
+        "後來總水體積 = 60(3k) + 80(4k) + 100(5k) = (180 + 320 + 500)k = 1000k = 2400",
+        "得 k = 2.4，故甲杯水高 = 3 × 2.4 = 7.2（公分）"
+      ],
+      "tactic_fast": "底面積比 3:4:5，高也變 3:4:5，總體積份數 = 60×3+80×4+100×5 = 1000k = 2400 → k=2.4 → 甲=7.2。",
+      "verify_check": "丙杯後來高 5×2.4 = 12 ≤ 15（確實沒溢出），總體積 60(7.2)+80(9.6)+100(12) = 432+768+1200 = 2400。",
+      "common_trap": "誤以為三杯水高度的平均仍是 10 公分，直接用 (3+4+5)k = 30 算成 k=2.5 → 7.5（選項 D）。"
+    },
+    {
+      "id": "D096-04",
+      "question_type": "visual_mcq",
+      "origin_type": "official",
+      "origin_label": "104年會考 Q13",
+      "pass_rate": 0.4,
+      "section": "weak",
+      "section_label": "官方真題・比例與尺規平移",
+      "unit_code": "G7-06",
+      "stem": "已知甲、乙為兩把不同刻度的直尺，且同一把直尺上的刻度之間距離相等，耀軒將此兩把直尺緊貼，並將兩直尺上的刻度 0 彼此對準後，發現甲尺的刻度 36 會對準乙尺的刻度 48，如圖(一)所示。若今將甲尺向右平移且平移過程中兩把直尺維持緊貼，使得甲尺的刻度 0 會對準乙尺的刻度 4，如圖(二)所示，則此時甲尺的刻度 21 會對準乙尺的哪一個刻度？",
+      "clues": [
+        "甲尺 36 格長度 = 乙尺 48 格長度 → 比例為 3 : 4",
+        "平移後要從乙尺刻度 4 開始往右加"
+      ],
+      "svg_markup": "<svg viewBox=\"0 0 320 130\" role=\"img\" aria-label=\"甲、乙兩把直尺對齊與平移示意圖\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"130\" rx=\"10\" fill=\"var(--bg-elevated)\"/><rect x=\"20\" y=\"16\" width=\"120\" height=\"24\" fill=\"var(--bg-card)\" stroke=\"var(--svg-stroke)\"/><rect x=\"20\" y=\"40\" width=\"120\" height=\"24\" fill=\"var(--bg-card)\" stroke=\"var(--svg-stroke)\"/><text x=\"24\" y=\"32\" font-size=\"11\" fill=\"var(--text-primary)\">0　甲尺　36</text><text x=\"24\" y=\"56\" font-size=\"11\" fill=\"var(--text-primary)\">0　乙尺　48</text><text x=\"56\" y=\"82\" font-size=\"11\" fill=\"var(--text-secondary)\">圖(一)</text><rect x=\"186\" y=\"16\" width=\"114\" height=\"24\" fill=\"var(--bg-card)\" stroke=\"var(--accent-primary)\"/><rect x=\"166\" y=\"40\" width=\"134\" height=\"24\" fill=\"var(--bg-card)\" stroke=\"var(--svg-stroke)\"/><text x=\"192\" y=\"32\" font-size=\"11\" fill=\"var(--text-primary)\">0　甲尺　21</text><text x=\"172\" y=\"56\" font-size=\"11\" fill=\"var(--text-primary)\">4　乙尺　？</text><text x=\"215\" y=\"82\" font-size=\"11\" fill=\"var(--text-secondary)\">圖(二)</text></svg>",
+      "options": [
+        "24",
+        "28",
+        "31",
+        "32"
+      ],
+      "answer_index": 3,
+      "solution_steps": [
+        "由圖(一)：甲尺每 1 單位長度 = 乙尺 48/36 = 4/3 單位長度",
+        "甲尺的 21 單位換算成乙尺長度 = 21 × (4/3) = 28",
+        "因甲尺的 0 對準乙尺的 4，故對準乙尺刻度為 4 + 28 = 32"
+      ],
+      "tactic_fast": "甲 3 單位 = 乙 4 單位，甲走 21（7 組 3）相當於乙走 28，加上起點 4 得 32！",
+      "verify_check": "(32 − 4) : 21 = 28 : 21 = 4 : 3 = 48 : 36，完全吻合。",
+      "common_trap": "算出長度 28 就忘記加起點 4（選 B），或誤把比例用加法算成 21 + 12 = 33。"
+    },
+    {
+      "id": "D096-05",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "105年會考 Q11",
+      "pass_rate": 0.55,
+      "section": "weak",
+      "section_label": "官方真題・直角坐標與象限",
+      "unit_code": "G7-05",
+      "stem": "坐標平面上有一個二元一次方程式的圖形，此圖形通過 (−3, 0)、(0, −5) 兩點。判斷此圖形與下列哪一個方程式的圖形的交點在第三象限？",
+      "clues": [
+        "第三象限的點滿足 x < 0 且 y < 0",
+        "通過 (−3, 0) 與 (0, −5) 的線段在第三象限內，故 −3 < x < 0 且 −5 < y < 0"
+      ],
+      "options": [
+        "x − 4 = 0",
+        "x + 4 = 0",
+        "y − 4 = 0",
+        "y + 4 = 0"
+      ],
+      "answer_index": 3,
+      "solution_steps": [
+        "兩點 (−3, 0)、(0, −5) 分別在負 x 軸與負 y 軸上，因此該直線落在第三象限的部分滿足 −3 < x < 0 且 −5 < y < 0",
+        "選項 D 為水平線 y = −4，−4 恰介於 −5 與 0 之間，故交點必在第三象限",
+        "其餘選項 x=4、x=−4、y=4 皆不在 −3<x<0 或 −5<y<0 範圍內"
+      ],
+      "tactic_fast": "畫草圖秒殺！連接 (−3, 0) 和 (0, −5)，只有 y = −4 會在第三象限內攔截這條線段。",
+      "verify_check": "直線為 5x + 3y = −15，代 y = −4 得 5x = −3 → x = −3/5 < 0，交點 (−3/5, −4) 在第三象限。",
+      "common_trap": "誤以為 x = −4（選項 B）的 x 為負就在第三象限，但 x = −4 在 (−3, 0) 左邊，該處 y 為正（第二象限）。"
+    },
+    {
+      "id": "D096-06",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "106年會考 Q17",
+      "pass_rate": 0.49,
+      "section": "weak",
+      "section_label": "官方真題・質數與平方差",
+      "unit_code": "G7-02",
+      "stem": "若 a、b 為兩質數且相差 2，則 ab + 1 之值可能為下列何者？",
+      "clues": [
+        "設兩質數為 p − 1 與 p + 1，則 ab + 1 = (p − 1)(p + 1) + 1 = p²",
+        "檢驗每個選項的 p−1 與 p+1 是否皆為質數"
+      ],
+      "options": [
+        "39²",
+        "40²",
+        "41²",
+        "42²"
+      ],
+      "answer_index": 3,
+      "solution_steps": [
+        "兩數相差 2，設較小為 p − 1、較大為 p + 1，則 ab + 1 = p²",
+        "選項 A (p=39)：38、40 非質數；選項 B (p=40)：39=3×13 非質數；選項 C (p=41)：40、42 非質數",
+        "選項 D (p=42)：p − 1 = 41、p + 1 = 43 皆為質數，故 41 × 43 + 1 = 42²"
+      ],
+      "tactic_fast": "兩個質數相差 2（除了 3, 5），中間一定是偶數且必為 6 的倍數！四個選項只有 42 是 6 的倍數。",
+      "verify_check": "41 與 43 都是質數，41 × 43 + 1 = 1763 + 1 = 1764 = 42²。",
+      "common_trap": "看到 41 是質數就誤選 41²，沒看清楚 41 是 p 而不是 a、b。"
+    },
+    {
+      "id": "D096-07",
+      "question_type": "fill",
+      "origin_type": "variant",
+      "origin_label": "填空變體・對標 106年會考 Q15",
+      "pass_rate": null,
+      "section": "sprint",
+      "section_label": "變體填空・金額比例換算",
+      "unit_code": "G7-06",
+      "stem": "小安身上帶的錢剛好可以買 12 顆蘋果或 18 顆橘子。若小安先買了 4 顆蘋果，則剩下的錢恰好可買多少顆橘子？",
+      "clues": [
+        "買 4 顆蘋果花了總錢數的 4/12 = 1/3",
+        "剩餘 2/3 的錢可買橘子"
+      ],
+      "accepted_answers": [
+        "12"
+      ],
+      "answer_hint": "請輸入整數",
+      "solution_steps": [
+        "4 顆蘋果占總錢數的 4/12 = 1/3",
+        "剩下總錢數的 1 − 1/3 = 2/3",
+        "可買橘子 = 18 × (2/3) = 12（顆）"
+      ],
+      "tactic_fast": "蘋果與橘子價格比 = 18 : 12 = 3 : 2；還剩 8 顆蘋果的額度，換成 8 × (3/2) = 12 顆橘子。",
+      "verify_check": "設帶 36 元：蘋果 3 元、橘子 2 元；買 4 蘋果花 12 元，剩 24 元可買 12 顆橘子。",
+      "common_trap": "誤拿 18 × (1/3) = 6 寫成已經花掉的份額。"
+    },
+    {
+      "id": "D096-08",
+      "question_type": "fill",
+      "origin_type": "variant",
+      "origin_label": "填空變體・反比關係計算",
+      "pass_rate": null,
+      "section": "sprint",
+      "section_label": "變體填空・反比定值",
+      "unit_code": "G7-06",
+      "stem": "已知 y 與 x 成反比，當 x = 6 時，y = 10。則當 x = 15 時，y 之值為何？",
+      "clues": [
+        "y 與 x 成反比代表 x × y = k（定值）",
+        "先算出定值 k = 6 × 10 = 60"
+      ],
+      "accepted_answers": [
+        "4"
+      ],
+      "answer_hint": "請輸入整數",
+      "solution_steps": [
+        "因 y 與 x 成反比，設 xy = k",
+        "代入 x = 6、y = 10 得 k = 6 × 10 = 60",
+        "當 x = 15 時，15y = 60 → y = 4"
+      ],
+      "tactic_fast": "反比就是「乘積固定」，6 × 10 = 60，60 ÷ 15 = 4。",
+      "verify_check": "15 × 4 = 60 = 6 × 10。",
+      "common_trap": "誤當成正比來算，寫成 10 × (15/6) = 25。"
+    },
+    {
+      "id": "D096-09",
+      "question_type": "error_spot",
+      "origin_type": "error_spot_adapted",
+      "origin_label": "錯題改編・比例式交叉相乘移項",
+      "pass_rate": null,
+      "section": "sprint",
+      "section_label": "糾錯判斷・比例式求解",
+      "unit_code": "G7-06",
+      "stem": "小傑解比例式 (x + 2) : 3 = (2x − 1) : 5 時寫出下列四個步驟，請問他從哪一步開始出錯？",
+      "clues": [
+        "內項乘積等於外項乘積：3(2x − 1) = 5(x + 2)",
+        "注意移項時的加減變號"
+      ],
+      "shown_steps": [
+        "利用內項乘積等於外項乘積：5(x + 2) = 3(2x − 1)",
+        "去括號展開：5x + 10 = 6x − 3",
+        "移項合併：5x − 6x = −3 + 10",
+        "解得：−x = 7，故 x = −7"
+      ],
+      "wrong_step_index": 2,
+      "fix_explanation": "第 3 步開始出錯：左邊的 +10 移到等號右邊時應變號為 −10，即 5x − 6x = −3 − 10 = −13，故正解為 x = 13。",
+      "solution_steps": [
+        "第 1、2 步交叉相乘與展開正確",
+        "第 3 步移項錯把 +10 照抄成 +10",
+        "正確為 −x = −13 → x = 13"
+      ],
+      "tactic_fast": "求得結果一定要代回原比例式檢驗：(−7+2):3 = −5:3，而 (−15):5 = −3，兩邊不等！",
+      "verify_check": "x = 13 代回：(13+2):3 = 15:3 = 5:1；(26−1):5 = 25:5 = 5:1，兩邊相等。",
+      "common_trap": "把常數項移項忘記變號。"
+    },
+    {
+      "id": "D096-10",
+      "question_type": "error_spot",
+      "origin_type": "error_spot_adapted",
+      "origin_label": "錯題改編・連比擴分漏乘後項",
+      "pass_rate": null,
+      "section": "sprint",
+      "section_label": "糾錯判斷・連比整合",
+      "unit_code": "G7-06",
+      "stem": "已知 x : y = 2 : 3，且 y : z = 4 : 5，小莉求 x : y : z 時寫出下列四個步驟，請問她從哪一步開始出錯？",
+      "clues": [
+        "要讓兩組比例中共同項 y 的數值相同",
+        "比的前後項必須「同乘以同一個倍數」"
+      ],
+      "shown_steps": [
+        "找出 y 的最小公倍數 [3, 4] = 12",
+        "將 x : y = 2 : 3 同乘 4 擴分為 8 : 12",
+        "將 y : z = 4 : 5 擴分為 12 : 10",
+        "合併得 x : y : z = 8 : 12 : 10"
+      ],
+      "wrong_step_index": 2,
+      "fix_explanation": "第 3 步開始出錯：y : z = 4 : 5 中，4 變成 12 是乘以 3 倍，因此後項 5 也必須乘以 3 得 15，而非 10。正解為 8 : 12 : 15。",
+      "solution_steps": [
+        "第 1、2 步正確將 x : y 擴分為 8 : 12",
+        "第 3 步錯誤：4 × 3 = 12，但 5 × 3 = 15（錯算為 5 × 2 = 10）",
+        "正解為 x : y : z = 8 : 12 : 15"
+      ],
+      "tactic_fast": "寫成直式連比時，旁邊標註「×4」與「×3」，就不容易誤乘成 ×2。",
+      "verify_check": "檢查 12 : 15 約分除以 3 = 4 : 5，與題意相同。",
+      "common_trap": "上下兩組比例乘錯倍數，把第一組的乘數錯用到第二組。"
+    }
+  ]
+}
