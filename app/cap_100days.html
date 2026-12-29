@@ -64,6 +64,22 @@ button { cursor: pointer; border: none; background: none; color: inherit; }
   font-size: 12px; font-weight: 800; color: var(--ink-soft); white-space: nowrap;
 }
 .topbar h1 { flex: 1 1 auto; min-width: 0; font-size: 17px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.topbar-title-btn {
+  font-size: inherit; font-weight: inherit; color: inherit;
+  padding: 0; display: inline-flex; align-items: center; gap: 4px;
+}
+.btn-junior-home {
+  flex: 0 0 auto; padding: 6px 11px; border-radius: 999px;
+  background: var(--elevated); border: 1.5px solid var(--line);
+  font-size: 12px; font-weight: 800; color: var(--ink); white-space: nowrap;
+}
+.stage-switch-footer {
+  margin-top: 20px; padding: 12px 14px;
+  border-radius: 14px; border: 1px dashed var(--line);
+  background: var(--card);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+}
+.stage-switch-footer span { font-size: 12px; font-weight: 700; color: var(--ink-soft); }
 .btn-practice {
   flex: 0 0 auto; padding: 6px 11px; border-radius: 999px;
   background: var(--coral-deep); border: 2px solid transparent;
@@ -430,9 +446,9 @@ textarea.answer-input { resize: vertical; min-height: 78px; }
 <body>
 <header class="topbar">
   <div class="topbar-inner">
-    <h1>🎯 國中100D</h1>
+    <h1><button id="btnTitleHome" class="topbar-title-btn" type="button" title="回到國中100D 主頁">🎯 國中100D</button></h1>
     <button id="btnPracticeJump" class="btn-practice" type="button" title="直接進入 D-100 今日練題">📝 今日練題</button>
-    <a class="btn-home" id="btnBackElementary" href="index.html?stay=elementary" title="切換回國小數學">國小 ↗</a>
+    <button id="btnJuniorHome" class="btn-junior-home" type="button" title="回到國中100D 主頁（Alt+H）">🏠 主頁</button>
     <button id="btnThemeToggle" class="btn-theme" title="切換 Light / Dark 模式" aria-label="切換深色模式">🌙</button>
   </div>
 </header>
@@ -518,6 +534,11 @@ textarea.answer-input { resize: vertical; min-height: 78px; }
   </section>
 
   <div id="loadError" class="load-error" hidden></div>
+
+  <footer class="stage-switch-footer" aria-label="切換學段">
+    <span>目前學段：國中會考 100D（G7–G9）</span>
+    <a class="btn-home" id="btnBackElementary" href="index.html?stay=elementary" title="切換至國小數學 G1–G6">前往國小 G1–G6 →</a>
+  </footer>
 </main>
 
 <script src="js/cap_100days.js"></script>

@@ -178,7 +178,25 @@ function handleHash() {
     saveLastSection('cap100');
   }
 }
+function goJuniorHome() {
+  saveLastSection('cap100');
+  activateTab('checklist');
+  if (window.location.hash.toLowerCase() !== '#checklist') {
+    history.replaceState(null, '', '#checklist');
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
 function initTabs() {
+  const titleHome = $('btnTitleHome');
+  if (titleHome) titleHome.addEventListener('click', goJuniorHome);
+  const juniorHome = $('btnJuniorHome');
+  if (juniorHome) juniorHome.addEventListener('click', goJuniorHome);
+  document.addEventListener('keydown', (ev) => {
+    if (ev.altKey && (ev.key === 'h' || ev.key === 'H')) {
+      ev.preventDefault();
+      goJuniorHome();
+    }
+  });
   document.querySelectorAll('.tab-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       const tab = btn.dataset.tab;
