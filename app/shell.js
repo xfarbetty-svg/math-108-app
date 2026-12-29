@@ -20,7 +20,20 @@ const state = {
 const $ = (id) => document.getElementById(id);
 const views = ["gradeView", "stageView", "resultView"];
 
-/* ---------- 記住最後位置（解決重頭找單元問題） ---------- */
+/* ---------- 記住最後位置（跨國小 / 國中100D / G7–G9） ---------- */
+const LAST_SECTION_KEY = "math108_last_section";
+const JUNIOR_SECTION_URL = {
+  cap100: "cap_100days.html",
+  g7: "cap_100days.html#g7",
+  g8: "cap_100days.html#g8",
+  g9: "cap_100days.html#g9"
+};
+function saveLastSection(sec) {
+  try { localStorage.setItem(LAST_SECTION_KEY, sec); } catch (e) {}
+}
+function getLastSection() {
+  try { return localStorage.getItem(LAST_SECTION_KEY) || "elementary"; } catch (e) { return "elementary"; }
+}
 function saveLastPosition(grade, unitCode = null, qIndex = 0) {
   try {
     const pos = { grade, unitCode, qIndex, time: Date.now() };
@@ -171,6 +184,7 @@ function renderNav() {
     b.setAttribute("aria-label", g.label);
     b.addEventListener("click", () => {
       state.grade = g.grade;
+      saveLastSection("elementary");
       saveLastPosition(state.grade, null, 0);
       renderNav();
       renderGrade();
@@ -1030,6 +1044,24 @@ function resizeScratchpad() {
 
 /* ---------- 初始化 ---------- */
 async function init() {
+  // 跨頁記住最後入口：若使用者上次停在國中100D / 七八九年級，重開首頁時自動接續
+  document.querySelectorAll("[data-junior-section]").forEach((a) => {
+    a.addEventListener("click", () => {
+      saveLastSection(a.dataset.juniorSection || "cap100");
+    });
+  });
+  const qs = new URLSearchParams(window.location.search);
+  const stayElementary = qs.get("stay") === "elementary" || window.location.hash === "#elementary";
+  if (stayElementary) {
+    saveLastSection("elementary");
+  } else {
+    const lastSec = getLastSection();
+    if (JUNIOR_SECTION_URL[lastSec]) {
+      window.location.replace(JUNIOR_SECTION_URL[lastSec]);
+      return;
+    }
+  }
+
   try {
     const res = await fetch("../data/curriculum.json", { cache: "no-store" });
     if (!res.ok) throw new Error("HTTP " + res.status);

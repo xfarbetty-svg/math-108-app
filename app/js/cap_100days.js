@@ -5,7 +5,11 @@
 'use strict';
 
 const PROGRESS_KEY = 'math108_cap100_progress';
+const LAST_SECTION_KEY = 'math108_last_section';
 const THEME_KEY = 'math108_theme';
+function saveLastSection(sec) {
+  try { localStorage.setItem(LAST_SECTION_KEY, sec); } catch (err) { console.warn('[cap100] section 寫入失敗:', err); }
+}
 const TOTAL_SECONDS = 60 * 60;
 const ERROR_TYPES = ['A', 'B', 'C'];
 const ERROR_LABELS = { A: '觀念', B: '看錯', C: '粗心' };
@@ -154,21 +158,40 @@ function activateTab(name) {
 function handleHash() {
   const h = window.location.hash.toLowerCase();
   if (h === '#g7' || h === '#g8' || h === '#g9') {
+    saveLastSection(h.slice(1));
     activateTab('curriculum');
     const grade = h.slice(1).toUpperCase();
     const el = $('grade-' + grade);
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   } else if (h === '#tactics') {
+    saveLastSection('cap100');
     activateTab('tactics');
   } else if (h === '#practice') {
+    saveLastSection('cap100');
     activateTab('practice');
   } else if (h === '#checklist') {
+    saveLastSection('cap100');
     activateTab('checklist');
+  } else if (!h) {
+    saveLastSection('cap100');
   }
 }
 function initTabs() {
+  const btnHome = $('btnBackElementary');
+  if (btnHome) {
+    btnHome.addEventListener('click', () => saveLastSection('elementary'));
+  }
   document.querySelectorAll('.tab-btn').forEach((btn) => {
-    btn.addEventListener('click', () => activateTab(btn.dataset.tab));
+    btn.addEventListener('click', () => {
+      const tab = btn.dataset.tab;
+      activateTab(tab);
+      if (tab !== 'curriculum') {
+        saveLastSection('cap100');
+        if (['#g7', '#g8', '#g9'].includes(window.location.hash.toLowerCase())) {
+          history.replaceState(null, '', '#' + tab);
+        }
+      }
+    });
   });
   const jump = $('btnPracticeJump');
   if (jump) {
@@ -274,15 +297,25 @@ function renderDays() {
     const rec = dayRecord(d.id);
     const chips = d.suggested_codes.map((code) => {
       const ch = byCode.get(code);
-      return `<span class="code-chip">${esc(code)}${ch ? ' ' + esc(ch.title) : ''}</span>`;
+      const label = `${esc(code)}${ch ? ' ' + esc(ch.title) : ''}`;
+      if (REVIEW_READY.has(code)) {
+        const href = `cap_review_preview.html?unit=${encodeURIComponent(code)}&from=${encodeURIComponent(d.id)}`;
+        return `<a class="code-chip has-review" href="${href}" title="打開 ${esc(code)} 30 分鐘複習卡">📖 ${label}</a>`;
+      }
+      return `<span class="code-chip">${label}</span>`;
     }).join('');
+    const reviewCode = d.suggested_codes.find((c) => REVIEW_READY.has(c));
+    const reviewBtn = reviewCode
+      ? `<a class="btn-day-review" href="cap_review_preview.html?unit=${encodeURIComponent(reviewCode)}&from=${encodeURIComponent(d.id)}" title="先看 ${esc(reviewCode)} 30 分鐘複習卡">📖 複習卡 ${esc(reviewCode)}</a>`
+      : '';
     const tasks = d.tasks.map((t) => `<li>${esc(t)}</li>`).join('');
     const err = rec.errors;
-    return `<article class="day-card${rec.done ? ' done' : ''}" data-card="${esc(d.id)}">
+    return `<article class="day-card${rec.done ? ' done' : ''}" data-card="${esc(d.id)}" id="day-${esc(d.id)}">
       <div class="day-head">
         <span class="day-id">${esc(d.id)}</span>
         <span class="pill ${esc(d.phase)}">階段 ${esc(d.phase)}</span>
         <span class="pill">${esc(d.week_label)}</span>
+        ${reviewBtn}
         ${READY_DAYS[d.id]
           ? `<button class="btn-day-start" type="button" data-start-day="${esc(d.id)}">📝 開始練題 →</button>`
           : '<span class="day-wip">題庫建置中</span>'}
@@ -981,7 +1014,6 @@ async function boot() {
     state.retryDegradeReason = err.message;
     console.warn('[cap100] 變形重練題庫載入失敗，降級為原題重練:', err);
   }
-  renderWeakSelectors();
   initChecklist();
   renderDays();
   renderTactics();
