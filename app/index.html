@@ -510,6 +510,57 @@ html[data-theme="dark"] .btn-draft:hover { background: #283548; }
 @media (min-width: 521px) {
   .stage-frame { max-width: 680px; margin-left: auto; margin-right: auto; }
 }
+/* ===== 總首頁（學段與年級入口） ===== */
+.home-hub { display: none; padding-top: 4px; }
+body.is-home-hub .nav-row,
+body.is-home-hub .junior-nav { display: none; }
+.hub-section {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 16px; margin-bottom: 14px;
+}
+.hub-sec-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+  margin-bottom: 12px;
+}
+.hub-sec-head h2 { font-size: 15.5px; font-weight: 800; color: var(--ink); }
+.hub-sec-head span { font-size: 11.5px; font-weight: 700; color: var(--ink-soft); }
+.hub-grade-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+}
+.hub-grade-btn {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+  padding: 14px 14px; border-radius: 14px; text-align: left;
+  background: var(--bg-elevated); border: 1.5px solid var(--line);
+  color: var(--ink); transition: border-color 0.15s, transform 0.12s;
+}
+.hub-grade-btn:active { transform: scale(0.97); }
+.hub-grade-btn.has-ready { border-color: var(--coral-deep); }
+.hub-grade-title { font-size: 16px; font-weight: 800; color: var(--ink); }
+.hub-grade-sub { font-size: 11.5px; font-weight: 700; color: var(--ink-soft); }
+.hub-grade-btn.has-ready .hub-grade-sub { color: var(--coral-deep); }
+.hub-junior-main {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 16px; border-radius: 14px; text-decoration: none;
+  background: var(--coral-deep); color: #fff; font-weight: 800;
+  margin-bottom: 10px;
+}
+.hub-junior-main-title { font-size: 16.5px; font-weight: 800; }
+.hub-junior-main-sub { font-size: 11.5px; opacity: 0.9; font-weight: 700; margin-top: 2px; }
+.hub-junior-arrow { font-size: 18px; }
+.hub-junior-subgrid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+}
+.hub-junior-chip {
+  display: flex; align-items: center; justify-content: center;
+  padding: 10px 6px; border-radius: 12px; text-decoration: none;
+  background: var(--bg-elevated); border: 1.5px dashed var(--line);
+  font-size: 12.5px; font-weight: 800; color: var(--ink-soft);
+}
+.brand h1 { cursor: pointer; }
+@media (min-width: 700px) {
+  .hub-grade-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 </style>
 <script src="components/anatomy-tools.js"></script>
 </head>
@@ -542,6 +593,7 @@ html[data-theme="dark"] .btn-draft:hover { background: #283548; }
 </header>
 
 <main>
+  <section id="homeHubView" class="home-hub" aria-label="學段與年級選擇"></section>
   <section id="gradeView"></section>
 
   <section id="stageView" class="stage-wrap">
@@ -607,6 +659,6 @@ html[data-theme="dark"] .btn-draft:hover { background: #283548; }
 </main>
 
 <script src="js/audio_manager.js"></script>
-<script src="shell.js?v=20261229_225736"></script>
+<script src="shell.js?v=20261229_235800"></script>
 </body>
 </html>

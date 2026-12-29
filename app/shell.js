@@ -18,7 +18,7 @@ const state = {
 };
 
 const $ = (id) => document.getElementById(id);
-const views = ["gradeView", "stageView", "resultView"];
+const views = ["homeHubView", "gradeView", "stageView", "resultView"];
 
 /* ---------- 記住最後位置（跨國小 / 國中100D / G7–G9） ---------- */
 const LAST_SECTION_KEY = "math108_last_section";
@@ -165,12 +165,73 @@ function renderContinueBanner() {
 
 /* ---------- 視圖切換 ---------- */
 function showView(name) {
-  views.forEach((v) => { $(v).style.display = (v === name) ? "block" : "none"; });
+  views.forEach((v) => {
+    const el = $(v);
+    if (el) el.style.display = (v === name) ? "block" : "none";
+  });
+  document.body.classList.toggle("is-home-hub", name === "homeHubView");
   const draftBtn = $("btnOpenScratchpad");
   if (draftBtn) draftBtn.style.display = (name === "stageView") ? "inline-flex" : "none";
   const nav = $("gradeNav");
   if (nav) nav.style.display = (name === "gradeView") ? "flex" : "none";
   window.scrollTo({ top: 0 });
+}
+
+/* ---------- 總首頁（乾淨學段與年級入口） ---------- */
+function renderHomeHub() {
+  showView("homeHubView");
+  const hub = $("homeHubView");
+  if (!hub || !state.curriculum) return;
+  const gradeButtons = state.curriculum.grades.map((g) => {
+    const total = g.units.length;
+    const ready = g.units.filter((u) => u.status === "ready").length;
+    const sub = ready > 0 ? `已開放 ${ready}/${total} 單元` : "建置中・敬請期待";
+    return `<button class="hub-grade-btn${ready > 0 ? " has-ready" : ""}" type="button" data-hub-grade="${g.grade}">
+      <span class="hub-grade-title">${g.name}</span>
+      <span class="hub-grade-sub">${sub}</span>
+    </button>`;
+  }).join("");
+  hub.innerHTML = `
+    <div class="hub-section">
+      <div class="hub-sec-head">
+        <h2>📚 國小數學（G1–G6）</h2>
+        <span>點選年級進入</span>
+      </div>
+      <div class="hub-grade-grid">${gradeButtons}</div>
+    </div>
+    <div class="hub-section">
+      <div class="hub-sec-head">
+        <h2>🎯 國中會考衝刺（G7–G9）</h2>
+        <span>考前 100 天</span>
+      </div>
+      <a class="hub-junior-main" href="cap_100days.html" data-junior-section="cap100">
+        <div>
+          <div class="hub-junior-main-title">🎯 國中100D 檢核表</div>
+          <div class="hub-junior-main-sub">選 10 天區間 → 專注練題與速解</div>
+        </div>
+        <span class="hub-junior-arrow">→</span>
+      </a>
+      <div class="hub-junior-subgrid">
+        <a class="hub-junior-chip" href="cap_100days.html#g7" data-junior-section="g7">七年級 ↗</a>
+        <a class="hub-junior-chip" href="cap_100days.html#g8" data-junior-section="g8">八年級 ↗</a>
+        <a class="hub-junior-chip" href="cap_100days.html#g9" data-junior-section="g9">九年級 ↗</a>
+      </div>
+    </div>
+  `;
+  hub.querySelectorAll("[data-hub-grade]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.grade = Number(btn.dataset.hubGrade);
+      saveLastSection("elementary");
+      saveLastPosition(state.grade, null, 0);
+      renderNav();
+      renderGrade();
+    });
+  });
+  hub.querySelectorAll("a[data-junior-section]").forEach((a) => {
+    a.addEventListener("click", () => {
+      saveLastSection(a.dataset.juniorSection || "cap100");
+    });
+  });
 }
 
 /* ---------- 頂部年級導航 ---------- */
@@ -1051,7 +1112,8 @@ async function init() {
     });
   });
   const qs = new URLSearchParams(window.location.search);
-  const stayElementary = qs.get("stay") === "elementary" || window.location.hash === "#elementary";
+  const stayElementary = qs.get("stay") === "elementary" || window.location.hash === "#elementary" || window.location.hash === "#home";
+  const openHomeHub = stayElementary || !getLastPosition();
   if (!stayElementary) {
     const lastSec = getLastSection();
     if (JUNIOR_SECTION_URL[lastSec]) {
@@ -1086,8 +1148,21 @@ async function init() {
   }
 
   renderNav();
-  // 改為永遠回年級頁：讓「繼續上次進度」橫幅可見，不再自動跳進舊單元
-  renderGrade();
+  const brandTitle = document.querySelector(".brand h1");
+  if (brandTitle) {
+    brandTitle.title = "回到選學段與年級總首頁";
+    brandTitle.addEventListener("click", () => {
+      stopSpeech();
+      saveLastSection("elementary");
+      renderHomeHub();
+    });
+  }
+  // 從「主頁」進來時顯示乾淨的學段與年級總首頁，不再強制停在三年級
+  if (openHomeHub) {
+    renderHomeHub();
+  } else {
+    renderGrade();
+  }
   // 還原上次所在年級（若記錄有效）
   if (targetUnit && lastPos && lastPos.grade) {
     // 年級已由上方 lastPos 還原；targetUnit 留給橫幅點擊時接續
