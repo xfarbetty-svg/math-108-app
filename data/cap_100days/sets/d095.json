@@ -2,17 +2,18 @@
   "schema_version": "2.0",
   "day_id": "D-95",
   "phase": "A",
-  "title": "D-95 階段 A 第 6 天：統計圖表、平均中位數與古典機率",
-  "source": "103–106 年國中教育會考數學科官方試題（臺師大心測中心）選編＋結構變體／錯題改編",
+  "spec_version": "v1.3.1",
+  "title": "D-95 階段 A 第 6 天：100% 官方真題（9 單選＋1 非選）",
+  "source": "臺師大心測中心 103–107 年國中教育會考數學科官方試題（零變體・零改編）",
   "questions": [
     {
-      "id": "D095-01",
+      "id": "D95-01",
       "question_type": "mcq",
       "origin_type": "official",
       "origin_label": "106年會考 Q9",
       "pass_rate": 0.59,
-      "section": "warmup",
-      "section_label": "官方真題・平均數反推",
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
       "unit_code": "G7-08",
       "stem": "某高中的籃球隊成員中，一、二年級的成員共有 8 人，三年級的成員有 3 人。一、二年級的成員身高（單位：公分）如下：172、172、174、174、176、176、178、178。若隊中所有成員的平均身高為 178 公分，則隊中三年級成員的平均身高為幾公分？",
       "clues": [
@@ -36,13 +37,13 @@
       "common_trap": "誤把總人數當成 10 人或把前 8 人的平均 175 直接與高三取未加權平均 (175+x)/2 = 178。"
     },
     {
-      "id": "D095-02",
+      "id": "D95-02",
       "question_type": "mcq",
       "origin_type": "official",
       "origin_label": "103年會考 Q25",
       "pass_rate": 0.28,
-      "section": "warmup",
-      "section_label": "官方真題・中位數推理",
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
       "unit_code": "G9-05",
       "stem": "有甲、乙兩個箱子，其中甲箱內有 98 顆球，分別標記號碼 1～98，且號碼為不重複的整數，乙箱內沒有球。已知小育從甲箱內拿出 49 顆球放入乙箱後，乙箱內球的號碼的中位數為 40。若此時甲箱內有 a 顆球的號碼小於 40，有 b 顆球的號碼大於 40，則關於 a、b 之值，下列何者正確？",
       "clues": [
@@ -66,13 +67,13 @@
       "common_trap": "誤以為小於 40 與大於 40 一樣多（或誤把 40 也算進大於/小於），算出 24。"
     },
     {
-      "id": "D095-03",
+      "id": "D95-03",
       "question_type": "visual_mcq",
       "origin_type": "official",
       "origin_label": "105年會考 Q7",
       "pass_rate": 0.65,
-      "section": "weak",
-      "section_label": "官方真題・長條圖眾數與中位數",
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
       "unit_code": "G7-08",
       "stem": "圖(三)、圖(四)分別為甲、乙兩班學生參加投籃測驗的投進球數長條圖。若甲、乙兩班學生的投進球數的眾數分別為 a、b；中位數分別為 c、d，則下列關於 a、b、c、d 的大小關係，何者正確？",
       "clues": [
@@ -97,13 +98,13 @@
       "common_trap": "把縱軸「人數」誤當成中位數或眾數來比較。"
     },
     {
-      "id": "D095-04",
+      "id": "D95-04",
       "question_type": "visual_mcq",
       "origin_type": "official",
       "origin_label": "104年會考 Q3",
       "pass_rate": 0.69,
-      "section": "weak",
-      "section_label": "官方真題・盒狀圖四分位距",
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
       "unit_code": "G9-05",
       "stem": "下列各選項中的盒狀圖分別呈現出某班四次小考數學成績的分布情形，哪一個盒狀圖呈現的資料其四分位距最大？",
       "clues": [
@@ -128,13 +129,13 @@
       "common_trap": "誤以為「全距（最大值 − 最小值）」就是四分位距，去看整個鬚狀線的長度。"
     },
     {
-      "id": "D095-05",
+      "id": "D95-05",
       "question_type": "mcq",
       "origin_type": "official",
       "origin_label": "104年會考 Q12",
       "pass_rate": 0.65,
-      "section": "weak",
-      "section_label": "官方真題・剩餘樣本機率",
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
       "unit_code": "G9-05",
       "stem": "怡君手上有 24 張卡片，其中 12 張卡片被畫上 O 記號，另外 12 張卡片被畫上 X 記號。怡君從手上拿出 6 張卡片放在桌面，其中有 4 張是 O 記號、2 張是 X 記號，且她打算從手上剩下的卡片中抽出一張卡片。若怡君手上剩下的每張卡片被抽出的機會相等，則她抽出 O 記號卡片的機率為何？",
       "clues": [
@@ -158,148 +159,173 @@
       "common_trap": "誤算成剩下的 X 機率 5/9（選項 D），或忘記扣掉拿出的卡片誤選 1/2。"
     },
     {
-      "id": "D095-06",
+      "id": "D95-06",
       "question_type": "mcq",
       "origin_type": "official",
-      "origin_label": "106年會考 Q6",
-      "pass_rate": 0.68,
-      "section": "weak",
-      "section_label": "官方真題・古典機率",
-      "unit_code": "G9-05",
-      "stem": "阿信、小怡兩人打算搭乘同一班次電車上學。若此班次電車共有 5 節車廂，且阿信從任意一節車廂上車的機會相等，小怡從任意一節車廂上車的機會相等，則兩人從同一節車廂上車的機率為何？",
+      "origin_label": "107年會考 Q7",
+      "pass_rate": 0.62,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G8-03",
+      "stem": "算式 √6 × (1/√3 − 1) 之值為何？",
       "clues": [
-        "兩人上車方式共有 5 × 5 = 25 種等機率組合",
-        "同一節車廂共有 (1,1)、(2,2)、(3,3)、(4,4)、(5,5) 這 5 種"
+        "使用分配律將 √6 分別乘進括號內",
+        "√6 × (1/√3) = √(6/3) = √2"
       ],
       "options": [
-        "1/2",
-        "1/5",
-        "1/10",
-        "1/25"
+        "√2 − √6",
+        "√2 − 1",
+        "2 − √6",
+        "1"
       ],
-      "answer_index": 1,
+      "answer_index": 0,
       "solution_steps": [
-        "總樣本空間 = 5 × 5 = 25 種組合",
-        "兩人同車廂的組合有 (1,1)、(2,2)、(3,3)、(4,4)、(5,5) 共 5 種",
-        "所求機率 = 5/25 = 1/5"
+        "展開括號：√6 × (1/√3) − √6 × 1",
+        "化簡第一項：√(6 ÷ 3) = √2",
+        "得結果 √2 − √6"
       ],
-      "tactic_fast": "阿信不管上哪一節車廂，小怡只要「選到跟阿信同一節」就好，機率直接就是 1/5！",
-      "verify_check": "5 ÷ 25 = 1/5。",
-      "common_trap": "只想到都搭第 1 節車廂一種情況，誤選 1/25（選項 D）。"
+      "tactic_fast": "根式乘除直接合在同一根號下相除：√6 / √3 = √2。",
+      "verify_check": "數值估算：√6 ≈ 2.45，1/√3 ≈ 0.58，2.45×(−0.42) ≈ −1.03；√2 − √6 ≈ 1.41 − 2.45 = −1.04。",
+      "common_trap": "分配律只乘到第一項忘記乘 −1，誤選 (B) √2 − 1。"
     },
     {
-      "id": "D095-07",
-      "question_type": "fill",
-      "origin_type": "variant",
-      "origin_label": "填空變體・對標 106年會考 Q9",
-      "pass_rate": null,
-      "section": "sprint",
-      "section_label": "變體填空・加入新資料後平均",
-      "unit_code": "G7-08",
-      "stem": "某組共有 6 筆資料，已知前 5 筆資料的平均數為 14，若第 6 筆資料為 26，則這 6 筆資料的平均數為何？",
+      "id": "D95-07",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "107年會考 Q8",
+      "pass_rate": 0.65,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G8-05",
+      "stem": "若一元二次方程式 x² − 8x − 3 × 11 = 0 的兩根為 a、b，且 a > b，則 a − 2b 之值為何？",
       "clues": [
-        "前 5 筆總和 = 5 × 14 = 70",
-        "加上第 6 筆 26 後除以 6"
+        "常數項已經幫你分解成 −3 × 11，直接用十字交乘法！",
+        "注意 −11 + 3 = −8"
       ],
-      "accepted_answers": [
-        "16"
+      "options": [
+        "−25",
+        "−19",
+        "5",
+        "17"
       ],
-      "answer_hint": "請輸入整數",
+      "answer_index": 3,
       "solution_steps": [
-        "前 5 筆總和 = 5 × 14 = 70",
-        "6 筆總和 = 70 + 26 = 96",
-        "6 筆平均數 = 96 ÷ 6 = 16"
+        "方程式可因式分解為 (x − 11)(x + 3) = 0",
+        "得兩根為 11 與 −3；因 a > b，故 a = 11，b = −3",
+        "a − 2b = 11 − 2(−3) = 11 + 6 = 17"
       ],
-      "tactic_fast": "第 6 筆比原本平均 14 多出 12，平均分給 6 筆每人多 12 ÷ 6 = 2 → 14 + 2 = 16。",
-      "verify_check": "(70 + 26) ÷ 6 = 96 ÷ 6 = 16。",
-      "common_trap": "直接把 14 與 26 平均算成 (14 + 26) ÷ 2 = 20。"
+      "tactic_fast": "題目刻意寫成 3×11 就是在暗示十字交乘 (−11, +3)。",
+      "verify_check": "回代 11²−8×11−33 = 121−88−33 = 0；(−3)²−8(−3)−33 = 9+24−33 = 0。",
+      "common_trap": "減去負數忘記負負得正，算出 11 − 6 = 5（選項 C）。"
     },
     {
-      "id": "D095-08",
-      "question_type": "fill",
-      "origin_type": "variant",
-      "origin_label": "填空變體・平均與中位數結合",
-      "pass_rate": null,
-      "section": "sprint",
-      "section_label": "變體填空・中位數反推",
-      "unit_code": "G7-08",
-      "stem": "已知一組由小到大排列的數據為 4、7、x、12、15，若這組數據的平均數為 10，則其中位數為何？",
+      "id": "D95-08",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "107年會考 Q9",
+      "pass_rate": 0.71,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G8-09",
+      "stem": "△ABC 中，D 為 BC 的中點，以 D 為圓心，BD 長為半徑畫一弧交 AC 於 E 點。若 ∠A = 60°，∠B = 100°，BC = 4，則扇形 BDE 的面積為何？",
       "clues": [
-        "先利用 5 筆數據平均為 10 算出總和 50，求出 x",
-        "已由小到大排列，中位數就是正中間第 3 筆"
+        "BC = 4 且 D 為中點，所以半徑 r = BD = DE = 2",
+        "求 ∠C = 180° − 60° − 100° = 20°，再由 △CDE 等腰求圓心角 ∠BDE"
       ],
-      "accepted_answers": [
-        "12"
+      "options": [
+        "π/3",
+        "2π/3",
+        "4π/9",
+        "5π/9"
       ],
-      "answer_hint": "請輸入整數",
+      "answer_index": 2,
       "solution_steps": [
-        "5 筆數據總和 = 5 × 10 = 50",
-        "x = 50 − (4 + 7 + 12 + 15) = 50 − 38 = 12",
-        "數據為 4、7、12、12、15，中位數為第 3 筆 = 12"
+        "∠C = 180° − 60° − 100° = 20°",
+        "因為 D 為 BC 中點且 DE = BD = DC，故 △CDE 為等腰三角形，∠DEC = ∠C = 20°",
+        "由外角定理得 ∠BDE = ∠C + ∠DEC = 40°；扇形面積 = π × 2² × (40/360) = 4π/9"
       ],
-      "tactic_fast": "總和 50 扣掉已知四數 38 得 x = 12，正中間就是 12。",
-      "verify_check": "(4 + 7 + 12 + 12 + 15) ÷ 5 = 50 ÷ 5 = 10，且 7 ≤ 12 ≤ 12。",
-      "common_trap": "忘記求 x 就隨便猜，或把 38 算錯。"
+      "tactic_fast": "外角定理秒出圓心角 2×20° = 40°，占整圓 1/9，面積 4π/9。",
+      "verify_check": "∠CDE = 180°−40°=140°，∠BDE = 180°−140°=40°；4π × (1/9) = 4π/9。",
+      "common_trap": "誤用 ∠B = 100° 或直接拿 ∠C = 20° 當作扇形圓心角。"
     },
     {
-      "id": "D095-09",
-      "question_type": "error_spot",
-      "origin_type": "error_spot_adapted",
-      "origin_label": "錯題改編・求中位數未先排序",
-      "pass_rate": null,
-      "section": "sprint",
-      "section_label": "糾錯判斷・中位數步驟",
-      "unit_code": "G7-08",
-      "stem": "小琳想求一組測驗分數「85、60、90、70、75、80」的中位數，她寫出下列三個步驟，請問她從哪一步開始出錯？",
+      "id": "D95-09",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "107年會考 Q11",
+      "pass_rate": 0.66,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G8-07",
+      "stem": "五邊形 ABCDE 中有一正三角形 ACD。若 AB = DE，BC = AE，∠E = 115°，則 ∠BAE 的度數為何？",
       "clues": [
-        "求中位數的第一要務：必須先由小到大排列",
-        "未排序直接抓中間位置會得到錯誤結果"
+        "利用正三角形 ACD 的三邊等長 AD = AC = CD",
+        "證明 △ABC ≅ △DEA (SSS)"
       ],
-      "shown_steps": [
-        "計算資料總筆數 n = 6（偶數筆）",
-        "直接取原本數列第 3 筆與第 4 筆的平均：(90 + 70) ÷ 2 = 80",
-        "寫下答案：中位數為 80"
+      "options": [
+        "115",
+        "120",
+        "125",
+        "130"
       ],
-      "wrong_step_index": 1,
-      "fix_explanation": "第 2 步開始出錯：求中位數前必須先「由小到大排序」為 60、70、75、80、85、90，再取第 3 筆與第 4 筆的平均 (75 + 80) ÷ 2 = 77.5。",
+      "answer_index": 2,
       "solution_steps": [
-        "第 1 步數出 n = 6 正確",
-        "第 2 步未先排序直接抓取中間兩筆是致命錯誤",
-        "排序後 60, 70, 75, 80, 85, 90 → 中位數 = (75+80)/2 = 77.5"
+        "因 △ACD 為正三角形，故 AC = AD 且 ∠CAD = 60°",
+        "加上 AB = DE、BC = AE，得 △ABC ≅ △DEA (SSS)",
+        "對應角 ∠BAC = ∠ADE，且在 △ADE 中 ∠EAD + ∠ADE = 180° − 115° = 65°；故 ∠BAE = ∠BAC + ∠CAD + ∠EAD = 60° + 65° = 125°"
       ],
-      "tactic_fast": "看到求中位數，第一動永遠是「先排大小，再找中間」。",
-      "verify_check": "排序後兩側各 3 筆：(75+80)/2 = 77.5。",
-      "common_trap": "題目給的數列刻意沒排序，沒看清就直接取第 3、4 個數。"
+      "tactic_fast": "SSS 全等把 ∠BAC 搬到 ∠ADE，兩角和剛好補成 180°−115°=65°，加上 60° 就是 125°！",
+      "verify_check": "∠BAE = 60° + (180° − 115°) = 125°。",
+      "common_trap": "誤以為五邊形對稱就直接選 ∠E 的度數 115°。"
     },
     {
-      "id": "D095-10",
-      "question_type": "error_spot",
-      "origin_type": "error_spot_adapted",
-      "origin_label": "錯題改編・忽略人數權重的平均誤區",
+      "id": "D95-10",
+      "question_type": "non_choice",
+      "origin_type": "official",
+      "origin_label": "105年會考 非選 Q1",
       "pass_rate": null,
-      "section": "sprint",
-      "section_label": "糾錯判斷・加權平均",
-      "unit_code": "G7-08",
-      "stem": "某次段考，甲班 20 人平均 70 分，乙班 30 人平均 80 分。阿宏算兩班總平均時寫出下列三個步驟，請問他從哪一步開始出錯？",
+      "section": "official_non_choice",
+      "section_label": "官方非選（第 10 題）",
+      "unit_code": "G8-09",
+      "stem": "△ABC 中，AB = AC，D 點在 BC 上，∠BAD = 30°，且 ∠ADC = 60°。請完整說明為何 AD = BD 與 CD = 2BD 的理由。",
       "clues": [
-        "兩班人數不同（20 人 vs 30 人），不能直接把兩班平均相加除以 2",
-        "總平均 = 兩班總分 ÷ 兩班總人數"
+        "利用外角定理求 ∠B",
+        "確認 △ACD 的三個內角，辨識出 30°−60°−90° 特殊直角三角形"
       ],
-      "shown_steps": [
-        "確認兩班人數：甲班 20 人、乙班 30 人，共 50 人",
-        "計算總平均：(70 + 80) ÷ 2 = 75（分）",
-        "寫下答案：兩班總平均為 75 分"
+      "svg_markup": "<svg viewBox=\"0 0 320 140\" role=\"img\" aria-label=\"等腰三角形 ABC，AB=AC，D 在 BC 上，∠BAD=30°，∠ADC=60°\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"140\" rx=\"10\" fill=\"var(--bg-elevated)\"/><polygon points=\"35,112 285,112 160,40\" fill=\"none\" stroke=\"var(--svg-stroke)\" stroke-width=\"2\"/><line x1=\"160\" y1=\"40\" x2=\"118\" y2=\"112\" stroke=\"var(--accent-primary)\" stroke-width=\"2\"/><text x=\"155\" y=\"30\" font-size=\"13\" font-weight=\"bold\" fill=\"var(--text-primary)\">A</text><text x=\"20\" y=\"118\" font-size=\"13\" font-weight=\"bold\" fill=\"var(--text-primary)\">B</text><text x=\"113\" y=\"129\" font-size=\"13\" font-weight=\"bold\" fill=\"var(--text-primary)\">D</text><text x=\"291\" y=\"118\" font-size=\"13\" font-weight=\"bold\" fill=\"var(--text-primary)\">C</text><text x=\"130\" y=\"64\" font-size=\"10\" fill=\"var(--text-secondary)\">30°</text><text x=\"128\" y=\"106\" font-size=\"10\" fill=\"var(--text-secondary)\">60°</text></svg>",
+      "sub_prompts": [
+        "在 △ABD 中利用外角定理 ∠ADC = ∠B + ∠BAD 求出 ∠B，說明為何 AD = BD。",
+        "由 AB = AC 得出 ∠C = ∠B，進而求出 ∠DAC。",
+        "根據 30°−60°−90° 三角形的邊長比，說明為何 CD = 2AD = 2BD。"
       ],
-      "wrong_step_index": 1,
-      "fix_explanation": "第 2 步開始出錯：兩班人數不同不可直接平分！應先算總分 20×70 + 30×80 = 1400 + 2400 = 3800 分，再除以 50 人得 76 分。",
+      "rubric": [
+        {
+          "score": 3,
+          "desc": "完整推得 ∠B = 30° = ∠BAD ⇒ AD = BD，並進一步證明 △ACD 為 30°−60°−90° 三角形，得 CD = 2AD = 2BD。"
+        },
+        {
+          "score": 2,
+          "desc": "成功證出 AD = BD，且看出 ∠C = 30°、∠DAC = 90°，但對 CD = 2AD 缺乏簡明理由說明。"
+        },
+        {
+          "score": 1,
+          "desc": "僅證出 ∠B = 30° 與 AD = BD，未完成 CD = 2BD。"
+        },
+        {
+          "score": 0,
+          "desc": "空白或策略完全錯誤。"
+        }
+      ],
       "solution_steps": [
-        "第 1 步確認人數共 50 人正確",
-        "第 2 步未依人數加權計算總分",
-        "正解：(20×70 + 30×80) ÷ 50 = 3800 ÷ 50 = 76 分"
+        "在 △ABD 中，∠ADC 是外角，故 ∠B = ∠ADC − ∠BAD = 60° − 30° = 30°。",
+        "因 ∠B = ∠BAD = 30°，△ABD 為等腰三角形，故 AD = BD。",
+        "又 AB = AC，所以 ∠C = ∠B = 30°。",
+        "在 △ACD 中，∠DAC = 180° − 30° − 60° = 90°，為 30°−60°−90° 直角三角形。",
+        "因此斜邊 CD = 2AD；結合 AD = BD，即得 CD = 2BD。"
       ],
-      "tactic_fast": "只要人數不一樣，平均一定要靠 80 分人數較多的那邊，不可能剛好在正中間 75。",
-      "verify_check": "(1400 + 2400) ÷ 50 = 76。",
-      "common_trap": "看到兩個平均數就反射性地相加除以 2。"
+      "tactic_fast": "只要算出 ∠B = 30° 與 ∠DAC = 90°，兩段結論就水到渠成！",
+      "verify_check": "總內角驗證：∠B=30°、∠C=30°、∠BAC = 30°+90° = 120°，和為 180°。",
+      "common_trap": "誤用直覺說「圖看起來差不多兩倍」而未寫出角度與 30°−60°−90° 性質。"
     }
   ]
 }

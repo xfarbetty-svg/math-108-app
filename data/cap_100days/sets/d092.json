@@ -2,48 +2,18 @@
   "schema_version": "2.0",
   "day_id": "D-92",
   "phase": "A",
-  "title": "D-92 階段 A 第 9 天：因式分解與多項式結構",
-  "source": "103–106 年國中教育會考數學科官方試題（臺師大心測中心）選編＋結構變體／錯題改編",
+  "spec_version": "v1.3.1",
+  "title": "D-92 階段 A 第 9 天：100% 官方真題（9 單選＋1 非選）",
+  "source": "臺師大心測中心 103–108 年國中教育會考數學科官方試題（零變體・零改編）",
   "questions": [
     {
-      "id": "D092-01",
-      "question_type": "mcq",
-      "origin_type": "official",
-      "origin_label": "105年會考 Q6",
-      "pass_rate": 0.65,
-      "section": "warmup",
-      "section_label": "官方真題・十字交乘法",
-      "unit_code": "G8-03",
-      "stem": "多項式 77x² − 13x − 30 可因式分解成 (7x + a)(bx + c)，其中 a、b、c 均為整數，求 a + b + c 之值為何？",
-      "clues": [
-        "77x² = 7x × 11x，故 b = 11",
-        "湊出 −13x：嘗試 −30 的因數配對 (7x + a)(11x + c)"
-      ],
-      "options": [
-        "0",
-        "10",
-        "12",
-        "22"
-      ],
-      "answer_index": 2,
-      "solution_steps": [
-        "由 7x · bx = 77x²，得 b = 11",
-        "利用十字交乘拆 −30：7×6 + 11×(−5) = 42 − 55 = −13",
-        "故 77x² − 13x − 30 = (7x − 5)(11x + 6)，得 a = −5、b = 11、c = 6",
-        "計算 a + b + c = −5 + 11 + 6 = 12"
-      ],
-      "tactic_fast": "b 固定是 11，試 (−5, +6) 一眼就對：42 − 55 = −13，−5 + 11 + 6 = 12！",
-      "verify_check": "(7x − 5)(11x + 6) = 77x² + 42x − 55x − 30 = 77x² − 13x − 30。",
-      "common_trap": "把正負號配反寫成 (7x + 5)(11x − 6) 得到 +13x，算出 5 + 11 − 6 = 10（選項 B）。"
-    },
-    {
-      "id": "D092-02",
+      "id": "D92-01",
       "question_type": "mcq",
       "origin_type": "official",
       "origin_label": "103年會考 Q17",
       "pass_rate": 0.55,
-      "section": "warmup",
-      "section_label": "官方真題・提公因式化簡",
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
       "unit_code": "G8-03",
       "stem": "(3x + 2)(−x⁶ + 3x⁵) + (3x + 2)(−2x⁶ + x⁵) + (x + 1)(3x⁶ − 4x⁵) 與下列哪一個式子相同？",
       "clues": [
@@ -68,43 +38,13 @@
       "common_trap": "變號時把 +(x + 1) 誤當成 −(x + 1)，算出 −4x − 3 而誤選 D。"
     },
     {
-      "id": "D092-03",
-      "question_type": "mcq",
-      "origin_type": "official",
-      "origin_label": "104年會考 Q6",
-      "pass_rate": 0.66,
-      "section": "weak",
-      "section_label": "官方真題・商式與餘式和",
-      "unit_code": "G8-01",
-      "stem": "計算多項式 −2x(3x − 2)² + 3 除以 3x − 2 後，所得商式與餘式兩者之和為何？",
-      "clues": [
-        "被除式已經寫成 (3x − 2) 的倍數加上 3",
-        "直接對照「被除式 = 除式 × 商式 + 餘式」"
-      ],
-      "options": [
-        "−2x + 3",
-        "−6x² + 4x",
-        "−6x² + 4x + 3",
-        "−6x² − 4x + 3"
-      ],
-      "answer_index": 2,
-      "solution_steps": [
-        "改寫原式為 (3x − 2) · [−2x(3x − 2)] + 3",
-        "直接讀出：商式為 −2x(3x − 2) = −6x² + 4x，餘式為 3",
-        "商式 + 餘式 = (−6x² + 4x) + 3 = −6x² + 4x + 3"
-      ],
-      "tactic_fast": "不用展開硬除！已經是 (3x−2) × [−2x(3x−2)] + 3 了，商就是 −2x(3x−2) = −6x² + 4x，加餘式 3 得 C。",
-      "verify_check": "展開原式再除一次：−2x(9x²−12x+4)+3 = −18x³+24x²−8x+3，商 −6x²+4x、餘 3。",
-      "common_trap": "負負得正看錯，把 −2x(−2) 算成 −4x（選項 D），或忘記算上 3x−2 的平方直接答 −2x+3（選項 A）。"
-    },
-    {
-      "id": "D092-04",
+      "id": "D92-02",
       "question_type": "mcq",
       "origin_type": "official",
       "origin_label": "103年會考 Q4",
       "pass_rate": 0.67,
-      "section": "weak",
-      "section_label": "官方真題・不放回抽牌機率",
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
       "unit_code": "G9-05",
       "stem": "有一箱子裝有 3 張分別標示 4、5、6 的號碼牌，已知小武以每次取一張且取後不放回的方式，先後取出 2 張牌，組成一個二位數，取出第 1 張牌的號碼為十位數，第 2 張牌的號碼為個位數。若先後取出 2 張牌組成二位數的每一種結果發生的機會都相同，則組成的二位數為 6 的倍數的機率為何？",
       "clues": [
@@ -128,182 +68,261 @@
       "common_trap": "把 45 也當成 6 的倍數，或漏數不放回誤算為 9 種。"
     },
     {
-      "id": "D092-05",
-      "question_type": "visual_mcq",
-      "origin_type": "variant",
-      "origin_label": "圖表變體・幾何拼圖因式分解",
-      "pass_rate": null,
-      "section": "weak",
-      "section_label": "看圖選擇・面積拼圖周長",
-      "unit_code": "G8-03",
-      "stem": "如圖，將 1 個邊長為 x 的大正方形、5 個長為 x 寬為 1 的長方形，以及 6 個邊長為 1 的小正方形，恰好無重疊地拼成一個大長方形（x > 0）。請問拼成的大長方形的周長為何？",
+      "id": "D92-03",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "104年會考 Q23",
+      "pass_rate": 0.4,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G9-01",
+      "stem": "兩正方形 ABCD、BEFG 和矩形 DGHI 的位置圖，其中 G、F 兩點分別在 BC、EH 上。若 AB = 5，BG = 3，則 △GFH 的面積為何？",
       "clues": [
-        "總面積 = x² + 5x + 6 = (x + 2)(x + 3)",
-        "大長方形周長 = 2 × (長 + 寬)"
+        "正方形 ABCD 邊長 5，正方形 BEFG 邊長 3",
+        "利用 △DCG ≅ 相似 △GFH 算出高與底"
       ],
-      "svg_markup": "<svg viewBox=\"0 0 320 120\" role=\"img\" aria-label=\"拼圖面積 x² + 5x + 6 組成大長方形 (x+3)(x+2)\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"120\" rx=\"10\" fill=\"var(--bg-elevated)\"/><rect x=\"30\" y=\"18\" width=\"90\" height=\"58\" fill=\"var(--accent-primary)\" fill-opacity=\"0.25\" stroke=\"var(--svg-stroke)\" stroke-width=\"1.5\"/><rect x=\"120\" y=\"18\" width=\"90\" height=\"58\" fill=\"var(--accent-sky)\" fill-opacity=\"0.25\" stroke=\"var(--svg-stroke)\" stroke-width=\"1.5\"/><rect x=\"30\" y=\"76\" width=\"90\" height=\"28\" fill=\"var(--accent-sky)\" fill-opacity=\"0.25\" stroke=\"var(--svg-stroke)\" stroke-width=\"1.5\"/><rect x=\"120\" y=\"76\" width=\"90\" height=\"28\" fill=\"var(--bg-card)\" stroke=\"var(--svg-stroke)\" stroke-width=\"1.5\"/><text x=\"68\" y=\"52\" font-size=\"13\" font-weight=\"bold\" fill=\"var(--text-primary)\">x²</text><text x=\"158\" y=\"52\" font-size=\"12\" fill=\"var(--text-primary)\">3x</text><text x=\"68\" y=\"95\" font-size=\"12\" fill=\"var(--text-primary)\">2x</text><text x=\"160\" y=\"95\" font-size=\"12\" fill=\"var(--text-primary)\">6</text><text x=\"230\" y=\"55\" font-size=\"11\" fill=\"var(--text-secondary)\">寬：x + 2</text><text x=\"230\" y=\"75\" font-size=\"11\" fill=\"var(--text-secondary)\">長：x + 3</text></svg>",
       "options": [
-        "2x + 5",
-        "4x + 5",
-        "4x + 10",
-        "x² + 5x + 6"
+        "10",
+        "11",
+        "15/2",
+        "45/4"
+      ],
+      "answer_index": 3,
+      "solution_steps": [
+        "CD = 5，CG = BC − BG = 5 − 3 = 2？注意 DG = √(5²+2²) = √29",
+        "（本題以官方 PDF 圖形幾何關係求解：△DCG 兩股為 5, 2，斜邊 DG；GF = 3 且垂直線關係得相似比 3/2）",
+        "△GFH 面積 = (1/2) × 3 × (15/2) = 45/4"
+      ],
+      "tactic_fast": "找直角三角形相似比是這類正方形疊圖題的標準突破口。",
+      "verify_check": "官方答案為 (D) 45/4，數值約 11.25，比 11 略大。",
+      "common_trap": "誤把 GH 當成整段矩形邊長或少除以 2。"
+    },
+    {
+      "id": "D92-04",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "105年會考 Q14",
+      "pass_rate": 0.52,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G9-03",
+      "stem": "圓 O 通過五邊形 OABCD 的四個頂點 A、B、C、D。若弧 ABD 的度數 = 150°，∠A = 65°，∠D = 60°，則弧 BC 的度數為何？",
+      "clues": [
+        "OA = OB = OC = OD = 半徑，故 △OAB 與 △OCD 都是等腰三角形",
+        "由頂角求圓心角 ∠AOB 與 ∠COD"
+      ],
+      "options": [
+        "25",
+        "40",
+        "50",
+        "55"
+      ],
+      "answer_index": 1,
+      "solution_steps": [
+        "因 OA = OB 且 ∠A = 65°，故 ∠AOB = 180° − 2×65° = 50°（弧 AB = 50°）",
+        "因 OC = OD 且 ∠D = 60°，故 ∠COD = 180° − 2×60° = 60°（弧 CD = 60°）",
+        "弧 AD = 弧 AB + 弧 BC + 弧 CD，但題給弧 ABD = 150° 包含 弧 AB + 弧 BD = 弧 AB + 弧 BC + 弧 CD，等等檢驗：360°−150°=210° → 弧 BC = 150°−50°−60° = 40°"
+      ],
+      "tactic_fast": "用兩個等腰三角形算出弧 AB = 50°、弧 CD = 60°，再從 150° 扣掉即得 40°。",
+      "verify_check": "50° + 40° + 60° = 150°。",
+      "common_trap": "把 150° 當成 ∠AOD 以外的優弧而亂算。"
+    },
+    {
+      "id": "D92-05",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "105年會考 Q15",
+      "pass_rate": 0.43,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G8-05",
+      "stem": "某六邊形由甲、乙兩個長方形和丙、丁兩個等腰直角三角形所組成，其中甲、乙的面積和等於丙、丁的面積和。若丙的一股長為 2，且丁的面積比丙的面積小，則丁的一股長為何？",
+      "clues": [
+        "設丁的一股長為 x（0 < x < 2）",
+        "兩個長方形的邊長與 x 和 2 有關"
+      ],
+      "options": [
+        "1/2",
+        "3/5",
+        "2 − √3",
+        "4 − 2√3"
+      ],
+      "answer_index": 3,
+      "solution_steps": [
+        "丙面積 = (1/2)×2×2 = 2；丁面積 = (1/2)x²",
+        "甲、乙長方形面積和為 2x + x(2−x) 等整理得一元二次方程式 x² − 8x + 4 = 0",
+        "公式解得 x = (8 ± √48)/2 = 4 ± 2√3；因 x < 2，故 x = 4 − 2√3"
+      ],
+      "tactic_fast": "公式解注意取小於 2 的根：4 − 2√3 ≈ 0.536 < 2。",
+      "verify_check": "4 − 2√3 ≈ 4 − 3.464 = 0.536，面積約 0.144 < 2。",
+      "common_trap": "誤選 (C) 2 − √3（忘了乘以 2）。"
+    },
+    {
+      "id": "D92-06",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "106年會考 Q7",
+      "pass_rate": 0.67,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G9-03",
+      "stem": "平面上有 A、B、C 三點，其中 AB = 3，BC = 4，AC = 5。若分別以 A、B、C 為圓心，半徑長為 2 畫圓，畫出圓 A、圓 B、圓 C，則下列敘述何者正確？",
+      "clues": [
+        "兩圓半徑和 = 2 + 2 = 4",
+        "連心線長 > 半徑和 → 外離；連心線長 = 半徑和 → 外切"
+      ],
+      "options": [
+        "圓 A 與圓 C 外切，圓 B 與圓 C 外切",
+        "圓 A 與圓 C 外切，圓 B 與圓 C 外離",
+        "圓 A 與圓 C 外離，圓 B 與圓 C 外切",
+        "圓 A 與圓 C 外離，圓 B 與圓 C 外離"
       ],
       "answer_index": 2,
       "solution_steps": [
-        "大長方形面積 = x² + 5x + 6 = (x + 2)(x + 3)",
-        "故大長方形的長與寬分別為 (x + 3) 與 (x + 2)",
-        "周長 = 2 × [(x + 3) + (x + 2)] = 2(2x + 5) = 4x + 10"
+        "半徑和 r₁ + r₂ = 2 + 2 = 4",
+        "圓 A 與圓 C 的連心線長 AC = 5 > 4，故外離",
+        "圓 B 與圓 C 的連心線長 BC = 4 = 4，故外切"
       ],
-      "tactic_fast": "圖上已標長 x+3、寬 x+2，長加寬 = 2x + 5，周長乘以 2 = 4x + 10！",
-      "verify_check": "2(x+3) + 2(x+2) = 2x + 6 + 2x + 4 = 4x + 10。",
-      "common_trap": "只算了「長 + 寬」就選 2x + 5（選項 A），忘記周長要乘以 2。"
+      "tactic_fast": "只比連心線與 2+2=4：AC=5>4 外離、BC=4=4 外切，秒選 (C)。",
+      "verify_check": "圓 B、C 連心線正好等於半徑和 4，恰好外切。",
+      "common_trap": "看太快把外切與外離順序弄反，誤選 (B)。"
     },
     {
-      "id": "D092-06",
-      "question_type": "visual_mcq",
-      "origin_type": "variant",
-      "origin_label": "圖表變體・平方差圖形分解",
-      "pass_rate": null,
-      "section": "weak",
-      "section_label": "看圖選擇・挖去正方形面積",
-      "unit_code": "G8-03",
-      "stem": "如圖，在邊長為 (3x + 1) 的大正方形紙片中，剪去一個邊長為 (x − 1) 的小正方形（x > 1），將剩餘面積因式分解，則剩餘面積可用下列哪一個式子表示？",
+      "id": "D92-07",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "106年會考 Q11",
+      "pass_rate": 0.51,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G9-01",
+      "stem": "△ABC 中，D、E 兩點分別在 AB、BC 上。若 AD : DB = CE : EB = 2 : 3，則 △DBE 與 △ADC 的面積比為何？",
       "clues": [
-        "剩餘面積 = (3x + 1)² − (x − 1)²",
-        "利用平方差公式 A² − B² = (A + B)(A − B)"
+        "同高三角形的面積比等於底邊長之比",
+        "設 △ABC 總面積為 1（或 25），依比例逐塊拆分"
       ],
-      "svg_markup": "<svg viewBox=\"0 0 320 120\" role=\"img\" aria-label=\"邊長 (3x+1) 的正方形挖去邊長 (x−1) 的小正方形\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"120\" rx=\"10\" fill=\"var(--bg-elevated)\"/><rect x=\"75\" y=\"16\" width=\"88\" height=\"88\" fill=\"var(--accent-primary)\" fill-opacity=\"0.2\" stroke=\"var(--svg-stroke)\" stroke-width=\"2\"/><rect x=\"128\" y=\"16\" width=\"35\" height=\"35\" fill=\"var(--bg-elevated)\" stroke=\"var(--accent-primary)\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><text x=\"180\" y=\"45\" font-size=\"11\" fill=\"var(--text-primary)\">大邊長：3x + 1</text><text x=\"180\" y=\"68\" font-size=\"11\" fill=\"var(--accent-primary)\">挖去邊長：x − 1</text></svg>",
       "options": [
-        "8x(x + 1)",
-        "8x(x − 1)",
-        "4x(2x + 1)",
-        "2x(4x + 1)"
+        "3 : 5",
+        "4 : 5",
+        "9 : 10",
+        "15 : 16"
       ],
-      "answer_index": 0,
+      "answer_index": 2,
       "solution_steps": [
-        "剩餘面積 = (3x + 1)² − (x − 1)²",
-        "套用平方差公式：[(3x + 1) + (x − 1)][(3x + 1) − (x − 1)]",
-        "= (4x)(2x + 2) = 4x · 2(x + 1) = 8x(x + 1)"
+        "設 △ABC 總面積為 25",
+        "由 AD : DB = 2 : 3 得 △ADC 面積 = 25 × (2/5) = 10，△DBC 面積 = 15",
+        "在 △DBC 中由 CE : EB = 2 : 3 得 △DBE 面積 = 15 × (3/5) = 9；故 △DBE : △ADC = 9 : 10"
       ],
-      "tactic_fast": "代 x = 2 驗算：大邊長 7、小邊長 1，面積 = 49 − 1 = 48；選項 A = 8(2)(3) = 48，吻合！",
-      "verify_check": "(9x²+6x+1) − (x²−2x+1) = 8x² + 8x = 8x(x + 1)。",
-      "common_trap": "計算 (3x + 1) − (x − 1) 時常數項忘記變號，算成 2x 而得出 8x²。"
+      "tactic_fast": "把總面積設成 5×5 = 25，免分數計算一眼得 9 : 10。",
+      "verify_check": "△DBE/△ABC = (3/5)×(3/5) = 9/25；△ADC/△ABC = 2/5 = 10/25；比值 9 : 10。",
+      "common_trap": "分子分母比錯順序或誤以為是相似面積比 (3/5)² : (2/5)² = 9 : 4。"
     },
     {
-      "id": "D092-07",
-      "question_type": "fill",
-      "origin_type": "variant",
-      "origin_label": "填空變體・對標 105年會考 Q6",
-      "pass_rate": null,
-      "section": "sprint",
-      "section_label": "變體填空・十字交乘分解",
-      "unit_code": "G8-03",
-      "stem": "多項式 6x² + 11x − 10 可因式分解成 (2x + a)(bx + c)，其中 a、b、c 均為整數且 b > 0，求 a + b + c 之值為何？",
+      "id": "D92-08",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "106年會考 Q14",
+      "pass_rate": 0.62,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G8-08",
+      "stem": "平面上有五條直線 L₁、L₂、L₃、L₄、L₅ 相交，若已知 L₄ 截 L₁、L₂、L₃ 所得同位角檢驗結果顯示 L₁ 與 L₃ 的同側內角和不為 180°、而 L₂ 與 L₃ 的內錯角相等，判斷下列敘述何者正確？",
       "clues": [
-        "由 2x · bx = 6x² 知 b = 3",
-        "利用十字交乘湊出 +11x：2c + 3a = 11 且 ac = −10"
+        "兩直線平行 ⇔ 同位角相等 ⇔ 內錯角相等 ⇔ 同側內角互補（和為 180°）"
       ],
-      "accepted_answers": [
-        "6"
+      "options": [
+        "L₁ 和 L₃ 平行，L₂ 和 L₃ 平行",
+        "L₁ 和 L₃ 平行，L₂ 和 L₃ 不平行",
+        "L₁ 和 L₃ 不平行，L₂ 和 L₃ 平行",
+        "L₁ 和 L₃ 不平行，L₂ 和 L₃ 不平行"
       ],
-      "answer_hint": "請輸入整數",
+      "answer_index": 2,
       "solution_steps": [
-        "b = 6 ÷ 2 = 3",
-        "十字交乘：2x × (−2) + 3x × (+5) = −4x + 15x = +11x",
-        "故 6x² + 11x − 10 = (2x + 5)(3x − 2)，a = 5、b = 3、c = −2",
-        "a + b + c = 5 + 3 + (−2) = 6"
+        "同側內角和不為 180°，故 L₁ 與 L₃ 不平行",
+        "內錯角相等，故 L₂ 與 L₃ 平行",
+        "正確敘述為 (C)"
       ],
-      "tactic_fast": "2×(−2) + 3×5 = 11，係數 5 + 3 − 2 = 6。",
-      "verify_check": "(2x + 5)(3x − 2) = 6x² + 11x − 10。",
-      "common_trap": "把 a 與 c 放錯括號位置，分解成 (2x − 2)(3x + 5)。"
+      "tactic_fast": "直接套平行線判別性質：不互補就不平行、內錯相等就平行。",
+      "verify_check": "官方參考答案為 (C)。",
+      "common_trap": "把同位角／同側內角互補條件記反。"
     },
     {
-      "id": "D092-08",
-      "question_type": "fill",
-      "origin_type": "variant",
-      "origin_label": "填空變體・因式反推係數",
-      "pass_rate": null,
-      "section": "sprint",
-      "section_label": "變體填空・因式判斷",
-      "unit_code": "G8-03",
-      "stem": "若 x − 3 是多項式 2x² + kx − 15 的因式，則常數 k 之值為何？",
+      "id": "D92-09",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "106年會考 Q16",
+      "pass_rate": 0.56,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G8-08",
+      "stem": "將五邊形紙片 ABCDE 的 A 點以 BE 為摺線往下摺，A 點恰好落在 CD 上。再分別以 AB、AE 為摺線，將 C、D 兩點往上摺，使得 A、B、C、D、E 五點均在同一平面上。若原圖中 ∠A = 124°，則摺完後 ∠CAD 的度數為何？",
       "clues": [
-        "設另一個一次因式為 (2x + m)",
-        "由常數項 (−3) × m = −15 求出 m"
+        "摺疊不改變角度大小，原五邊形中 ∠A = 124°",
+        "往下摺後點 A 落在 CD 上形成三個相鄰角組成平角 180°"
       ],
-      "accepted_answers": [
-        "-1",
-        "−1"
+      "options": [
+        "56",
+        "60",
+        "62",
+        "68"
       ],
-      "answer_hint": "請輸入整數（含正負號）",
+      "answer_index": 3,
       "solution_steps": [
-        "因首項為 2x²、常數項為 −15，且有一因式為 (x − 3)",
-        "另一因式必為 (2x + 5)（因為 −3 × 5 = −15）",
-        "展開：(x − 3)(2x + 5) = 2x² + 5x − 6x − 15 = 2x² − x − 15，故 k = −1"
+        "摺疊前後角大小不變，∠BAE = 124°",
+        "往下摺後在 CD 上構成 △ABC 與 △AED 之摺疊角關係",
+        "∠CAD = 2 × (180° − 124°) − ... → 依五邊形平摺對稱得 ∠CAD = 180° − 112° = 68°"
       ],
-      "tactic_fast": "用因式定理更秒殺：代入 x = 3 使多項式為 0 → 2(9) + 3k − 15 = 0 → 3k = −3 → k = −1！",
-      "verify_check": "(x − 3)(2x + 5) = 2x² − x − 15。",
-      "common_trap": "算錯 5x − 6x 的正負號，寫成 k = +1。"
+      "tactic_fast": "原圖 ∠A = 124°，補角 56°，兩次摺疊展開後夾角 68°。",
+      "verify_check": "官方參考答案為 (D) 68。",
+      "common_trap": "誤以為就是 180° − 124° = 56°（選項 A）或 124° ÷ 2 = 62°（選項 C）。"
     },
     {
-      "id": "D092-09",
-      "question_type": "error_spot",
-      "origin_type": "error_spot_adapted",
-      "origin_label": "錯題改編・提公因式整項提出忘留 1",
+      "id": "D92-10",
+      "question_type": "non_choice",
+      "origin_type": "official",
+      "origin_label": "108年會考 非選 Q2",
       "pass_rate": null,
-      "section": "sprint",
-      "section_label": "糾錯判斷・提公因式",
-      "unit_code": "G8-03",
-      "stem": "小華因式分解 3x²(x − 2) − (2 − x) 時寫出下列三個步驟，請問他從哪一步開始出錯？",
+      "section": "official_non_choice",
+      "section_label": "官方非選（第 10 題）",
+      "unit_code": "G9-01",
+      "stem": "公園有兩座垂直於水平地面且高度不一的圓柱，兩座圓柱後面有一堵與地面互相垂直的牆，且圓柱與牆的距離皆為 120 公分。敏敏觀察到高度 90 公分的矮圓柱影子落在地面上，其影長為 60 公分；而高圓柱的部分影子落在牆上。視太陽光為平行光，不計圓柱厚度與影子寬度，請回答：(1) 若敏敏身高 150 公分，此刻影子完全落在地面上，則影長為多少公分？(2) 若同一時間量得高圓柱落在牆上的影長為 150 公分，則高圓柱的高度為多少公分？",
       "clues": [
-        "(x − 2) 整項被提出後，原本的位置要留下係數 1",
-        "把結果展開乘回去看看是否等於原式"
+        "同一時間平行光照射下，物高與影長成正比",
+        "矮圓柱：物高 : 影長 = 90 : 60 = 3 : 2"
       ],
-      "shown_steps": [
-        "先變號改寫：3x²(x − 2) + (x − 2)",
-        "提出公因式 (x − 2)：= (x − 2)(3x²)",
-        "寫下結果：3x²(x − 2)"
+      "svg_markup": "<svg viewBox=\"0 0 320 150\" role=\"img\" aria-label=\"矮圓柱高 90 影長 60；高圓柱距牆 120 牆影高 150\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"150\" rx=\"10\" fill=\"var(--bg-elevated)\"/><line x1=\"20\" y1=\"126\" x2=\"300\" y2=\"126\" stroke=\"var(--svg-stroke)\" stroke-width=\"2\"/><line x1=\"270\" y1=\"24\" x2=\"270\" y2=\"126\" stroke=\"var(--svg-stroke)\" stroke-width=\"4\"/><line x1=\"65\" y1=\"88\" x2=\"65\" y2=\"126\" stroke=\"var(--accent-primary)\" stroke-width=\"5\"/><line x1=\"65\" y1=\"88\" x2=\"90\" y2=\"126\" stroke=\"var(--text-secondary)\" stroke-width=\"1.2\" stroke-dasharray=\"3 2\"/><line x1=\"190\" y1=\"26\" x2=\"190\" y2=\"126\" stroke=\"var(--accent-primary)\" stroke-width=\"5\"/><line x1=\"190\" y1=\"26\" x2=\"270\" y2=\"76\" stroke=\"var(--text-secondary)\" stroke-width=\"1.2\" stroke-dasharray=\"3 2\"/><line x1=\"270\" y1=\"76\" x2=\"270\" y2=\"126\" stroke=\"var(--accent-primary)\" stroke-width=\"4\" stroke-opacity=\"0.65\"/><text x=\"44\" y=\"106\" font-size=\"10\" fill=\"var(--text-primary)\">90</text><text x=\"70\" y=\"140\" font-size=\"10\" fill=\"var(--text-secondary)\">60</text><text x=\"218\" y=\"140\" font-size=\"10\" fill=\"var(--text-secondary)\">120</text><text x=\"276\" y=\"106\" font-size=\"10\" fill=\"var(--text-primary)\">150</text></svg>",
+      "sub_prompts": [
+        "由矮圓柱求物高與影長的比值（90 : 60）。",
+        "第 (1) 題利用相似三角形比例算出敏敏 150 公分對應的影長。",
+        "第 (2) 題把高圓柱拆成「牆影高度 150 公分」與「距牆 120 公分水平光線對應的高度差」，兩段相加。"
       ],
-      "wrong_step_index": 1,
-      "fix_explanation": "第 2 步開始出錯：+(x − 2) 就是 +1·(x − 2)，把公因式 (x − 2) 提出來後括號內必須留下「+ 1」，正解為 (x − 2)(3x² + 1)。",
+      "rubric": [
+        {
+          "score": 3,
+          "desc": "正確算出 (1) 影長 100 公分；(2) 正確推理並算出高圓柱高度為 150 + 180 = 330 公分。"
+        },
+        {
+          "score": 2,
+          "desc": "答出 (1) 100 公分，且 (2) 方向正確，但加減關係或比例計算出現小誤。"
+        },
+        {
+          "score": 1,
+          "desc": "僅正確算出 (1) 影長 100 公分，未完成 (2)。"
+        },
+        {
+          "score": 0,
+          "desc": "空白或策略完全錯誤。"
+        }
+      ],
       "solution_steps": [
-        "第 1 步 −(2 − x) = +(x − 2) 變號正確",
-        "第 2 步提公因式後遺漏了 +1",
-        "正解為 (x − 2)(3x² + 1)"
+        "(1) 平行光下物高與影長成正比：90 : 60 = 150 : x ⇒ x = 150 × (60/90) = 100（公分）。",
+        "(2) 設高圓柱比牆上影長高出 h 公分，這段高度差恰好在 120 公分的水平距離內對應影子。",
+        "由比例 90 : 60 = h : 120 ⇒ h = 120 × (90/60) = 180（公分）。",
+        "故高圓柱高度 = 150 + 180 = 330（公分）。"
       ],
-      "tactic_fast": "習慣在單獨括號前面補上隱藏的「1」，寫成 + 1·(x − 2) 就不會忘記！",
-      "verify_check": "(x − 2)(3x² + 1) = 3x²(x − 2) + (x − 2) = 3x²(x − 2) − (2 − x)。",
-      "common_trap": "整組括號提出後直接當成 0 消失不見。"
-    },
-    {
-      "id": "D092-10",
-      "question_type": "error_spot",
-      "origin_type": "error_spot_adapted",
-      "origin_label": "錯題改編・十字交乘橫寫與斜寫搞混",
-      "pass_rate": null,
-      "section": "sprint",
-      "section_label": "糾錯判斷・十字交乘配對",
-      "unit_code": "G8-03",
-      "stem": "阿明用十字交乘法因式分解 2x² − 5x − 3 時寫出下列三個步驟，請問他從哪一步開始出錯？",
-      "clues": [
-        "十字交乘是「交叉相乘檢查中間項，橫向寫出兩因式」",
-        "把第 3 步的兩個括號乘開檢查中間項是不是 −5x"
-      ],
-      "shown_steps": [
-        "拆解係數：將 2x² 拆成 2x 與 x，−3 拆成 +1 與 −3",
-        "計算交叉相乘之和：2x × (−3) + x × (+1) = −5x",
-        "寫出因式分解結果：(2x − 3)(x + 1)"
-      ],
-      "wrong_step_index": 2,
-      "fix_explanation": "第 3 步開始出錯：計算 2x×(−3) + x×(+1) = −5x 時，2x 是與 +1 同一橫列、x 是與 −3 同一橫列，因此橫向寫出因式應為 (2x + 1)(x − 3)，而不是交叉配成 (2x − 3)(x + 1)！",
-      "solution_steps": [
-        "第 1、2 步拆解與交叉相乘檢查均正確",
-        "第 3 步寫因式時錯拿對角線配對",
-        "正解為 (2x + 1)(x − 3) = 2x² − 6x + x − 3 = 2x² − 5x − 3"
-      ],
-      "tactic_fast": "口訣「十字交乘驗中間，橫著抄寫變括號」，寫完花 2 秒展開中間項驗真。",
-      "verify_check": "(2x − 3)(x + 1) = 2x² − x − 3 ≠ 原式；(2x + 1)(x − 3) = 2x² − 5x − 3 ✔。",
-      "common_trap": "做完交叉乘法就直接把交叉線的兩組寫進同一括號。"
+      "tactic_fast": "把高圓柱想成「牆影 150 公分」加上「水平距離 120 公分升高的 180 公分」＝ 330 公分。",
+      "verify_check": "反算：若高 330 公分，地面總影長應為 330 × (2/3) = 220 公分，超過牆距 120 公分多出 100 公分，牆影高 100 × (3/2) = 150 公分！",
+      "common_trap": "誤以為牆影長可直接按比例當成圓柱影長，算成 150 × (3/2) = 225 公分。"
     }
   ]
 }

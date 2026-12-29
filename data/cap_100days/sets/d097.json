@@ -2,17 +2,18 @@
   "schema_version": "2.0",
   "day_id": "D-97",
   "phase": "A",
-  "title": "D-97 階段 A 第 4 天：二元一次聯立方程式與等差數列",
-  "source": "103–106 年國中教育會考數學科官方試題（臺師大心測中心）選編＋結構變體／錯題改編",
+  "spec_version": "v1.3.1",
+  "title": "D-97 階段 A 第 4 天：100% 官方真題（9 單選＋1 非選）",
+  "source": "臺師大心測中心 103–111 年國中教育會考數學科官方試題（零變體・零改編）",
   "questions": [
     {
-      "id": "D097-01",
+      "id": "D97-01",
       "question_type": "mcq",
       "origin_type": "official",
       "origin_label": "103年會考 Q6",
       "pass_rate": 0.63,
-      "section": "warmup",
-      "section_label": "官方真題・代入消去法",
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
       "unit_code": "G7-04",
       "stem": "若二元一次聯立方程式 { 5x − y = 5 , y = (1/5)x } 的解為 x = a，y = b，則 a + b 之值為何？",
       "clues": [
@@ -36,43 +37,13 @@
       "common_trap": "把 5x − (1/5)x 誤算成 (26/5)x 或 4x。"
     },
     {
-      "id": "D097-02",
-      "question_type": "mcq",
-      "origin_type": "official",
-      "origin_label": "106年會考 Q5",
-      "pass_rate": 0.78,
-      "section": "warmup",
-      "section_label": "官方真題・交點與聯立解",
-      "unit_code": "G7-04",
-      "stem": "已知坐標平面上有兩直線相交於一點 (2, a)，且兩直線的方程式分別為 2x + 3y = 7、3x − 2y = b，其中 a、b 為兩數。求 a + b 之值為何？",
-      "clues": [
-        "交點 (2, a) 同時滿足兩條直線方程式",
-        "先代第一式求 a，再代第二式求 b"
-      ],
-      "options": [
-        "1",
-        "−1",
-        "5",
-        "−5"
-      ],
-      "answer_index": 2,
-      "solution_steps": [
-        "將 (2, a) 代入 2x + 3y = 7：2(2) + 3a = 7 → 3a = 3 → a = 1",
-        "將 (2, 1) 代入 3x − 2y = b：3(2) − 2(1) = b → b = 4",
-        "故 a + b = 1 + 4 = 5"
-      ],
-      "tactic_fast": "x=2 已知，代第一式秒得 y=a=1，再代第二式秒得 b=4，1+4=5。",
-      "verify_check": "2(2)+3(1)=7，3(2)−2(1)=4，兩式全對。",
-      "common_trap": "把 (2, a) 的 x、y 代反，造成計算錯誤。"
-    },
-    {
-      "id": "D097-03",
+      "id": "D97-02",
       "question_type": "mcq",
       "origin_type": "official",
       "origin_label": "105年會考 Q9",
       "pass_rate": 0.71,
-      "section": "weak",
-      "section_label": "官方真題・等差數列",
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
       "unit_code": "G8-05",
       "stem": "小昱和阿帆均從同一本書的第 1 頁開始，逐頁依順序在每一頁上寫一個數。小昱在第 1 頁寫 1，且之後每一頁寫的數均為他在前一頁寫的數加 2；阿帆在第 1 頁寫 1，且之後每一頁寫的數均為他在前一頁寫的數加 7。若小昱在某頁寫的數為 101，則阿帆在該頁寫的數為何？",
       "clues": [
@@ -95,13 +66,13 @@
       "common_trap": "誤以為增加 50 倍直接算成 7 × 50 = 350（選項 A），忘了加上第 1 頁的起始值 1。"
     },
     {
-      "id": "D097-04",
+      "id": "D97-03",
       "question_type": "mcq",
       "origin_type": "official",
       "origin_label": "103年會考 Q23",
       "pass_rate": 0.4,
-      "section": "weak",
-      "section_label": "官方真題・等差對稱性質",
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
       "unit_code": "G8-05",
       "stem": "若有一等差數列，前九項和為 54，且第一項、第四項、第七項的和為 36，則此等差數列的公差為何？",
       "clues": [
@@ -125,13 +96,13 @@
       "common_trap": "把公差順序減反（a₄ − a₅），誤選 +6（選項 D）。"
     },
     {
-      "id": "D097-05",
+      "id": "D97-04",
       "question_type": "visual_mcq",
       "origin_type": "official",
       "origin_label": "106年會考 Q23",
       "pass_rate": 0.38,
-      "section": "weak",
-      "section_label": "官方真題・對話應用聯立",
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
       "unit_code": "G7-04",
       "stem": "如圖為阿輝、小薰一起到商店分別買了數杯飲料與在家分飲料的經過。若每杯飲料的價格均相等，則根據圖中的對話，判斷阿輝買了多少杯飲料？",
       "clues": [
@@ -156,151 +127,203 @@
       "common_trap": "誤以為兩人的差額只有 120 元（忘記兩人平分線上下各差 120），算出每杯 20 元而誤選 47 或 50。"
     },
     {
-      "id": "D097-06",
-      "question_type": "visual_mcq",
-      "origin_type": "variant",
-      "origin_label": "圖表變體・聯立交點求解",
-      "pass_rate": null,
-      "section": "weak",
-      "section_label": "看圖選擇・直線交點",
-      "unit_code": "G7-04",
-      "stem": "如圖，坐標平面上直線 L₁：x + y = 5 與直線 L₂：x − y = 1 交於一點 P，請問點 P 的坐標為何？",
+      "id": "D97-05",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "107年會考 Q3",
+      "pass_rate": 0.8,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G8-06",
+      "stem": "已知坐標平面上，一次函數 y = 3x + a 的圖形通過點 (0, −4)，其中 a 為一數，求 a 的值為何？",
       "clues": [
-        "兩直線交點即為聯立方程式的解",
-        "兩式相加可直接消去 y"
+        "圖形通過某一點，代表該點坐標代入方程式必成立",
+        "x = 0 時 y 的值就是截距 a"
       ],
-      "svg_markup": "<svg viewBox=\"0 0 320 190\" role=\"img\" aria-label=\"坐標平面上兩直線 L1: x+y=5 與 L2: x−y=1 交於 P 點\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"190\" rx=\"10\" fill=\"var(--bg-elevated)\"/><g stroke=\"var(--border-color)\" stroke-width=\"1\"><line x1=\"40\" y1=\"30\" x2=\"280\" y2=\"30\"/><line x1=\"40\" y1=\"65\" x2=\"280\" y2=\"65\"/><line x1=\"40\" y1=\"100\" x2=\"280\" y2=\"100\"/><line x1=\"40\" y1=\"135\" x2=\"280\" y2=\"135\"/><line x1=\"80\" y1=\"20\" x2=\"80\" y2=\"165\"/><line x1=\"120\" y1=\"20\" x2=\"120\" y2=\"165\"/><line x1=\"160\" y1=\"20\" x2=\"160\" y2=\"165\"/><line x1=\"200\" y1=\"20\" x2=\"200\" y2=\"165\"/><line x1=\"240\" y1=\"20\" x2=\"240\" y2=\"165\"/></g><g stroke=\"var(--svg-stroke)\" stroke-width=\"2\"><line x1=\"30\" y1=\"135\" x2=\"290\" y2=\"135\"/><line x1=\"80\" y1=\"175\" x2=\"80\" y2=\"15\"/></g><line x1=\"70\" y1=\"15\" x2=\"265\" y2=\"170\" stroke=\"var(--accent-primary)\" stroke-width=\"2.5\"/><line x1=\"75\" y1=\"175\" x2=\"275\" y2=\"25\" stroke=\"var(--accent-sky)\" stroke-width=\"2.5\"/><circle cx=\"185\" cy=\"95\" r=\"5\" fill=\"var(--accent-primary)\"/><text x=\"195\" y=\"92\" font-size=\"13\" font-weight=\"bold\" fill=\"var(--text-primary)\">P</text><text x=\"64\" y=\"150\" font-size=\"11\" fill=\"var(--text-secondary)\">O</text><text x=\"278\" y=\"150\" font-size=\"11\" fill=\"var(--text-primary)\">x</text><text x=\"64\" y=\"24\" font-size=\"11\" fill=\"var(--text-primary)\">y</text></svg>",
       "options": [
-        "(2, 3)",
-        "(3, 2)",
-        "(4, 1)",
-        "(1, 4)"
+        "−12",
+        "−4",
+        "4",
+        "12"
       ],
       "answer_index": 1,
       "solution_steps": [
-        "兩式相加：(x + y) + (x − y) = 5 + 1 → 2x = 6 → x = 3",
-        "代回 x + y = 5：3 + y = 5 → y = 2",
-        "故交點 P 坐標為 (3, 2)"
+        "將 (x, y) = (0, −4) 代入 y = 3x + a",
+        "得 −4 = 3(0) + a",
+        "故 a = −4"
       ],
-      "tactic_fast": "由圖見 P 在第一象限且 x > y（在直線 y = x 下方），兩式相加 2x = 6 → (3, 2)。",
-      "verify_check": "3 + 2 = 5 且 3 − 2 = 1，兩式皆成立。",
-      "common_trap": "寫坐標時把 x 與 y 顛倒選成 (2, 3)（選項 A）。"
+      "tactic_fast": "點 (0, −4) 就是 y 軸截距，直接讀出 a = −4。",
+      "verify_check": "回代 (0, −4)：y = 3×0 + (−4) = −4，正確。",
+      "common_trap": "誤把 y = −4 乘上斜率 3 而選出 −12。"
     },
     {
-      "id": "D097-07",
-      "question_type": "fill",
-      "origin_type": "variant",
-      "origin_label": "填空變體・對標 106年會考 Q5",
-      "pass_rate": null,
-      "section": "sprint",
-      "section_label": "變體填空・聯立消去",
-      "unit_code": "G7-04",
-      "stem": "解二元一次聯立方程式 { 2x + 3y = 13 , 4x − y = 5 }，則 x + y 之值為何？",
+      "id": "D97-06",
+      "question_type": "visual_mcq",
+      "origin_type": "official",
+      "origin_label": "107年會考 Q12",
+      "pass_rate": 0.58,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G7-01",
+      "stem": "數線上有 O、A、B、C 四點（由左至右依序為 B、O、A、C），其中 O 為原點，且 AC = 1，OA = OB。若 C 點所表示的數為 x，則 B 點所表示的數與下列何者相等？",
       "clues": [
-        "第二式乘以 3 得 12x − 3y = 15，與第一式相加消去 y",
-        "或先由第二式表示 y = 4x − 5 代入第一式"
+        "A 在 C 的左邊 1 單位，所以 A 表示 x − 1",
+        "B 與 A 分居原點兩側且到原點距離相等（互為相反數）"
       ],
-      "accepted_answers": [
-        "5"
+      "svg_markup": "<svg viewBox=\"0 0 320 96\" role=\"img\" aria-label=\"數線上由左至右依序為 B、O、A、C，OA=OB，AC=1\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"96\" rx=\"10\" fill=\"var(--bg-elevated)\"/><line x1=\"20\" y1=\"54\" x2=\"300\" y2=\"54\" stroke=\"var(--svg-stroke)\" stroke-width=\"2\"/><polygon points=\"300,54 292,50 292,58\" fill=\"var(--svg-stroke)\"/><circle cx=\"70\" cy=\"54\" r=\"4.5\" fill=\"var(--accent-primary)\"/><circle cx=\"150\" cy=\"54\" r=\"4.5\" fill=\"var(--svg-stroke)\"/><circle cx=\"230\" cy=\"54\" r=\"4.5\" fill=\"var(--accent-primary)\"/><circle cx=\"270\" cy=\"54\" r=\"4.5\" fill=\"var(--accent-primary)\"/><text x=\"65\" y=\"38\" font-size=\"14\" font-weight=\"bold\" fill=\"var(--text-primary)\">B</text><text x=\"145\" y=\"38\" font-size=\"14\" font-weight=\"bold\" fill=\"var(--text-primary)\">O</text><text x=\"225\" y=\"38\" font-size=\"14\" font-weight=\"bold\" fill=\"var(--text-primary)\">A</text><text x=\"265\" y=\"38\" font-size=\"14\" font-weight=\"bold\" fill=\"var(--text-primary)\">C</text><text x=\"242\" y=\"76\" font-size=\"12\" fill=\"var(--text-secondary)\">1</text><text x=\"264\" y=\"76\" font-size=\"12\" fill=\"var(--text-secondary)\">x</text></svg>",
+      "options": [
+        "−(x + 1)",
+        "−(x − 1)",
+        "x + 1",
+        "x − 1"
       ],
-      "answer_hint": "請輸入整數",
+      "answer_index": 1,
       "solution_steps": [
-        "將第二式乘以 3：12x − 3y = 15",
-        "與第一式相加：14x = 28 → x = 2",
-        "代回得 y = 4(2) − 5 = 3，故 x + y = 2 + 3 = 5"
+        "由圖可知 C = x，且 A 在 C 左側 1 單位，故 A = x − 1",
+        "因為 O 為原點且 OA = OB，所以 B 是 A 的相反數",
+        "故 B = −(x − 1)"
       ],
-      "tactic_fast": "乘 3 相加立刻得出 14x = 28 → x = 2，再得 y = 3，相加為 5。",
-      "verify_check": "2(2)+3(3)=13，4(2)−3=5，成立。",
-      "common_trap": "把第二式乘以 3 時忘記把右邊的 5 乘以 3。"
+      "tactic_fast": "代入數字測：若 C = 3，則 A = 2，B = −2 = −(3 − 1)。",
+      "verify_check": "x = 3 時：−(x+1)=−4，−(x−1)=−2，x+1=4，x−1=2，只有 (B) 正確。",
+      "common_trap": "方向弄反把 A 當成 x + 1，而誤選 (A) −(x + 1)。"
     },
     {
-      "id": "D097-08",
-      "question_type": "fill",
-      "origin_type": "variant",
-      "origin_label": "填空變體・聯立應用題",
-      "pass_rate": null,
-      "section": "sprint",
-      "section_label": "變體填空・票價聯立",
-      "unit_code": "G7-04",
-      "stem": "某展覽成人票每張 120 元，學生票每張 80 元。小華共買了 15 張票，總共花費 1480 元，請問他買了幾張成人票？",
+      "id": "D97-07",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "107年會考 Q16",
+      "pass_rate": 0.53,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G8-01",
+      "stem": "若小舒從 1 ~ 50 的整數中挑選 4 個數，使其由小到大排序後形成一等差數列，且 4 個數中最小的是 7，則下列哪一個數不可能出現在小舒挑選的數之中？",
       "clues": [
-        "設成人票 x 張、學生票 y 張，x + y = 15 且 120x + 80y = 1480",
-        "可用全部先當成學生票來算差額"
+        "4 個數中最小是 7，設另一個數為 a_k，則 a_k − 7 必為公差 d 的倍數",
+        "同時檢查最大項 a_4 = 7 + 3d 是否超過 50"
       ],
-      "accepted_answers": [
-        "7"
+      "options": [
+        "20",
+        "25",
+        "30",
+        "35"
       ],
-      "answer_hint": "請輸入整數",
+      "answer_index": 2,
       "solution_steps": [
-        "設成人票 x 張，則學生票 (15 − x) 張",
-        "依總價列式：120x + 80(15 − x) = 1480",
-        "40x + 1200 = 1480 → 40x = 280 → x = 7"
+        "檢查 30：30 − 7 = 23 是質數；若 d = 23，則只有 7, 30, 53（第 3 項已超過 50！）",
+        "檢查其他選項：20−7=13（若第2項為20，7,20,33,46 ≤ 50 可行）",
+        "25−7=18（d=6：7,13,19,25 或 d=9：7,16,25,34 可行）；35−7=28（d=14：7,21,35,49 可行）"
       ],
-      "tactic_fast": "假設全買學生票只需 80×15 = 1200 元，多花了 280 元；每換 1 張成人票多 40 元，280 ÷ 40 = 7 張。",
-      "verify_check": "7 × 120 + 8 × 80 = 840 + 640 = 1480 元，共 7 + 8 = 15 張。",
-      "common_trap": "把 80 × 15 算錯，或算出來後答成學生票 8 張。"
+      "tactic_fast": "看到質數 23 就該警覺：最小是 7 的等差 4 項，最大只能到 50，所以 7+2d ≤ 50 ⇒ 30 根本不可能放在第 2、3、4 項。",
+      "verify_check": "23 無法被 2 或 3 整除，且 7+2×23=53>50，故 30 不可能出現。",
+      "common_trap": "沒考慮到「必須同時滿足 ≤ 50 且共有 4 項」而誤判 20。"
     },
     {
-      "id": "D097-09",
-      "question_type": "error_spot",
-      "origin_type": "error_spot_adapted",
-      "origin_label": "錯題改編・聯立代回移項失誤",
-      "pass_rate": null,
-      "section": "sprint",
-      "section_label": "糾錯判斷・加減消去法",
-      "unit_code": "G7-04",
-      "stem": "小芳用加減消去法解聯立方程式 { 3x + 2y = 12 (第一式) , x + 2y = 4 (第二式) } 時寫出下列四個步驟，請問她從哪一步開始出錯？",
+      "id": "D97-08",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "107年會考 Q23",
+      "pass_rate": 0.51,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G7-07",
+      "stem": "小柔想要搾果汁，她有蘋果、芭樂、柳丁三種水果，且其顆數比為 9 : 7 : 6。小柔搾完果汁後，蘋果、芭樂、柳丁的顆數比變為 6 : 3 : 4。已知小柔搾果汁時沒有使用柳丁，關於她搾果汁時另外兩種水果的使用情形，下列敘述何者正確？",
       "clues": [
-        "檢查消去 y 之後求出的 x 是否正確",
-        "檢查將 x 代回第一式後的移項方向"
+        "柳丁顆數沒變！先把前後兩組比的「柳丁」項通分成同一個數字",
+        "最小公倍數 lcm(6, 4) = 12"
       ],
-      "shown_steps": [
-        "第一式減第二式：(3x + 2y) − (x + 2y) = 12 − 4",
-        "化簡得：2x = 8，所以 x = 4",
-        "將 x = 4 代回第一式：3(4) + 2y = 12，得 2y = 12 + 12 = 24",
-        "故 y = 12"
+      "options": [
+        "只使用蘋果",
+        "只使用芭樂",
+        "使用蘋果及芭樂，且使用的蘋果顆數比使用的芭樂顆數多",
+        "使用蘋果及芭樂，且使用的芭樂顆數比使用的蘋果顆數多"
       ],
-      "wrong_step_index": 2,
-      "fix_explanation": "第 3 步開始出錯：12 + 2y = 12 移項時應為 2y = 12 − 12 = 0，因此 y = 0，不是 y = 12。",
+      "answer_index": 1,
       "solution_steps": [
-        "第 1、2 步正確求出 x = 4",
-        "第 3 步移項錯誤：3(4) = 12 搬到右邊應變為 −12",
-        "正確結果為 2y = 0 → y = 0"
+        "原本 9 : 7 : 6 擴分 ×2 得 18 : 14 : 12",
+        "後來 6 : 3 : 4 擴分 ×3 得 18 : 9 : 12",
+        "比較變化量：蘋果 18 → 18（用掉 0 顆）、芭樂 14 → 9（用掉 5 份），故只使用芭樂！"
       ],
-      "tactic_fast": "代回求出另一未知數後，再代回「另一條式子」驗算即可立刻抓錯：4 + 2(12) = 28 ≠ 4。",
-      "verify_check": "x = 4, y = 0 代回：3(4)+0=12，4+0=4，兩式全對。",
-      "common_trap": "把移項變號弄錯，直接把同號常數相加。"
+      "tactic_fast": "抓住不變量「柳丁」統一成 12，一眼看出蘋果沒少！",
+      "verify_check": "假設原 18, 14, 12 顆，用掉 5 顆芭樂後為 18, 9, 12 = 6 : 3 : 4。",
+      "common_trap": "沒先把柳丁通分就直接比 9−6 和 7−3，誤選 (C)。"
     },
     {
-      "id": "D097-10",
-      "question_type": "error_spot",
-      "origin_type": "error_spot_adapted",
-      "origin_label": "錯題改編・代入消去法漏乘係數",
-      "pass_rate": null,
-      "section": "sprint",
-      "section_label": "糾錯判斷・代入消去法",
-      "unit_code": "G7-04",
-      "stem": "阿哲用代入消去法解聯立方程式 { y = 2x − 1 , 3x + 2y = 12 } 時寫出下列四個步驟，請問他從哪一步開始出錯？",
+      "id": "D97-09",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "107年會考 Q25",
+      "pass_rate": 0.37,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G7-06",
+      "stem": "某商店將巧克力包裝成方形、圓形禮盒出售，且每盒方形禮盒的價錢相同，每盒圓形禮盒的價錢相同。阿郁原先想購買 3 盒方形禮盒和 7 盒圓形禮盒，但他身上的錢會不足 240 元，如果改成購買 7 盒方形禮盒和 3 盒圓形禮盒，他身上的錢會剩下 240 元。若阿郁最後購買 10 盒方形禮盒，則他身上的錢會剩下多少元？",
       "clues": [
-        "代入整段算式時必須加括號",
-        "檢查係數 2 是否乘進括號內的每一項"
+        "設方形每盒 x 元、圓形每盒 y 元、身上共有 M 元",
+        "觀察兩式的差：4(y − x) = 480"
       ],
-      "shown_steps": [
-        "將 y = 2x − 1 代入第二式：3x + 2(2x − 1) = 12",
-        "去括號展開：3x + 4x − 1 = 12",
-        "合併同類項：7x = 13",
-        "解得：x = 13/7"
+      "options": [
+        "360",
+        "480",
+        "600",
+        "720"
       ],
-      "wrong_step_index": 1,
-      "fix_explanation": "第 2 步開始出錯：2(2x − 1) = 4x − 2，不能漏乘常數項 −1！正確為 3x + 4x − 2 = 12 → 7x = 14 → x = 2、y = 3。",
+      "answer_index": 2,
       "solution_steps": [
-        "第 1 步代入加括號正確",
-        "第 2 步展開漏乘 2 × (−1) = −2",
-        "正確解為 7x = 14 → x = 2、y = 3"
+        "依題意：3x + 7y = M + 240，7x + 3y = M − 240",
+        "兩式相減得 4y − 4x = 480 ⇒ y − x = 120",
+        "10x = (7x + 3y) − 3(y − x) = (M − 240) − 360 = M − 600，故剩下 600 元"
       ],
-      "tactic_fast": "去括號時口訣「雨露均沾」，括號外面乘以幾，裡面每項都要乘幾。",
-      "verify_check": "x = 2, y = 3 代回：3 = 2(2)−1，3(2)+2(3)=12，成立。",
-      "common_trap": "只乘括號內第一項、忘記乘常數項。"
+      "tactic_fast": "每把 1 盒圓形換成方形就省 120 元；再換 3 盒多省 360 元，240+360=600 元！",
+      "verify_check": "設 x=100, y=220, M=1600：300+1540=1840(缺240)；700+660=1360(剩240)；1000(剩600)。",
+      "common_trap": "算出 y − x = 120 後，誤把兩式相減當成 240 而少乘 2 倍。"
+    },
+    {
+      "id": "D97-10",
+      "question_type": "non_choice",
+      "origin_type": "official",
+      "origin_label": "111年會考 非選 Q2",
+      "pass_rate": null,
+      "section": "official_non_choice",
+      "section_label": "官方非選（第 10 題）",
+      "unit_code": "G9-05",
+      "stem": "一副完整的撲克牌有 4 種花色，每種花色皆有 13 種點數（2、3、4、5、6、7、8、9、10、J、Q、K、A），共 52 張。某遊戲定義「牌值」：未發牌時設為 0；發出點數為 2 至 9（點數小的牌）時「牌值」加 1；發出點數為 10、J、Q、K、A（點數大的牌）時「牌值」減 1。(1) 若發出了 11 張點數小的牌及 4 張點數大的牌，則此時的「牌值」為何？(2) 已知已發出 28 張牌，且此時「牌值」為 10。若剩下的牌中每張被發出的機會相等，則下一張發出的牌是點數大的牌的機率是多少？",
+      "clues": [
+        "整副 52 張中：小牌 (2–9) 有 8×4 = 32 張；大牌 (10–A) 有 5×4 = 20 張",
+        "設已發小牌 x 張、大牌 y 張，列聯立方程式"
+      ],
+      "sub_prompts": [
+        "第 (1) 題直接用「小牌張數 − 大牌張數」計算牌值。",
+        "第 (2) 題設已發小牌 x 張、大牌 y 張，依「總張數 28」與「牌值 10」解聯立方程式。",
+        "算出剩餘大牌張數與剩餘總張數，求機率並化為最簡分數。"
+      ],
+      "rubric": [
+        {
+          "score": 3,
+          "desc": "正確算出 (1) 牌值為 7，(2) 正確解出已發大牌 9 張、剩餘大牌 11 張，機率為 11/24 且理由完整。"
+        },
+        {
+          "score": 2,
+          "desc": "正確列出聯立方程式並求出已發大牌 9 張，但誤算剩餘大牌或未除以剩餘 24 張。"
+        },
+        {
+          "score": 1,
+          "desc": "僅正確算出 (1) 的牌值為 7，但 (2) 未完成正確計算。"
+        },
+        {
+          "score": 0,
+          "desc": "空白或策略完全錯誤。"
+        }
+      ],
+      "solution_steps": [
+        "(1) 牌值 = 0 + 11 × (+1) + 4 × (−1) = 11 − 4 = 7。",
+        "(2) 整副牌中，點數大的牌有 5 × 4 = 20 張。設已發出小牌 x 張、大牌 y 張：",
+        "x + y = 28，且 x − y = 10。解聯立得 x = 19，y = 9。",
+        "剩餘總張數 = 52 − 28 = 24 張，剩餘大牌 = 20 − 9 = 11 張。",
+        "故下一張為點數大的牌的機率 = 11 / 24。"
+      ],
+      "tactic_fast": "牌值就是「小牌 − 大牌」，與張數和列二元聯立超快解出 x=19, y=9。",
+      "verify_check": "驗算：19+9=28、19−9=10；剩餘小牌 32−19=13、大牌 20−9=11，13+11=24，機率 11/24。",
+      "common_trap": "誤把點數大的牌數當成 4×4=16（漏算 10 或 A），或機率分母誤寫為 52。"
     }
   ]
 }

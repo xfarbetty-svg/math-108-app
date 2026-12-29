@@ -2,17 +2,18 @@
   "schema_version": "2.0",
   "day_id": "D-93",
   "phase": "A",
-  "title": "D-93 階段 A 第 8 天：平方根性質與根式化簡運算",
-  "source": "103–106 年國中教育會考數學科官方試題（臺師大心測中心）選編＋結構變體／錯題改編",
+  "spec_version": "v1.3.1",
+  "title": "D-93 階段 A 第 8 天：100% 官方真題（9 單選＋1 非選）",
+  "source": "臺師大心測中心 103–107 年國中教育會考數學科官方試題（零變體・零改編）",
   "questions": [
     {
-      "id": "D093-01",
+      "id": "D93-01",
       "question_type": "mcq",
       "origin_type": "official",
       "origin_label": "106年會考 Q2",
       "pass_rate": 0.88,
-      "section": "warmup",
-      "section_label": "官方真題・平方根意義",
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
       "unit_code": "G8-02",
       "stem": "下列哪一個選項中的等式成立？",
       "clues": [
@@ -35,13 +36,13 @@
       "common_trap": "誤以為次方數只要跟底數一樣就可以消掉（如 √(4⁴)=4）。"
     },
     {
-      "id": "D093-02",
+      "id": "D93-02",
       "question_type": "mcq",
       "origin_type": "official",
       "origin_label": "104年會考 Q8",
       "pass_rate": 0.62,
-      "section": "warmup",
-      "section_label": "官方真題・負數偶次方開根號",
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
       "unit_code": "G8-02",
       "stem": "下列哪一個選項中的等式不成立？",
       "clues": [
@@ -65,13 +66,13 @@
       "common_trap": "直接把指數 6 除以 2 寫成 (−5)³，忘記加上絕對值 |(−5)³| = 5³。"
     },
     {
-      "id": "D093-03",
+      "id": "D93-03",
       "question_type": "mcq",
       "origin_type": "official",
       "origin_label": "103年會考 Q1",
       "pass_rate": 0.64,
-      "section": "weak",
-      "section_label": "官方真題・根式四則",
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
       "unit_code": "G8-02",
       "stem": "算式 (√6 + √10 × √15) × √3 之值為何？",
       "clues": [
@@ -95,13 +96,13 @@
       "common_trap": "先算 √6 + √10 或把 √6 × √3 誤算成 √9 = 3。"
     },
     {
-      "id": "D093-04",
+      "id": "D93-04",
       "question_type": "mcq",
       "origin_type": "official",
       "origin_label": "105年會考 Q13",
       "pass_rate": 0.55,
-      "section": "weak",
-      "section_label": "官方真題・根號估算",
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
       "unit_code": "G8-02",
       "stem": "若一正方形的面積為 20 平方公分，周長為 x 公分，則 x 的值介於下列哪兩個整數之間？",
       "clues": [
@@ -125,13 +126,13 @@
       "common_trap": "估成 √20 ≈ 4.5，再乘 4 剛好等於 18 而不知道是 17~18 還是 18~19。"
     },
     {
-      "id": "D093-05",
+      "id": "D93-05",
       "question_type": "visual_mcq",
       "origin_type": "official",
       "origin_label": "103年會考 Q11",
       "pass_rate": 0.55,
-      "section": "weak",
-      "section_label": "官方真題・數線根式定位",
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
       "unit_code": "G8-02",
       "stem": "如圖，數線上有 A、B、C、D 四點，根據圖中各點的位置，判斷哪一點所表示的數與 11 − 2√39 最接近？",
       "clues": [
@@ -156,13 +157,13 @@
       "common_trap": "誤估 2√39 ≈ 2 × 6.2 = 12.4 後減錯方向，選到 C 或 A。"
     },
     {
-      "id": "D093-06",
+      "id": "D93-06",
       "question_type": "visual_mcq",
       "origin_type": "official",
       "origin_label": "106年會考 Q25",
       "pass_rate": 0.38,
-      "section": "weak",
-      "section_label": "官方真題・根號與週期規律",
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
       "unit_code": "G8-02",
       "stem": "如圖，某計算機中有 √、1/x、x² 三個按鍵（√：正平方根、1/x：倒數、x²：平方）。若螢幕顯示的數為 100 時，小劉第一下按 √，第二下按 1/x，第三下按 x²，之後以 √、1/x、x² 的順序輪流按，則當他按了第 100 下後螢幕顯示的數是多少？",
       "clues": [
@@ -187,116 +188,143 @@
       "common_trap": "以為三個鍵就 3 次一循環（100 ≡ 1 mod 3 → 誤選 10），忘了按完 x² 後是變成 0.01 而非 100。"
     },
     {
-      "id": "D093-07",
-      "question_type": "fill",
-      "origin_type": "variant",
-      "origin_label": "填空變體・同類方根化簡",
-      "pass_rate": null,
-      "section": "sprint",
-      "section_label": "變體填空・最簡根式加減",
-      "unit_code": "G8-02",
-      "stem": "將 √75 − √27 + √12 化簡為最簡根式 a√3 的形式，則 a 之值為何？",
+      "id": "D93-07",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "105年會考 Q8",
+      "pass_rate": 0.64,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G8-08",
+      "stem": "有一平行四邊形 ABCD 與一正方形 CEFG，其中 E 點在 AD 上。若 ∠ECD = 35°，∠AEF = 15°，則 ∠B 的度數為何？",
       "clues": [
-        "將 75、27、12 都拆成「完全平方數 × 3」",
-        "75 = 25×3，27 = 9×3，12 = 4×3"
+        "正方形四個內角都是 90°，故 ∠CEF = 90°",
+        "AD 是直線，平角 180° 可求出 ∠DEC"
       ],
-      "accepted_answers": [
-        "4"
+      "options": [
+        "50",
+        "55",
+        "70",
+        "75"
       ],
-      "answer_hint": "請輸入整數",
+      "answer_index": 2,
       "solution_steps": [
-        "化為最簡根式：√75 = 5√3，√27 = 3√3，√12 = 2√3",
-        "合併同類方根：5√3 − 3√3 + 2√3 = (5 − 3 + 2)√3 = 4√3",
-        "故 a = 4"
+        "由平角 180° 得 ∠DEC = 180° − ∠AEF − ∠CEF = 180° − 15° − 90° = 75°",
+        "在 △CDE 中 ∠D = 180° − 75° − 35° = 70°",
+        "平行四邊形對角相等，故 ∠B = ∠D = 70°"
       ],
-      "tactic_fast": "係數計算：5 − 3 + 2 = 4。",
-      "verify_check": "√75≈8.66, √27≈5.20, √12≈3.46 → 8.66−5.20+3.46 = 6.92 ≈ 4×1.732。",
-      "common_trap": "誤把根號內直接加減寫成 √(75 − 27 + 12) = √60。"
+      "tactic_fast": "平角秒算 ∠DEC = 75°，三角形內角和秒得 ∠D = 70° = ∠B。",
+      "verify_check": "15° + 90° + 75° = 180°；75° + 35° + 70° = 180°。",
+      "common_trap": "忘記平行四邊形對角相等，誤選鄰角 110° 或直覺選 35°+15°=50°。"
     },
     {
-      "id": "D093-08",
-      "question_type": "fill",
-      "origin_type": "variant",
-      "origin_label": "填空變體・根式除法化簡",
-      "pass_rate": null,
-      "section": "sprint",
-      "section_label": "變體填空・根式除算",
-      "unit_code": "G8-02",
-      "stem": "計算 (√18 + √8) ÷ √2 之值為何？",
+      "id": "D93-08",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "105年會考 Q12",
+      "pass_rate": 0.46,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G8-09",
+      "stem": "△ABC 中，D、E 兩點分別在 AC、BC 上，DE 為 BC 的中垂線，BD 為 ∠ADE 的角平分線。若 ∠A = 58°，則 ∠ABD 的度數為何？",
       "clues": [
-        "可先把 √18 與 √8 化簡成幾倍的 √2",
-        "或者直接分別除以 √2"
+        "中垂線性質：BD = CD，故 ∠DBC = ∠C",
+        "外角定理：∠ADE = ∠A + ∠ABD 或 ∠ADB = ∠DBC + ∠C = 2∠C"
       ],
-      "accepted_answers": [
-        "5"
+      "options": [
+        "58",
+        "59",
+        "61",
+        "62"
       ],
-      "answer_hint": "請輸入整數",
+      "answer_index": 3,
       "solution_steps": [
-        "方法一：√18 = 3√2，√8 = 2√2 → (3√2 + 2√2) ÷ √2 = 5√2 ÷ √2 = 5",
-        "方法二：√(18/2) + √(8/2) = √9 + √4 = 3 + 2 = 5"
+        "因 DE 為 BC 中垂線，∠BDE = ∠CDE 且 ∠BED = 90°",
+        "又 BD 平分 ∠ADE，故 ∠ADB = ∠BDE = ∠CDE",
+        "三等分平角 180° 得 ∠ADB = 60°！故 ∠ABD = 180° − 58° − 60° = 62°"
       ],
-      "tactic_fast": "分別除進去更快：√(18/2) + √(8/2) = √9 + √4 = 3 + 2 = 5。",
-      "verify_check": "(3√2 + 2√2) / √2 = 5。",
-      "common_trap": "只除了其中一項，算出 3 + 2√2。"
+      "tactic_fast": "關鍵幾何洞察：∠ADB = ∠BDE = ∠CDE 平分平角 180°，每個都是 60°！",
+      "verify_check": "58° + 60° + 62° = 180°，完全正確。",
+      "common_trap": "沒發現三個角平分平角，誤以為 ∠ABD = ∠A = 58°。"
     },
     {
-      "id": "D093-09",
-      "question_type": "error_spot",
-      "origin_type": "error_spot_adapted",
-      "origin_label": "錯題改編・根號內直接相加迷思",
-      "pass_rate": null,
-      "section": "sprint",
-      "section_label": "糾錯判斷・根式加法",
-      "unit_code": "G8-02",
-      "stem": "小惠計算 √9 + √16 與 √2 + √8 時寫出下列三個步驟，請問她從哪一步開始出錯？",
+      "id": "D93-09",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "107年會考 Q14",
+      "pass_rate": 0.49,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G9-03",
+      "stem": "I 點為 △ABC 的內心，D 點在 BC 上，且 ID ⊥ BC。若 ∠B = 44°，∠C = 56°，則 ∠AID 的度數為何？",
       "clues": [
-        "只有同類方根才能合併係數",
-        "√a + √b 並不等於 √(a + b)"
+        "內心是三內角平分線的交點",
+        "先求 ∠A = 180° − 44° − 56° = 80°"
       ],
-      "shown_steps": [
-        "計算第一式：√9 + √16 = 3 + 4 = 7",
-        "計算第二式：√2 + √8 = √(2 + 8) = √10",
-        "寫下答案：7 與 √10"
+      "options": [
+        "174",
+        "176",
+        "178",
+        "180"
       ],
-      "wrong_step_index": 1,
-      "fix_explanation": "第 2 步開始出錯：根式相加不能把根號裡面的數字直接相加！應先把 √8 化簡為 2√2，再合併得 √2 + 2√2 = 3√2。",
+      "answer_index": 0,
       "solution_steps": [
-        "第 1 步 √9 + √16 = 3 + 4 = 7 正確",
-        "第 2 步誤用 √a + √b = √(a+b)",
-        "正解為 √2 + 2√2 = 3√2（約 4.24，不等於 √10 ≈ 3.16）"
+        "∠A = 180° − 44° − 56° = 80°，故 ∠IAC = 40°，∠ICA = 28°",
+        "在 △ICD 中 ∠ICD = 28°，∠IDC = 90°，故 ∠CID = 62°",
+        "∠AIC = 180° − 40° − 28° = 112°，所以 ∠AID = ∠AIC + ∠CID = 112° + 62° = 174°"
       ],
-      "tactic_fast": "用第 1 式自己反證自己：√9 + √16 = 7 ≠ √25 = 5！所以根號不能直接相加。",
-      "verify_check": "√2 + 2√2 = 3√2 = √18 ≠ √10。",
-      "common_trap": "把根式乘法性質 √a × √b = √(ab) 錯套用到加法上。"
+      "tactic_fast": "公式驗證：∠BIC = 90° + ∠A/2 = 130°；∠BID = 90° − 22° = 68°，∠CID = 62°，可互檢。",
+      "verify_check": "112° + 62° = 174°；從左側算：∠AIB=118°, ∠BID=68°, 360°−(118°+68°)=174°。",
+      "common_trap": "內心誤當外心，角度算錯成 180° 或 176°。"
     },
     {
-      "id": "D093-10",
-      "question_type": "error_spot",
-      "origin_type": "error_spot_adapted",
-      "origin_label": "錯題改編・負數平方開根號陷阱",
+      "id": "D93-10",
+      "question_type": "non_choice",
+      "origin_type": "official",
+      "origin_label": "104年會考 非選 Q2",
       "pass_rate": null,
-      "section": "sprint",
-      "section_label": "糾錯判斷・√(a²) 與 |a|",
-      "unit_code": "G8-02",
-      "stem": "阿國化簡 √((−7)²) + √((−3)²) 時寫出下列三個步驟，請問他從哪一步開始出錯？",
+      "section": "official_non_choice",
+      "section_label": "官方非選（第 10 題）",
+      "unit_code": "G8-08",
+      "stem": "四邊形 ABCD 中，AC 為 ∠BAD 的角平分線，AB = AD，E、F 兩點分別在 AB、AD 上，且 AE = DF。請完整說明為何四邊形 AECF 的面積為四邊形 ABCD 的一半。",
       "clues": [
-        "√(a²) = |a|，根號開出來一定是非負數",
-        "(−7)² = 49，49 的正平方根是多少？"
+        "先證 △ABC ≅ △ADC (SAS)，故兩者面積各佔四邊形 ABCD 的一半",
+        "再證 △AEF? 不！比同高三角形 △ACE 與 △ACF 的底邊和"
       ],
-      "shown_steps": [
-        "因為平方與根號互消，所以 √((−7)²) = −7",
-        "同理 √((−3)²) = −3",
-        "相加得：−7 + (−3) = −10"
+      "svg_markup": "<svg viewBox=\"0 0 260 180\" role=\"img\" aria-label=\"四邊形 ABCD，AC 平分 ∠BAD，AB=AD，E 在 AB 上、F 在 AD 上\"><rect x=\"0\" y=\"0\" width=\"260\" height=\"180\" rx=\"10\" fill=\"var(--bg-elevated)\"/><polygon points=\"40,90 140,26 225,90 140,154\" fill=\"none\" stroke=\"var(--svg-stroke)\" stroke-width=\"2\"/><line x1=\"40\" y1=\"90\" x2=\"225\" y2=\"90\" stroke=\"var(--svg-stroke)\" stroke-width=\"1.4\" stroke-dasharray=\"4 3\"/><polygon points=\"40,90 80,64 225,90 100,128\" fill=\"var(--accent-primary)\" fill-opacity=\"0.18\" stroke=\"var(--accent-primary)\" stroke-width=\"1.5\"/><text x=\"24\" y=\"95\" font-size=\"12\" fill=\"var(--text-primary)\">A</text><text x=\"136\" y=\"18\" font-size=\"12\" fill=\"var(--text-primary)\">B</text><text x=\"232\" y=\"95\" font-size=\"12\" fill=\"var(--text-primary)\">C</text><text x=\"136\" y=\"170\" font-size=\"12\" fill=\"var(--text-primary)\">D</text><text x=\"72\" y=\"56\" font-size=\"11\" fill=\"var(--accent-primary)\">E</text><text x=\"90\" y=\"142\" font-size=\"11\" fill=\"var(--accent-primary)\">F</text></svg>",
+      "sub_prompts": [
+        "證明 △ABC ≅ △ADC，推得它們的面積均為四邊形 ABCD 的一半。",
+        "利用 AE = DF，得出 AE + AF = DF + AF = AD = AB。",
+        "利用等高（角平分線上點 C 到兩邊 AB、AD 距離相等）將 △ACE 與 △ACF 合併，說明面積和等於 △ABC。"
       ],
-      "wrong_step_index": 0,
-      "fix_explanation": "第 1 步就出錯：√((−7)²) = √49 = 7（也就是 |−7| = 7），正平方根不可為負數！同理 √((−3)²) = 3，總和應為 7 + 3 = 10。",
+      "rubric": [
+        {
+          "score": 3,
+          "desc": "完整證明 △ABC ≅ △ADC（SAS），並正確利用角平分線到兩邊等距與 AE+AF=AD，推得四邊形 AECF 面積 = (1/2) 四邊形 ABCD。"
+        },
+        {
+          "score": 2,
+          "desc": "有證出 △ABC ≅ △ADC 且知道角平分線等距，但合併面積步驟說明不夠清楚。"
+        },
+        {
+          "score": 1,
+          "desc": "僅證出 △ABC ≅ △ADC 或僅提出角平分線性質。"
+        },
+        {
+          "score": 0,
+          "desc": "空白或策略完全錯誤。"
+        }
+      ],
       "solution_steps": [
-        "第 1 步錯誤：√(a²) = |a|，不可直接把負數照抄出來",
-        "正確值：√49 + √9 = 7 + 3 = 10"
+        "因 AC 平分 ∠BAD，故 ∠BAC = ∠DAC；又 AB = AD、AC = AC，故 △ABC ≅ △ADC (SAS)。",
+        "因此 △ABC 面積 = △ADC 面積 = (1/2) × 四邊形 ABCD 面積。",
+        "由角平分線性質，C 點到直線 AB 與 AD 的距離相等（設為 h）。",
+        "四邊形 AECF 面積 = △ACE + △ACF = (1/2)·AE·h + (1/2)·AF·h = (1/2)(AE + AF)h。",
+        "又 AE = DF，故 AE + AF = DF + AF = AD = AB，所以 (1/2)(AE + AF)h = (1/2)·AB·h = △ABC 面積 = (1/2) × 四邊形 ABCD 面積。"
       ],
-      "tactic_fast": "記住口訣：「先平方再根號，出來必加絕對值」，沒有例外！",
-      "verify_check": "√49 + √9 = 7 + 3 = 10。",
-      "common_trap": "看到平方跟根號就直接畫掉，漏掉外面的正數限制。"
+      "tactic_fast": "角平分線上的點到兩邊等距 h，把兩三角形併成「(AE+AF)·h/2」秒證！",
+      "verify_check": "也可把 △ACE 視作 △ABC 剪去 △BCE，將 △BCE 貼到對應位置等積變換核驗。",
+      "common_trap": "只寫 △ABC ≅ △ADC 就停了，漏掉用角平分線等距把 AE 與 AF 相加。"
     }
   ]
 }

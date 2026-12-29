@@ -2,77 +2,18 @@
   "schema_version": "2.0",
   "day_id": "D-94",
   "phase": "A",
-  "title": "D-94 階段 A 第 7 天：乘法公式、多項式與直角坐標",
-  "source": "103–106 年國中教育會考數學科官方試題（臺師大心測中心）選編＋結構變體／錯題改編",
+  "spec_version": "v1.3.1",
+  "title": "D-94 階段 A 第 7 天：100% 官方真題（9 單選＋1 非選）",
+  "source": "臺師大心測中心 103–107 年國中教育會考數學科官方試題（零變體・零改編）",
   "questions": [
     {
-      "id": "D094-01",
-      "question_type": "mcq",
-      "origin_type": "official",
-      "origin_label": "106年會考 Q3",
-      "pass_rate": 0.8,
-      "section": "warmup",
-      "section_label": "官方真題・單項式乘多項式",
-      "unit_code": "G8-01",
-      "stem": "計算 6x · (3 − 2x) 的結果，與下列哪一個式子相同？",
-      "clues": [
-        "使用分配律：6x 分別乘以 3 與 −2x",
-        "x · x = x²"
-      ],
-      "options": [
-        "−12x² + 18x",
-        "−12x² + 3",
-        "16x",
-        "6x"
-      ],
-      "answer_index": 0,
-      "solution_steps": [
-        "分配律展開：6x × 3 − 6x × 2x",
-        "= 18x − 12x²",
-        "依降冪排列為 −12x² + 18x"
-      ],
-      "tactic_fast": "6x 乘進括號兩項，常數項會變成 18x，x² 項為 −12x²，秒選 A。",
-      "verify_check": "代 x = 1：原式 6(3 − 2) = 6；選項 A = −12 + 18 = 6，相等。",
-      "common_trap": "分配律忘記乘第一項的 6x 或把 18x − 12x² 誤以為是同類項相減。"
-    },
-    {
-      "id": "D094-02",
-      "question_type": "mcq",
-      "origin_type": "official",
-      "origin_label": "105年會考 Q3",
-      "pass_rate": 0.7,
-      "section": "warmup",
-      "section_label": "官方真題・多項式四則",
-      "unit_code": "G8-01",
-      "stem": "計算 (2x + 1)(x − 1) − (x² + x − 2) 的結果，與下列哪一個式子相同？",
-      "clues": [
-        "先展開 (2x + 1)(x − 1)",
-        "減去後面整個括號時，裡面的每一項都要變號"
-      ],
-      "options": [
-        "x² − 2x + 1",
-        "x² − 2x − 3",
-        "x² + x − 3",
-        "x² − 3"
-      ],
-      "answer_index": 0,
-      "solution_steps": [
-        "展開前式：(2x + 1)(x − 1) = 2x² − 2x + x − 1 = 2x² − x − 1",
-        "去掉後括號並變號：− x² − x + 2",
-        "合併同類項：(2 − 1)x² + (−1 − 1)x + (−1 + 2) = x² − 2x + 1"
-      ],
-      "tactic_fast": "先看常數項：(1)(−1) − (−2) = −1 + 2 = +1，四個選項中只有 A 常數項是 +1！",
-      "verify_check": "代 x = 2：原式 (5)(1) − (4+2−2) = 5 − 4 = 1；選項 A = 4 − 4 + 1 = 1。",
-      "common_trap": "忘記把 −(−2) 變號成 +2，算成 −1 − 2 = −3 而誤選 B。"
-    },
-    {
-      "id": "D094-03",
+      "id": "D94-01",
       "question_type": "mcq",
       "origin_type": "official",
       "origin_label": "104年會考 Q16",
       "pass_rate": 0.55,
-      "section": "weak",
-      "section_label": "官方真題・平方差比較",
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
       "unit_code": "G8-01",
       "stem": "判斷下列各式的值，何者最大？",
       "clues": [
@@ -97,13 +38,13 @@
       "common_trap": "把 16 × 17² 硬乘出來，既耗時又容易計算錯誤。"
     },
     {
-      "id": "D094-04",
+      "id": "D94-02",
       "question_type": "mcq",
       "origin_type": "official",
       "origin_label": "103年會考 Q15",
       "pass_rate": 0.4,
-      "section": "weak",
-      "section_label": "官方真題・多項式除法餘式",
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
       "unit_code": "G8-01",
       "stem": "計算多項式 10x³ + 7x² + 15x − 5 除以 5x² 後，得餘式為何？",
       "clues": [
@@ -127,13 +68,13 @@
       "common_trap": "誤以為 15x − 5 也能除以 5 而寫成 3x − 1（選項 C），或寫成分式形式（選項 A）。"
     },
     {
-      "id": "D094-05",
+      "id": "D94-03",
       "question_type": "visual_mcq",
       "origin_type": "official",
       "origin_label": "104年會考 Q2",
       "pass_rate": 0.84,
-      "section": "weak",
-      "section_label": "官方真題・直角坐標直線",
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
       "unit_code": "G7-05",
       "stem": "已知直線 L 的方程式為 x = 3，直線 M 的方程式為 y = −2，判斷下列何者為直線 L、直線 M 畫在坐標平面上的圖形？",
       "clues": [
@@ -158,13 +99,13 @@
       "common_trap": "把 x = 3 與 y = 3 搞混（選成水平的 L），或把 y = −2 畫到 x 軸上方（選成圖 A）。"
     },
     {
-      "id": "D094-06",
+      "id": "D94-04",
       "question_type": "visual_mcq",
       "origin_type": "official",
       "origin_label": "106年會考 Q13",
       "pass_rate": 0.64,
-      "section": "weak",
-      "section_label": "官方真題・坐標旋轉",
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
       "unit_code": "G7-05",
       "stem": "已知坐標平面上有一長方形 ABCD，其坐標分別為 A(0, 0)、B(2, 0)、C(2, 1)、D(0, 1)。今固定 B 點並將此長方形依順時針方向旋轉，如圖所示。若旋轉後 C 點的坐標為 (3, 0)，則旋轉後 D 點的坐標為何？",
       "clues": [
@@ -189,116 +130,203 @@
       "common_trap": "把寬 1 與長 2 搞反，選成 (2, 3) 或 (3, 3)。"
     },
     {
-      "id": "D094-07",
-      "question_type": "fill",
-      "origin_type": "variant",
-      "origin_label": "填空變體・對標 104年會考 Q16",
-      "pass_rate": null,
-      "section": "sprint",
-      "section_label": "變體填空・平方差公式",
-      "unit_code": "G8-01",
-      "stem": "利用乘法公式計算 103² − 97² 之值為何？",
+      "id": "D94-05",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "104年會考 Q15",
+      "pass_rate": 0.42,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G9-03",
+      "stem": "坐標平面上有 A(0, a)、B(−9, 0)、C(10, 0) 三點，其中 a > 0。若 ∠BAC = 95°，則 △ABC 的外心在第幾象限？",
       "clues": [
-        "套用平方差公式 a² − b² = (a + b)(a − b)",
-        "103 + 97 = 200"
+        "∠BAC = 95° > 90°，所以 △ABC 是鈍角三角形，外心落在三角形外部",
+        "外心也是 BC 中垂線與其他邊中垂線的交點"
       ],
-      "accepted_answers": [
-        "1200"
+      "options": [
+        "一",
+        "二",
+        "三",
+        "四"
       ],
-      "answer_hint": "請輸入整數",
+      "answer_index": 3,
       "solution_steps": [
-        "套用平方差公式：103² − 97² = (103 + 97)(103 − 97)",
-        "= 200 × 6 = 1200"
+        "BC 在 x 軸上，B(−9, 0)、C(10, 0)，故 BC 中點為 (0.5, 0)",
+        "BC 的中垂線為垂直線 x = 0.5（在 y 軸右側）",
+        "因 ∠BAC = 95° 為鈍角，外心必落在 △ABC 外部且在對邊 BC 的另一側（y < 0），故在 x > 0, y < 0 的第四象限"
       ],
-      "tactic_fast": "兩數和 200 × 兩數差 6 = 1200，心算秒殺。",
-      "verify_check": "103² = 10609，97² = 9409，10609 − 9409 = 1200。",
-      "common_trap": "誤以為 (103 − 97)² = 36。"
+      "tactic_fast": "鈍角對邊的中點 x=0.5 > 0，外心必跑到 x 軸下方，直接鎖定第四象限！",
+      "verify_check": "x = (−9+10)/2 = 0.5 > 0，且鈍角外心在 BC 下方 y < 0，座標 (+, −) 在第四象限。",
+      "common_trap": "誤以為外心一定在三角形內部，或算錯中點為 (−0.5, 0) 而選第三象限。"
     },
     {
-      "id": "D094-08",
-      "question_type": "fill",
-      "origin_type": "variant",
-      "origin_label": "填空變體・和平方公式求值",
-      "pass_rate": null,
-      "section": "sprint",
-      "section_label": "變體填空・乘法公式變形",
-      "unit_code": "G8-01",
-      "stem": "若 a + b = 9，ab = 14，則 a² + b² 之值為何？",
+      "id": "D94-06",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "104年會考 Q20",
+      "pass_rate": 0.4,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G8-09",
+      "stem": "△ABC、△ADE 中，C、D 兩點分別在 AE、AB 上，BC 與 DE 相交於 F 點。若 BD = CD = CE，∠ADC + ∠ACD = 114°，則 ∠DFC 的度數為何？",
       "clues": [
-        "利用和平方公式：(a + b)² = a² + 2ab + b²",
-        "移項得 a² + b² = (a + b)² − 2ab"
+        "BD = CD 與 CD = CE 代表有兩個等腰三角形",
+        "利用外角定理把底角表示出來"
       ],
-      "accepted_answers": [
-        "53"
+      "options": [
+        "114",
+        "123",
+        "132",
+        "147"
       ],
-      "answer_hint": "請輸入整數",
+      "answer_index": 1,
       "solution_steps": [
-        "由 (a + b)² = a² + 2ab + b²，得 a² + b² = (a + b)² − 2ab",
-        "代入 a + b = 9、ab = 14：9² − 2(14) = 81 − 28 = 53"
+        "在 △ACD 中，∠A = 180° − (∠ADC + ∠ACD) = 180° − 114° = 66°",
+        "因 BD = CD，∠DBC = ∠DCB；因 CD = CE，∠CDE = ∠CED",
+        "∠ADC = 2∠DBC 且 ∠ACD = 2∠CDE（由外角定理），故 ∠DBC + ∠CDE = 114°/2 = 57°；在四邊形 ADFC 中 ∠DFC = 180° − 57° = 123°"
       ],
-      "tactic_fast": "a + b = 9 且 ab = 14，可直接猜出 2 與 7！2² + 7² = 4 + 49 = 53。",
-      "verify_check": "81 − 28 = 53，與 2² + 7² = 53 完全一致。",
-      "common_trap": "忘記減去 2ab 只減了一個 ab（算出 67），或直接答成 9² = 81。"
+      "tactic_fast": "一半關係秒殺：∠DFC = 180° − (114° ÷ 2) = 123°！",
+      "verify_check": "設 ∠B=30°, ∠E=27°（和 57°）：∠ADC=60°, ∠ACD=54°（和 114°），∠DFC=123°。",
+      "common_trap": "直接用 180° − 114° = 66° 或漏除以 2。"
     },
     {
-      "id": "D094-09",
-      "question_type": "error_spot",
-      "origin_type": "error_spot_adapted",
-      "origin_label": "錯題改編・差平方公式漏掉中間項",
-      "pass_rate": null,
-      "section": "sprint",
-      "section_label": "糾錯判斷・差平方公式",
-      "unit_code": "G8-01",
-      "stem": "小敏利用乘法公式展開 (3x − 2)² 時寫出下列三個步驟，請問她從哪一步開始出錯？",
+      "id": "D94-07",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "104年會考 Q21",
+      "pass_rate": 0.41,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G9-02",
+      "stem": "坐標平面上，二次函數 y = −x² + 6x − 9 的圖形的頂點為 A，且此函數圖形與 y 軸交於 B 點。若在此函數圖形上取一點 C，在 x 軸上取一點 D，使得四邊形 ABCD 為平行四邊形，則 D 點坐標為何？",
       "clues": [
-        "(a − b)² = a² − 2ab + b²",
-        "不可直接把平方分配給括號內的每一項"
+        "先配方：y = −(x − 3)²，頂點 A(3, 0)",
+        "y 軸交點 B(0, −9)，C 與 B 的 y 坐標必須相同（因為 AB∥CD 或 BC∥AD）"
       ],
-      "shown_steps": [
-        "套用差平方公式：(3x)² − 2²",
-        "計算平方項：9x² − 4",
-        "寫下結果：9x² − 4"
+      "options": [
+        "(6, 0)",
+        "(9, 0)",
+        "(−6, 0)",
+        "(−9, 0)"
       ],
-      "wrong_step_index": 0,
-      "fix_explanation": "第 1 步就出錯：(3x − 2)² 必須依差平方公式展開為 (3x)² − 2(3x)(2) + 2² = 9x² − 12x + 4，不可漏掉 −2ab 且最後一項應為 +4。",
+      "answer_index": 1,
       "solution_steps": [
-        "第 1 步錯誤地寫成 (a − b)² = a² − b²",
-        "正確套用差平方公式：(3x)² − 2(3x)(2) + 2²",
-        "正解為 9x² − 12x + 4"
+        "配方得 y = −(x − 3)²，頂點 A(3, 0) 在 x 軸上；令 x = 0 得 y 軸交點 B(0, −9)",
+        "因為 A、D 都在 x 軸上，所以 AD 在 x 軸上，對邊 BC 必平行 x 軸",
+        "由對稱軸 x = 3 得 B(0, −9) 的對稱點 C(6, −9)；BC 長為 6，由頂點順序 ABCD 知 D 點坐標為 (3 + 6, 0) = (9, 0)"
       ],
-      "tactic_fast": "代 x = 1 檢查：(3−2)² = 1，但 9(1)−4 = 5 ≠ 1，一眼識破！",
-      "verify_check": "x = 1 時 9(1) − 12(1) + 4 = 1，吻合。",
-      "common_trap": "把 (a − b)² 與平方差 (a + b)(a − b) 搞混。"
+      "tactic_fast": "頂點 A(3,0)、B(0,−9) 的對稱點 C(6,−9)，BC 向量為 (+6,0)，故 D = A + (6,0) = (9,0)！",
+      "verify_check": "檢查平行四邊形 ABCD：A(3,0)、B(0,−9)、C(6,−9)、D(9,0)，向量 AB=(−3,−9) 與 DC=(−3,−9) 平行且等長。",
+      "common_trap": "誤把 C 點的 x 坐標 6 直接當作 D 點坐標而選出 (A) (6, 0)。"
     },
     {
-      "id": "D094-10",
-      "question_type": "error_spot",
-      "origin_type": "error_spot_adapted",
-      "origin_label": "錯題改編・多項式減法常數項變號",
-      "pass_rate": null,
-      "section": "sprint",
-      "section_label": "糾錯判斷・多項式減法",
-      "unit_code": "G8-01",
-      "stem": "阿達化簡多項式 (5x² − 3x + 2) − (2x² − 4x + 7) 時寫出下列三個步驟，請問他從哪一步開始出錯？",
+      "id": "D94-08",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "105年會考 Q21",
+      "pass_rate": 0.47,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G9-02",
+      "stem": "坐標平面上，某二次函數圖形的頂點為 (2, −1)，此函數圖形與 x 軸相交於 P、Q 兩點，且 PQ = 6。若此函數圖形通過 (1, a)、(3, b)、(−1, c)、(−3, d) 四點，則 a、b、c、d 之值何者為正？",
       "clues": [
-        "減去後面整個括號時，括號內三項的符號都要反轉",
-        "檢查常數項 +7 變號後是什麼"
+        "頂點在 (2, −1) 且與 x 軸有兩交點，故開口向上",
+        "PQ = 6，對稱軸 x = 2，所以兩根為 2 ± 3 = −1 與 5"
       ],
-      "shown_steps": [
-        "去括號：5x² − 3x + 2 − 2x² + 4x + 7",
-        "同類項合併：(5 − 2)x² + (−3 + 4)x + (2 + 7)",
-        "寫下答案：3x² + x + 9"
+      "options": [
+        "a",
+        "b",
+        "c",
+        "d"
       ],
-      "wrong_step_index": 0,
-      "fix_explanation": "第 1 步就出錯：−(2x² − 4x + 7) 去括號後，+7 也要變號成 −7，不是 +7！正確合併應為 3x² + x − 5。",
+      "answer_index": 3,
       "solution_steps": [
-        "第 1 步漏變最後一項符號：−(+7) = −7",
-        "正確去括號：5x² − 3x + 2 − 2x² + 4x − 7",
-        "正解為 3x² + x − 5"
+        "開口向上的拋物線，在兩根 −1 與 5 之間 y < 0，在兩根之外 y > 0",
+        "檢查四點的 x 坐標：1、3 都在 (−1, 5) 之間 → 負；−1 恰好是根 → 0",
+        "−3 < −1 在兩根之外 → d > 0"
       ],
-      "tactic_fast": "括號前面有負號，用紅筆從負號畫三條線連到括號裡的三個數提醒自己變號三次。",
-      "verify_check": "常數項 2 − 7 = −5。",
-      "common_trap": "變了前兩項的符號，到了最後一項就忘記變。"
+      "tactic_fast": "只要畫出開口向上、根為 −1 與 5 的草圖，直接看誰在兩根外面！",
+      "verify_check": "方程式 y = (1/9)(x−2)² − 1：x=−3 時 y = 25/9 − 1 = 16/9 > 0。",
+      "common_trap": "把 (−1, c) 當成正值，忘記 c = 0 不是正數。"
+    },
+    {
+      "id": "D94-09",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "107年會考 Q21",
+      "pass_rate": 0.38,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G9-02",
+      "stem": "已知坐標平面上有一直線 L，其方程式為 y + 2 = 0，且 L 與二次函數 y = 3x² + a 的圖形相交於 A、B 兩點；與二次函數 y = −2x² + b 的圖形相交於 C、D 兩點，其中 a、b 為整數。若 AB = 2，CD = 4，則 a + b 之值為何？",
+      "clues": [
+        "兩個二次函數都以 y 軸為對稱軸（x = 0）",
+        "AB = 2 代表交點為 x = ±1；CD = 4 代表交點為 x = ±2"
+      ],
+      "options": [
+        "1",
+        "9",
+        "16",
+        "24"
+      ],
+      "answer_index": 0,
+      "solution_steps": [
+        "直線 L 為 y = −2",
+        "A、B 兩點坐標為 (±1, −2)，代入 y = 3x² + a 得 −2 = 3(1) + a ⇒ a = −5",
+        "C、D 兩點坐標為 (±2, −2)，代入 y = −2x² + b 得 −2 = −2(4) + b ⇒ b = 6；故 a + b = −5 + 6 = 1"
+      ],
+      "tactic_fast": "對稱軸都在 y 軸，距離 2、4 直接砍半得 x=1 與 x=2 代入即解。",
+      "verify_check": "y=3x²−5 在 y=−2 時 x=±1（距 2）；y=−2x²+6 在 y=−2 時 x=±2（距 4）。",
+      "common_trap": "忘記對稱軸平分線段，直接把 x=2 和 x=4 代進去。"
+    },
+    {
+      "id": "D94-10",
+      "question_type": "non_choice",
+      "origin_type": "official",
+      "origin_label": "105年會考 非選 Q2",
+      "pass_rate": null,
+      "section": "official_non_choice",
+      "section_label": "官方非選（第 10 題）",
+      "unit_code": "G9-02",
+      "stem": "正方形 ABCD 是一張邊長為 12 公分的皮革。皮雕師傅想在此皮革兩相鄰的角落分別切下 △PDQ 與 △PCR 後得到一個五邊形 PQABR，其中 PD = 2DQ，PC = RC，且 P、Q、R 三點分別在 CD、AD、BC 上。(1) 當 DQ 長度為 x 公分時，請你以 x 表示此時 △PDQ 的面積。(2) 承(1)，當 x 的值為多少時，五邊形 PQABR 的面積最大？請完整說明理由並求出答案。",
+      "clues": [
+        "正方形總面積為 12 × 12 = 144",
+        "五邊形面積 = 正方形面積 − △PDQ − △PCR"
+      ],
+      "svg_markup": "<svg viewBox=\"0 0 220 200\" role=\"img\" aria-label=\"正方形 ABCD 切下左上角 △PDQ 與右上角 △PCR\"><rect x=\"30\" y=\"20\" width=\"160\" height=\"160\" fill=\"none\" stroke=\"var(--svg-stroke)\" stroke-width=\"2\"/><polygon points=\"30,20 130,20 30,80\" fill=\"var(--accent-primary)\" fill-opacity=\"0.18\" stroke=\"var(--accent-primary)\" stroke-width=\"1.5\"/><polygon points=\"190,20 130,20 190,80\" fill=\"var(--accent-primary)\" fill-opacity=\"0.18\" stroke=\"var(--accent-primary)\" stroke-width=\"1.5\"/><text x=\"14\" y=\"24\" font-size=\"12\" fill=\"var(--text-primary)\">D</text><text x=\"196\" y=\"24\" font-size=\"12\" fill=\"var(--text-primary)\">C</text><text x=\"14\" y=\"186\" font-size=\"12\" fill=\"var(--text-primary)\">A</text><text x=\"196\" y=\"186\" font-size=\"12\" fill=\"var(--text-primary)\">B</text><text x=\"125\" y=\"14\" font-size=\"12\" fill=\"var(--text-primary)\">P</text><text x=\"14\" y=\"84\" font-size=\"12\" fill=\"var(--text-primary)\">Q</text><text x=\"196\" y=\"84\" font-size=\"12\" fill=\"var(--text-primary)\">R</text></svg>",
+      "sub_prompts": [
+        "以 x 表示 PD = 2x，再求直角 △PDQ 的面積。",
+        "以 x 表示 PC = RC = 12 − 2x，寫出 △PCR 的面積。",
+        "列出五邊形 PQABR 面積的二次函數並配方，找出最大值與對應的 x。"
+      ],
+      "rubric": [
+        {
+          "score": 3,
+          "desc": "正確算出 (1) x²，(2) 列出二次函數 −3x²+24x+72 並配方得 −3(x−4)²+120，指出 x = 4 時有最大面積 120 平方公分。"
+        },
+        {
+          "score": 2,
+          "desc": "正確列出五邊形面積二次函數，但配方時常數項或對稱軸出現小幅計算失誤。"
+        },
+        {
+          "score": 1,
+          "desc": "僅正確算出 (1) △PDQ 面積為 x²，未完成 (2)。"
+        },
+        {
+          "score": 0,
+          "desc": "空白或策略完全錯誤。"
+        }
+      ],
+      "solution_steps": [
+        "(1) 因為 DQ = x，PD = 2DQ = 2x，且 ∠D = 90°，所以 △PDQ 面積 = (1/2) × x × 2x = x²（平方公分）。",
+        "(2) PC = CD − PD = 12 − 2x，且 RC = PC = 12 − 2x，故 △PCR 面積 = (1/2)(12 − 2x)² = 2x² − 24x + 72。",
+        "五邊形面積 y = 144 − x² − (2x² − 24x + 72) = −3x² + 24x + 72。",
+        "配方：y = −3(x² − 8x + 16) + 72 + 48 = −3(x − 4)² + 120。",
+        "當 x = 4（滿足 0 < x < 6）時，五邊形 PQABR 有最大面積 120 平方公分。"
+      ],
+      "tactic_fast": "列出「總面積 − 兩角落面積」，配方 −3(x−4)²+120 一秒讀出 x = 4！",
+      "verify_check": "驗算 x = 4：DQ=4, PD=8, △PDQ=16；PC=RC=4, △PCR=8；五邊形 = 144−16−8 = 120。",
+      "common_trap": "減去 △PCR 時忘記變號，或寫出 x = 4 卻忘了檢查合理範圍 0 < x < 6。"
     }
   ]
 }
