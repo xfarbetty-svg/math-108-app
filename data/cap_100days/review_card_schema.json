@@ -1,0 +1,142 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CAP 100D 30-Minute Chapter Review Card",
+  "description": "單章 30 分鐘複習卡正式 JSON Schema（v1.0）。對齊 SPEC_JUNIOR_100D_v1.3.1，基礎例題一律使用獨立仿真／基礎題，避免與前 30 分鐘官方會考真題撞題。",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "unit_code",
+    "grade",
+    "title",
+    "cap_priority",
+    "moe_codes",
+    "exam_stats_104_112",
+    "scope_boundaries",
+    "core_concepts",
+    "common_traps",
+    "worked_examples",
+    "study_flow_30m",
+    "external_keywords"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "unit_code": { "type": "string", "pattern": "^G[789]-0[1-9]$" },
+    "grade": { "type": "integer", "enum": [7, 8, 9] },
+    "title": { "type": "string", "minLength": 2 },
+    "cap_priority": {
+      "type": "string",
+      "enum": ["high_core", "basic_must", "literacy_must", "advanced"]
+    },
+    "moe_codes": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "pattern": "^[NASGFD]-[789]-\\d{1,2}$" }
+    },
+    "exam_stats_104_112": {
+      "type": "object",
+      "required": ["frequency_summary", "common_angles", "sample_official_refs", "note"],
+      "properties": {
+        "frequency_summary": { "type": "string" },
+        "common_angles": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "sample_official_refs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["year_q", "topic"],
+            "properties": {
+              "year_q": { "type": "string" },
+              "topic": { "type": "string" },
+              "pass_rate": { "type": ["number", "null"], "minimum": 0, "maximum": 1 }
+            }
+          }
+        },
+        "note": { "type": "string" }
+      }
+    },
+    "scope_boundaries": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["moe_code", "not_tested"],
+        "properties": {
+          "moe_code": { "type": "string" },
+          "not_tested": { "type": "string" }
+        }
+      }
+    },
+    "core_concepts": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": ["title", "rule"],
+        "properties": {
+          "title": { "type": "string" },
+          "rule": { "type": "string" },
+          "mini_example": { "type": "string" }
+        }
+      }
+    },
+    "common_traps": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["title", "wrong", "right"],
+        "properties": {
+          "title": { "type": "string" },
+          "wrong": { "type": "string" },
+          "right": { "type": "string" }
+        }
+      }
+    },
+    "worked_examples": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["id", "origin_type", "stem", "answer", "steps", "quick_check"],
+        "properties": {
+          "id": { "type": "string" },
+          "origin_type": { "type": "string", "const": "independent_basic" },
+          "stem": { "type": "string" },
+          "options": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": { "type": "string" }
+          },
+          "answer": { "type": "string" },
+          "steps": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "quick_check": { "type": "string" }
+        }
+      }
+    },
+    "study_flow_30m": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["range", "task", "self_check"],
+        "properties": {
+          "range": { "type": "string" },
+          "task": { "type": "string" },
+          "self_check": { "type": "string" }
+        }
+      }
+    },
+    "external_keywords": {
+      "type": "object",
+      "required": ["junyi", "adl_nodes"],
+      "properties": {
+        "junyi": { "type": "array", "items": { "type": "string" } },
+        "adl_nodes": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

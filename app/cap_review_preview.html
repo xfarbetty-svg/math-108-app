@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>單章 30 分鐘複習卡 · 手機版預覽</title>
+<link rel="stylesheet" href="styles/theme-tokens.css">
+<script>
+  (function () {
+    var t = "light";
+    try { t = localStorage.getItem("math108_theme") || "light"; } catch (e) {}
+    document.documentElement.dataset.theme = (t === "dark") ? "dark" : "light";
+  })();
+</script>
+<style>
+  :root {
+    --bg: var(--bg-main, #faf6f0);
+    --card: var(--bg-card, #ffffff);
+    --elev: var(--bg-elevated, #f3ede4);
+    --ink: var(--text-primary, #1f2937);
+    --soft: var(--text-secondary, #6b7280);
+    --accent: var(--accent-primary, #e07a5f);
+    --line: var(--border-color, #e5e0d8);
+    --ok: #16a34a;
+    --bad: #dc2626;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { max-width: 100vw; overflow-x: hidden; background: var(--bg); color: var(--ink); }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    padding-bottom: 84px;
+    line-height: 1.5;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    background: var(--card); border-bottom: 1px solid var(--line);
+    padding: 10px 14px; display: flex; align-items: center; gap: 8px;
+  }
+  .topbar h1 { font-size: 15px; font-weight: 800; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pill-btn {
+    border: 1.5px solid var(--line); background: var(--elev); color: var(--ink);
+    border-radius: 999px; padding: 5px 10px; font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 12px 14px 0; }
+
+  /* 單元切換 */
+  .unit-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px; }
+  .unit-chip {
+    flex: 0 0 auto; padding: 7px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+    border: 1.5px solid var(--line); background: var(--card); color: var(--soft); cursor: pointer;
+  }
+  .unit-chip.active { background: var(--accent); border-color: transparent; color: #fff; }
+
+  /* 三步驟分頁（降低單屏字量） */
+  .step-tabs {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px;
+  }
+  .step-tab {
+    padding: 9px 6px; border-radius: 12px; border: 1.5px solid var(--line);
+    background: var(--card); color: var(--soft); font-size: 12.5px; font-weight: 800;
+    text-align: center; cursor: pointer;
+  }
+  .step-tab.active { background: var(--ink); color: var(--card); border-color: transparent; }
+
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 14px; margin-bottom: 10px;
+  }
+  .meta-line { font-size: 11.5px; color: var(--soft); margin-bottom: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    background: var(--elev); border: 1px solid var(--line); color: var(--ink);
+    padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 11px;
+  }
+  .sec-title { font-size: 13.5px; font-weight: 800; margin-bottom: 8px; color: var(--accent); }
+
+  /* 重點小卡（一句話重點＋可展開例子） */
+  .concept-item { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; background: var(--bg); }
+  .concept-head { font-size: 14px; font-weight: 800; margin-bottom: 3px; }
+  .concept-rule { font-size: 13px; color: var(--ink); }
+  .concept-ex { font-size: 12px; color: var(--soft); margin-top: 5px; padding-top: 5px; border-top: 1px dashed var(--line); }
+
+  /* 陷阱紅綠對比 */
+  .trap-box { border: 1px solid var(--line); border-radius: 12px; padding: 11px 12px; margin-bottom: 10px; background: var(--bg); }
+  .trap-title { font-size: 13.5px; font-weight: 800; margin-bottom: 6px; }
+  .cmp-row { font-size: 12.5px; padding: 6px 8px; border-radius: 8px; margin-top: 5px; }
+  .cmp-bad { background: rgba(220, 38, 38, 0.08); border-left: 3px solid var(--bad); }
+  .cmp-ok { background: rgba(22, 163, 74, 0.08); border-left: 3px solid var(--ok); }
+
+  /* 折疊邊界 */
+  details.boundary {
+    border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--card);
+  }
+  details.boundary summary { font-size: 13px; font-weight: 800; cursor: pointer; }
+  details.boundary ul { margin: 8px 0 0 16px; font-size: 12.5px; color: var(--soft); }
+  details.boundary li { margin-bottom: 5px; }
+
+  /* 例題互動 */
+  .q-stem { font-size: 14.5px; font-weight: 800; margin-bottom: 10px; }
+  .opt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .opt-btn {
+    padding: 10px 8px; border-radius: 10px; border: 1.5px solid var(--line);
+    background: var(--bg); color: var(--ink); font-size: 13.5px; font-weight: 700;
+    text-align: center; cursor: pointer;
+  }
+  .opt-btn.right { border-color: var(--ok); background: rgba(22, 163, 74, 0.14); color: var(--ok); }
+  .opt-btn.wrong { border-color: var(--bad); background: rgba(220, 38, 38, 0.12); color: var(--bad); }
+  .sol-box {
+    margin-top: 10px; padding: 10px; border-radius: 10px;
+    background: var(--elev); font-size: 12.5px;
+  }
+  .sol-box ol { margin: 4px 0 6px 18px; }
+  .sol-box .chk { font-weight: 700; color: var(--accent); }
+
+  /* 底部固定導航 */
+  .foot-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 20;
+    background: var(--card); border-top: 1px solid var(--line);
+    padding: 10px 14px; display: flex; justify-content: center; gap: 10px;
+  }
+  .foot-inner { width: 100%; max-width: 480px; display: flex; gap: 8px; }
+  .nav-btn {
+    flex: 1; padding: 11px; border-radius: 12px; font-size: 13.5px; font-weight: 800;
+    border: 1.5px solid var(--line); background: var(--elev); color: var(--ink); cursor: pointer;
+  }
+  .nav-btn.primary { background: var(--accent); border-color: transparent; color: #fff; }
+  .err { padding: 16px; color: var(--bad); font-size: 13px; text-align: center; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <h1 id="pageTitle">30 分鐘複習卡 · 預覽</h1>
+  <button class="pill-btn" id="themeBtn" type="button" aria-label="切換深淺色">🌙</button>
+</header>
+
+<main class="wrap">
+  <div class="unit-row" id="unitRow">
+    <button class="unit-chip active" data-unit="G7-01" type="button">G7-01 負數與整數</button>
+    <button class="unit-chip" data-unit="G7-02" type="button">G7-02 分數運算</button>
+    <button class="unit-chip" data-unit="G7-03" type="button">G7-03 一元一次</button>
+  </div>
+
+  <div class="step-tabs" role="tablist">
+    <button class="step-tab active" data-step="0" type="button">① 重點 (5分)</button>
+    <button class="step-tab" data-step="1" type="button">② 陷阱/邊界</button>
+    <button class="step-tab" data-step="2" type="button">③ 練 3 題 (15分)</button>
+  </div>
+
+  <div id="content"><div class="card">載入中…</div></div>
+</main>
+
+<div class="foot-nav">
+  <div class="foot-inner">
+    <button class="nav-btn" id="prevBtn" type="button">← 上一步</button>
+    <button class="nav-btn primary" id="nextBtn" type="button">下一步 →</button>
+  </div>
+</div>
+
+<script>
+  const state = { unit: "G7-01", step: 0, card: null, answers: {} };
+  const content = document.getElementById("content");
+  const titleEl = document.getElementById("pageTitle");
+
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  async function loadUnit(unit) {
+    state.unit = unit;
+    state.step = 0;
+    state.answers = {};
+    document.querySelectorAll(".unit-chip").forEach(b => b.classList.toggle("active", b.dataset.unit === unit));
+    content.innerHTML = '<div class="card">載入中…</div>';
+    try {
+      const res = await fetch(`../data/cap_100days/review_cards/${unit}.json?v=1`);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      state.card = await res.json();
+      titleEl.textContent = `${state.card.unit_code} ${state.card.title}`;
+      render();
+    } catch (e) {
+      content.innerHTML = `<div class="card err">載入失敗：${esc(e.message)}</div>`;
+    }
+  }
+
+  function render() {
+    if (!state.card) return;
+    document.querySelectorAll(".step-tab").forEach(b => b.classList.toggle("active", Number(b.dataset.step) === state.step));
+    document.getElementById("prevBtn").disabled = state.step === 0;
+    document.getElementById("nextBtn").textContent = state.step === 2 ? "切換下一章 →" : "下一步 →";
+
+    const c = state.card;
+    if (state.step === 0) {
+      const tags = c.moe_codes.map(m => `<span class="tag">${esc(m)}</span>`).join("");
+      const items = c.core_concepts.map((cc, i) => `
+        <div class="concept-item">
+          <div class="concept-head">${i + 1}. ${esc(cc.title)}</div>
+          <div class="concept-rule">${esc(cc.rule)}</div>
+          ${cc.mini_example ? `<div class="concept-ex">例：${esc(cc.mini_example)}</div>` : ""}
+        </div>`).join("");
+      content.innerHTML = `
+        <div class="card">
+          <div class="meta-line">${tags}</div>
+          <div class="sec-title">前 5 分鐘 · 只記這 ${c.core_concepts.length} 條</div>
+          ${items}
+        </div>`;
+    } else if (state.step === 1) {
+      const traps = c.common_traps.map(t => `
+        <div class="trap-box">
+          <div class="trap-title">⚠ ${esc(t.title)}</div>
+          <div class="cmp-row cmp-bad"><strong>✗ 常見錯：</strong>${esc(t.wrong)}</div>
+          <div class="cmp-row cmp-ok"><strong>✓ 正確：</strong>${esc(t.right)}</div>
+        </div>`).join("");
+      const bounds = c.scope_boundaries.map(b => `<li><strong>${esc(b.moe_code)}：</strong>${esc(b.not_tested)}</li>`).join("");
+      content.innerHTML = `
+        <div class="card">
+          <div class="sec-title">最容易丟分的 2 個陷阱</div>
+          ${traps}
+        </div>
+        <details class="boundary">
+          <summary>會考不考什麼？（點開看課綱邊界）</summary>
+          <ul>${bounds}</ul>
+        </details>
+        <div class="card" style="margin-top:10px;">
+          <div class="sec-title">104–112 會考出題頻率</div>
+          <div style="font-size:13px;">${esc(c.exam_stats_104_112.frequency_summary)}</div>
+        </div>`;
+    } else {
+      const qs = c.worked_examples.map((ex, idx) => {
+        const picked = state.answers[ex.id];
+        const done = picked !== undefined;
+        const opts = ex.options.map(opt => {
+          let cls = "opt-btn";
+          if (done) {
+            if (opt === ex.answer) cls += " right";
+            else if (opt === picked) cls += " wrong";
+          }
+          return `<button class="${cls}" data-ex="${esc(ex.id)}" data-opt="${esc(opt)}" type="button">${esc(opt)}</button>`;
+        }).join("");
+        const sol = done ? `
+          <div class="sol-box">
+            <div><strong>正解：${esc(ex.answer)}</strong> ${picked === ex.answer ? "✅ 答對" : "❌ 再看一次步驟"}</div>
+            <ol>${ex.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>
+            <div class="chk">快篩：${esc(ex.quick_check)}</div>
+          </div>` : "";
+        return `
+          <div class="card">
+            <div class="sec-title">例題 ${idx + 1} / ${c.worked_examples.length}</div>
+            <div class="q-stem">${esc(ex.stem)}</div>
+            <div class="opt-grid">${opts}</div>
+            ${sol}
+          </div>`;
+      }).join("");
+      content.innerHTML = qs;
+      content.querySelectorAll(".opt-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.answers[btn.dataset.ex] = btn.dataset.opt;
+          render();
+        });
+      });
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  document.querySelectorAll(".unit-chip").forEach(b => b.addEventListener("click", () => loadUnit(b.dataset.unit)));
+  document.querySelectorAll(".step-tab").forEach(b => b.addEventListener("click", () => { state.step = Number(b.dataset.step); render(); }));
+  document.getElementById("prevBtn").addEventListener("click", () => { if (state.step > 0) { state.step--; render(); } });
+  document.getElementById("nextBtn").addEventListener("click", () => {
+    if (state.step < 2) { state.step++; render(); }
+    else {
+      const order = ["G7-01", "G7-02", "G7-03"];
+      const next = order[(order.indexOf(state.unit) + 1) % order.length];
+      loadUnit(next);
+    }
+  });
+  const themeBtn = document.getElementById("themeBtn");
+  function syncThemeIcon() { themeBtn.textContent = document.documentElement.dataset.theme === "dark" ? "☀️" : "🌙"; }
+  syncThemeIcon();
+  themeBtn.addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem("math108_theme", next); } catch (e) {}
+    syncThemeIcon();
+  });
+
+  loadUnit("G7-01");
+</script>
+</body>
+</html>

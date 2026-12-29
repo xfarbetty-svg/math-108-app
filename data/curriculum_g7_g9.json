@@ -1,7 +1,9 @@
 {
-  "schema_version": "1.0",
-  "title": "108課綱國中數學七至九年級預留課綱骨架",
-  "status": "placeholder",
+  "schema_version": "1.1",
+  "title": "108課綱國中數學七至九年級正式學習內容對照表（23 大章）",
+  "status": "mapped_108",
+  "source": "國家教育研究院《十二年國民基本教育課程綱要—數學領域（第四學習階段）》與《數學領域課程手冊》",
+  "updated_at": "2026-12-29",
   "grades": [
     {
       "grade": 7,
@@ -10,93 +12,66 @@
         {
           "code": "G7-01",
           "title": "負數與整數的運算",
-          "topics": [
-            "正負數",
-            "數線",
-            "絕對值",
-            "指數與科學記號"
-          ],
+          "topics": ["正負數", "數線", "絕對值", "指數與科學記號"],
+          "moe_codes": ["N-7-3", "N-7-4", "N-7-5", "N-7-6", "N-7-7", "N-7-8"],
           "cap_priority": "high_core",
-          "status": "placeholder"
+          "status": "mapped_108"
         },
         {
           "code": "G7-02",
           "title": "分數的運算",
-          "topics": [
-            "因數與倍數",
-            "質因數分解",
-            "HCF/LCM",
-            "分數四則"
-          ],
+          "topics": ["因數與倍數", "質因數分解", "HCF/LCM", "分數四則"],
+          "moe_codes": ["N-7-1", "N-7-2", "N-7-3", "N-7-4"],
           "cap_priority": "high_core",
-          "status": "placeholder"
+          "status": "mapped_108"
         },
         {
           "code": "G7-03",
           "title": "一元一次方程式",
-          "topics": [
-            "符號代表數",
-            "代數式化簡",
-            "列式與應用"
-          ],
+          "topics": ["符號代表數", "代數式化簡", "列式與應用"],
+          "moe_codes": ["A-7-1", "A-7-2", "A-7-3"],
           "cap_priority": "high_core",
-          "status": "placeholder"
+          "status": "mapped_108"
         },
         {
           "code": "G7-04",
           "title": "二元一次聯立方程式",
-          "topics": [
-            "代入消去法",
-            "加減消去法",
-            "應用問題"
-          ],
+          "topics": ["代入消去法", "加減消去法", "應用問題"],
+          "moe_codes": ["A-7-4", "A-7-5", "A-7-6"],
           "cap_priority": "high_core",
-          "status": "placeholder"
+          "status": "mapped_108"
         },
         {
           "code": "G7-05",
           "title": "直角坐標平面",
-          "topics": [
-            "象限",
-            "點與座標對應",
-            "圖形繪製"
-          ],
+          "topics": ["象限", "點與座標對應", "圖形繪製"],
+          "moe_codes": ["G-7-1", "A-7-6"],
           "cap_priority": "basic_must",
-          "status": "placeholder"
+          "status": "mapped_108"
         },
         {
           "code": "G7-06",
           "title": "比與比例",
-          "topics": [
-            "比與比值",
-            "比例式",
-            "正比與反比"
-          ],
+          "topics": ["比與比值", "比例式", "正比與反比", "連比（N-9-1 跨年級併複習）"],
+          "moe_codes": ["N-7-9", "N-9-1"],
           "cap_priority": "high_core",
-          "status": "placeholder"
+          "status": "mapped_108"
         },
         {
           "code": "G7-07",
           "title": "一元一次不等式",
-          "topics": [
-            "性質",
-            "解的圖示",
-            "列式與應用"
-          ],
+          "topics": ["性質", "解的圖示", "列式與應用"],
+          "moe_codes": ["A-7-7", "A-7-8"],
           "cap_priority": "basic_must",
-          "status": "placeholder"
+          "status": "mapped_108"
         },
         {
           "code": "G7-08",
           "title": "統計圖表與資料分析",
-          "topics": [
-            "長條圖",
-            "折線圖",
-            "圓餅圖",
-            "次數分配圖"
-          ],
+          "topics": ["長條圖", "折線圖", "圓餅圖", "次數分配圖", "平均數/中位數/眾數"],
+          "moe_codes": ["D-7-1", "D-7-2", "D-8-1"],
           "cap_priority": "literacy_must",
-          "status": "placeholder"
+          "status": "mapped_108"
         }
       ]
     },
@@ -107,106 +82,74 @@
         {
           "code": "G8-01",
           "title": "乘法公式與多項式",
-          "topics": [
-            "和平方",
-            "差平方",
-            "平方差",
-            "多項式四則"
-          ],
+          "topics": ["和平方", "差平方", "平方差", "多項式四則"],
+          "moe_codes": ["A-8-1", "A-8-2", "A-8-3"],
           "cap_priority": "basic_must",
-          "status": "placeholder"
+          "status": "mapped_108"
         },
         {
           "code": "G8-02",
           "title": "平方根與根式運算",
-          "topics": [
-            "平方根意義",
-            "化簡",
-            "近似值",
-            "畢氏數"
-          ],
+          "topics": ["平方根意義", "化簡", "近似值", "畢氏數"],
+          "moe_codes": ["N-8-1", "N-8-2", "S-8-6"],
           "cap_priority": "basic_must",
-          "status": "placeholder"
+          "status": "mapped_108"
         },
         {
           "code": "G8-03",
           "title": "因式分解",
-          "topics": [
-            "提公因式",
-            "乘法公式",
-            "十字交乘"
-          ],
+          "topics": ["提公因式", "乘法公式", "十字交乘"],
+          "moe_codes": ["A-8-4", "A-8-5"],
           "cap_priority": "basic_must",
-          "status": "placeholder"
+          "status": "mapped_108"
         },
         {
           "code": "G8-04",
           "title": "一元二次方程式",
-          "topics": [
-            "因式分解",
-            "配方法",
-            "公式解",
-            "應用"
-          ],
+          "topics": ["因式分解", "配方法", "公式解", "應用"],
+          "moe_codes": ["A-8-6", "A-8-7"],
           "cap_priority": "basic_must",
-          "status": "placeholder"
+          "status": "mapped_108"
         },
         {
           "code": "G8-05",
           "title": "數列與級數",
-          "topics": [
-            "等差數列",
-            "等差級數",
-            "等比概念"
-          ],
+          "topics": ["等差數列", "等差級數", "等比概念"],
+          "moe_codes": ["N-8-3", "N-8-4", "N-8-5", "N-8-6"],
           "cap_priority": "basic_must",
-          "status": "placeholder"
+          "status": "mapped_108"
         },
         {
           "code": "G8-06",
           "title": "一次函數與直線圖形",
-          "topics": [
-            "一次函數",
-            "常數函數",
-            "圖形判讀"
-          ],
+          "topics": ["一次函數", "常數函數", "圖形判讀"],
+          "moe_codes": ["F-8-1", "F-8-2"],
           "cap_priority": "basic_must",
-          "status": "placeholder"
+          "status": "mapped_108"
         },
         {
           "code": "G8-07",
           "title": "三角形的基本性質",
-          "topics": [
-            "內外角",
-            "全等 SSS/SAS/ASA/AAS/RHS",
-            "等腰"
-          ],
+          "topics": ["內外角", "全等 SSS/SAS/ASA/AAS/RHS", "等腰"],
+          "moe_codes": ["S-8-1", "S-8-2", "S-8-4", "S-8-5", "S-8-7", "S-8-8"],
           "cap_priority": "high_core",
-          "status": "placeholder"
+          "status": "mapped_108"
         },
         {
           "code": "G8-08",
           "title": "平行與四邊形",
-          "topics": [
-            "平行線",
-            "平行四邊形",
-            "特殊四邊形",
-            "梯形"
-          ],
+          "topics": ["平行線", "平行四邊形", "特殊四邊形", "梯形"],
+          "moe_codes": ["S-8-3", "S-8-9", "S-8-10", "S-8-11"],
           "cap_priority": "high_core",
-          "status": "placeholder"
+          "status": "mapped_108"
         },
         {
           "code": "G8-09",
           "title": "尺規作圖",
-          "topics": [
-            "中垂線",
-            "角平分線",
-            "垂直線",
-            "特定角"
-          ],
+          "topics": ["中垂線", "角平分線", "垂直線", "特定角", "線對稱（S-7 基礎併複習）"],
+          "moe_codes": ["S-8-12", "S-7-3", "S-7-4", "S-7-5"],
           "cap_priority": "basic_must",
-          "status": "placeholder"
+          "status": "mapped_108"
         }
       ]
     },
@@ -217,69 +160,50 @@
         {
           "code": "G9-01",
           "title": "相似形與畢氏定理應用",
-          "topics": [
-            "比例線段",
-            "AA/SAS/SSS",
-            "測高"
-          ],
+          "topics": ["比例線段", "AA/SAS/SSS", "測高"],
+          "moe_codes": ["S-9-1", "S-9-2", "S-9-3", "S-9-4", "S-8-6"],
           "cap_priority": "advanced",
-          "status": "placeholder"
+          "status": "mapped_108"
         },
         {
           "code": "G9-02",
           "title": "圓的性質",
-          "topics": [
-            "圓心角",
-            "圓周角",
-            "弦心距",
-            "切線"
-          ],
+          "topics": ["圓心角", "圓周角", "弦心距", "切線"],
+          "moe_codes": ["S-9-5", "S-9-6", "S-9-7"],
           "cap_priority": "advanced",
-          "status": "placeholder"
+          "status": "mapped_108"
         },
         {
           "code": "G9-03",
           "title": "三角形的三心",
-          "topics": [
-            "外心",
-            "內心",
-            "重心"
-          ],
+          "topics": ["外心", "內心", "重心", "幾何推理證明"],
+          "moe_codes": ["S-9-8", "S-9-9", "S-9-10", "S-9-11"],
           "cap_priority": "advanced",
-          "status": "placeholder"
+          "status": "mapped_108"
         },
         {
           "code": "G9-04",
           "title": "二次函數",
-          "topics": [
-            "拋物線頂點",
-            "最大值與最小值應用"
-          ],
+          "topics": ["拋物線頂點", "最大值與最小值應用"],
+          "moe_codes": ["F-9-1", "F-9-2"],
           "cap_priority": "advanced",
-          "status": "placeholder"
+          "status": "mapped_108"
         },
         {
           "code": "G9-05",
           "title": "統計進階與機率",
-          "topics": [
-            "百分位數",
-            "盒狀圖",
-            "古典機率"
-          ],
+          "topics": ["百分位數", "盒狀圖", "古典機率"],
+          "moe_codes": ["D-9-1", "D-9-2", "D-9-3"],
           "cap_priority": "literacy_must",
-          "status": "placeholder"
+          "status": "mapped_108"
         },
         {
           "code": "G9-06",
           "title": "立體圖形",
-          "topics": [
-            "柱體",
-            "錐體",
-            "球體",
-            "三視圖"
-          ],
+          "topics": ["柱體", "錐體", "展開圖與表面積", "三視圖（S-7-2）", "空間線面關係"],
+          "moe_codes": ["S-7-1", "S-7-2", "S-9-12", "S-9-13"],
           "cap_priority": "basic_must",
-          "status": "placeholder"
+          "status": "mapped_108"
         }
       ]
     }
