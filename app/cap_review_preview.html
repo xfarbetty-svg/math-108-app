@@ -80,6 +80,57 @@
   .concept-rule { font-size: 13px; color: var(--ink); }
   .concept-ex { font-size: 12px; color: var(--soft); margin-top: 5px; padding-top: 5px; border-top: 1px dashed var(--line); }
 
+  /* 單字卡式滑動複習 */
+  .deck-stats {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    font-size: 12px; font-weight: 800; color: var(--soft); margin-bottom: 8px;
+  }
+  .deck-stat-ok { color: var(--ok); }
+  .deck-stat-bad { color: var(--bad); }
+  .deck-stage {
+    position: relative; min-height: 228px; margin-bottom: 10px;
+    touch-action: pan-y; user-select: none;
+  }
+  .swipe-card {
+    position: relative; min-height: 220px; border-radius: 16px;
+    border: 2px solid var(--line); background: var(--card);
+    padding: 20px 18px; display: flex; flex-direction: column; justify-content: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    cursor: grab; will-change: transform;
+    transition: transform 0.22s ease, opacity 0.22s ease, border-color 0.15s ease;
+  }
+  .swipe-card.dragging { transition: none; cursor: grabbing; }
+  .swipe-card.swipe-left-hint { border-color: var(--bad); }
+  .swipe-card.swipe-right-hint { border-color: var(--ok); }
+  .swipe-stamp {
+    position: absolute; top: 14px; padding: 4px 10px; border-radius: 8px;
+    font-size: 13px; font-weight: 900; border: 2px solid; opacity: 0; pointer-events: none;
+    transition: opacity 0.12s ease;
+  }
+  .swipe-stamp.left { right: 14px; color: var(--bad); border-color: var(--bad); transform: rotate(8deg); background: rgba(220,38,38,0.08); }
+  .swipe-stamp.right { left: 14px; color: var(--ok); border-color: var(--ok); transform: rotate(-8deg); background: rgba(22,163,74,0.08); }
+  .swipe-front-label { font-size: 11px; font-weight: 800; color: var(--accent); margin-bottom: 6px; letter-spacing: 0.4px; }
+  .swipe-title { font-size: 18px; font-weight: 900; line-height: 1.4; color: var(--ink); }
+  .swipe-tap-hint { font-size: 12px; color: var(--soft); margin-top: 14px; }
+  .swipe-back { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
+  .swipe-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .swipe-btn {
+    padding: 11px 10px; border-radius: 12px; font-size: 13.5px; font-weight: 800; cursor: pointer;
+    border: 2px solid var(--line); background: var(--card);
+  }
+  .swipe-btn.bad { border-color: var(--bad); color: var(--bad); background: rgba(220,38,38,0.06); }
+  .swipe-btn.ok { border-color: var(--ok); background: var(--ok); color: #fff; }
+  .deck-done {
+    text-align: center; padding: 26px 16px; border: 2px dashed var(--ok); border-radius: 16px;
+    background: rgba(22,163,74,0.06); margin-bottom: 10px;
+  }
+  .deck-done h3 { font-size: 16px; font-weight: 900; color: var(--ok); margin-bottom: 6px; }
+  .deck-done p { font-size: 12.5px; color: var(--soft); margin-bottom: 12px; }
+  .deck-reset {
+    border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
+    border-radius: 999px; padding: 7px 14px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+  }
+
   /* 陷阱紅綠對比 */
   .trap-box { border: 1px solid var(--line); border-radius: 12px; padding: 11px 12px; margin-bottom: 10px; background: var(--bg); }
   .trap-title { font-size: 13.5px; font-weight: 800; margin-bottom: 6px; }
@@ -152,12 +203,35 @@
 </div>
 
 <script>
-  const state = { unit: "G7-01", step: 0, card: null, answers: {} };
+  const state = { unit: "G7-01", step: 0, card: null, answers: {}, queue: [], flipped: false };
+  const SWIPE_KEY = "math108_review_swipe_v1";
   const content = document.getElementById("content");
   const titleEl = document.getElementById("pageTitle");
 
   function esc(s) {
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function loadSwipeMap() {
+    try {
+      const raw = localStorage.getItem(SWIPE_KEY);
+      const obj = raw ? JSON.parse(raw) : {};
+      return (obj && typeof obj === "object") ? obj : {};
+    } catch (e) { return {}; }
+  }
+  function saveSwipeMap(map) {
+    try { localStorage.setItem(SWIPE_KEY, JSON.stringify(map)); } catch (e) {}
+  }
+  function getUnitSwipe(unit, total) {
+    const all = loadSwipeMap();
+    const cur = all[unit];
+    if (cur && Array.isArray(cur.mastered) && Array.isArray(cur.review)) return cur;
+    return { mastered: [], review: Array.from({ length: total }, (_, i) => i) };
+  }
+  function setUnitSwipe(unit, data) {
+    const all = loadSwipeMap();
+    all[unit] = data;
+    saveSwipeMap(all);
   }
 
   const params = new URLSearchParams(location.search);
@@ -178,6 +252,9 @@
       const res = await fetch(`../data/cap_100days/review_cards/${unit}.json?v=1`);
       if (!res.ok) throw new Error("HTTP " + res.status);
       state.card = await res.json();
+      const sw = getUnitSwipe(unit, state.card.core_concepts.length);
+      state.queue = sw.review.filter(i => i >= 0 && i < state.card.core_concepts.length && !sw.mastered.includes(i));
+      state.flipped = false;
       titleEl.textContent = `${state.card.unit_code} ${state.card.title}`;
       render();
     } catch (e) {
@@ -194,18 +271,140 @@
     const c = state.card;
     if (state.step === 0) {
       const tags = c.moe_codes.map(m => `<span class="tag">${esc(m)}</span>`).join("");
-      const items = c.core_concepts.map((cc, i) => `
+      const total = c.core_concepts.length;
+      const masteredCount = total - state.queue.length;
+      const allItems = c.core_concepts.map((cc, i) => `
         <div class="concept-item">
           <div class="concept-head">${i + 1}. ${esc(cc.title)}</div>
           <div class="concept-rule">${esc(cc.rule)}</div>
           ${cc.mini_example ? `<div class="concept-ex">例：${esc(cc.mini_example)}</div>` : ""}
         </div>`).join("");
+
+      const markCard = (learned) => {
+        if (!state.queue.length) return;
+        const idx = state.queue.shift();
+        const sw = getUnitSwipe(state.unit, total);
+        if (learned) {
+          if (!sw.mastered.includes(idx)) sw.mastered.push(idx);
+          sw.review = state.queue.slice();
+        } else {
+          state.queue.push(idx);
+          sw.review = state.queue.slice();
+          sw.mastered = sw.mastered.filter(x => x !== idx);
+        }
+        setUnitSwipe(state.unit, sw);
+        state.flipped = false;
+        render();
+      };
+
+      let deckHtml = "";
+      if (!state.queue.length) {
+        deckHtml = `
+          <div class="deck-done">
+            <h3>🎉 全部已學會（${total}/${total}）</h3>
+            <p>本章核心重點已全部右滑標記為已學會，可以進入下一步或重新複習。</p>
+            <button class="deck-reset" id="btnDeckReset" type="button">↺ 重新複習這 ${total} 張</button>
+          </div>`;
+      } else {
+        const curIdx = state.queue[0];
+        const cc = c.core_concepts[curIdx];
+        deckHtml = `
+          <div class="deck-stage">
+            <div class="swipe-card" id="swipeCard" role="button" tabindex="0" aria-label="核心重點滑動卡">
+              <div class="swipe-stamp left" id="stampLeft">還不會</div>
+              <div class="swipe-stamp right" id="stampRight">已學會</div>
+              <div class="swipe-front-label">重點 ${curIdx + 1} / ${total} · 點擊翻看說明</div>
+              <div class="swipe-title">${esc(cc.title)}</div>
+              ${state.flipped
+                ? `<div class="swipe-back">
+                     <div class="concept-rule">${esc(cc.rule)}</div>
+                     ${cc.mini_example ? `<div class="concept-ex">例：${esc(cc.mini_example)}</div>` : ""}
+                   </div>`
+                : `<div class="swipe-tap-hint">👆 點一下看規則與例子 ｜ ← 左滑還不會 · 右滑已學會 →</div>`}
+            </div>
+          </div>
+          <div class="swipe-actions">
+            <button class="swipe-btn bad" id="btnSwipeBad" type="button">← 還不會</button>
+            <button class="swipe-btn ok" id="btnSwipeOk" type="button">已學會 →</button>
+          </div>`;
+      }
+
       content.innerHTML = `
         <div class="card">
           <div class="meta-line">${tags}</div>
-          <div class="sec-title">前 5 分鐘 · 只記這 ${c.core_concepts.length} 條</div>
-          ${items}
+          <div class="deck-stats">
+            <span class="deck-stat-ok">✓ 已學會 ${masteredCount} / ${total}</span>
+            <span class="deck-stat-bad">待複習 ${state.queue.length}</span>
+          </div>
+          ${deckHtml}
+          <details class="boundary">
+            <summary>展開全部 ${total} 條重點總覽</summary>
+            <div style="margin-top:8px;">${allItems}</div>
+          </details>
         </div>`;
+
+      const resetBtn = document.getElementById("btnDeckReset");
+      if (resetBtn) {
+        resetBtn.addEventListener("click", () => {
+          state.queue = Array.from({ length: total }, (_, i) => i);
+          state.flipped = false;
+          setUnitSwipe(state.unit, { mastered: [], review: state.queue.slice() });
+          render();
+        });
+      }
+      const badBtn = document.getElementById("btnSwipeBad");
+      const okBtn = document.getElementById("btnSwipeOk");
+      const swipeCard = document.getElementById("swipeCard");
+      const animateOut = (learned) => {
+        if (!swipeCard) { markCard(learned); return; }
+        swipeCard.classList.remove("dragging");
+        swipeCard.style.transform = `translateX(${learned ? 120 : -120}%) rotate(${learned ? 14 : -14}deg)`;
+        swipeCard.style.opacity = "0";
+        window.setTimeout(() => markCard(learned), 190);
+      };
+      if (badBtn) badBtn.addEventListener("click", () => animateOut(false));
+      if (okBtn) okBtn.addEventListener("click", () => animateOut(true));
+      if (swipeCard) {
+        let startX = 0, startY = 0, dx = 0, dy = 0, dragging = false, moved = false;
+        const stampL = document.getElementById("stampLeft");
+        const stampR = document.getElementById("stampRight");
+        const THRESHOLD = 70;
+        swipeCard.addEventListener("pointerdown", (e) => {
+          dragging = true; moved = false;
+          startX = e.clientX; startY = e.clientY; dx = 0; dy = 0;
+          swipeCard.classList.add("dragging");
+          swipeCard.setPointerCapture(e.pointerId);
+        });
+        swipeCard.addEventListener("pointermove", (e) => {
+          if (!dragging) return;
+          dx = e.clientX - startX;
+          dy = e.clientY - startY;
+          if (Math.abs(dx) > 8 || Math.abs(dy) > 8) moved = true;
+          if (Math.abs(dx) > Math.abs(dy)) {
+            swipeCard.style.transform = `translateX(${dx}px) rotate(${dx * 0.04}deg)`;
+            const ratio = Math.min(1, Math.abs(dx) / THRESHOLD);
+            stampR.style.opacity = dx > 0 ? String(ratio) : "0";
+            stampL.style.opacity = dx < 0 ? String(ratio) : "0";
+            swipeCard.classList.toggle("swipe-right-hint", dx > 25);
+            swipeCard.classList.toggle("swipe-left-hint", dx < -25);
+          }
+        });
+        const finishDrag = () => {
+          if (!dragging) return;
+          dragging = false;
+          swipeCard.classList.remove("dragging", "swipe-right-hint", "swipe-left-hint");
+          if (dx > THRESHOLD) { animateOut(true); }
+          else if (dx < -THRESHOLD) { animateOut(false); }
+          else {
+            swipeCard.style.transform = "";
+            stampL.style.opacity = "0";
+            stampR.style.opacity = "0";
+            if (!moved) { state.flipped = !state.flipped; render(); }
+          }
+        };
+        swipeCard.addEventListener("pointerup", finishDrag);
+        swipeCard.addEventListener("pointercancel", finishDrag);
+      }
     } else if (state.step === 1) {
       const traps = c.common_traps.map(t => `
         <div class="trap-box">
