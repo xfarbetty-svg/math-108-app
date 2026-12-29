@@ -130,6 +130,10 @@
     border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
     border-radius: 999px; padding: 7px 14px; font-size: 12.5px; font-weight: 800; cursor: pointer;
   }
+  /* 課本式右上角次方 */
+  sup.math-sup {
+    font-size: 0.72em; line-height: 0; vertical-align: super; font-weight: 800;
+  }
 
   /* 陷阱紅綠對比 */
   .trap-box { border: 1px solid var(--line); border-radius: 12px; padding: 11px 12px; margin-bottom: 10px; background: var(--bg); }
@@ -211,6 +215,10 @@
   function esc(s) {
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
+  // 把 ^2 / ^n / ^(a+b) 安全轉成課本式右上角 <sup>
+  function fmtMath(s) {
+    return esc(s).replace(/\^\(([^)]+)\)|\^([A-Za-z0-9+\-−]+)/g, (_, g1, g2) => `<sup class="math-sup">${g1 || g2}</sup>`);
+  }
 
   function loadSwipeMap() {
     try {
@@ -275,9 +283,9 @@
       const masteredCount = total - state.queue.length;
       const allItems = c.core_concepts.map((cc, i) => `
         <div class="concept-item">
-          <div class="concept-head">${i + 1}. ${esc(cc.title)}</div>
-          <div class="concept-rule">${esc(cc.rule)}</div>
-          ${cc.mini_example ? `<div class="concept-ex">例：${esc(cc.mini_example)}</div>` : ""}
+          <div class="concept-head">${i + 1}. ${fmtMath(cc.title)}</div>
+          <div class="concept-rule">${fmtMath(cc.rule)}</div>
+          ${cc.mini_example ? `<div class="concept-ex">例：${fmtMath(cc.mini_example)}</div>` : ""}
         </div>`).join("");
 
       const markCard = (learned) => {
@@ -314,11 +322,11 @@
               <div class="swipe-stamp left" id="stampLeft">還不會</div>
               <div class="swipe-stamp right" id="stampRight">已學會</div>
               <div class="swipe-front-label">重點 ${curIdx + 1} / ${total} · 點擊翻看說明</div>
-              <div class="swipe-title">${esc(cc.title)}</div>
+              <div class="swipe-title">${fmtMath(cc.title)}</div>
               ${state.flipped
                 ? `<div class="swipe-back">
-                     <div class="concept-rule">${esc(cc.rule)}</div>
-                     ${cc.mini_example ? `<div class="concept-ex">例：${esc(cc.mini_example)}</div>` : ""}
+                     <div class="concept-rule">${fmtMath(cc.rule)}</div>
+                     ${cc.mini_example ? `<div class="concept-ex">例：${fmtMath(cc.mini_example)}</div>` : ""}
                    </div>`
                 : `<div class="swipe-tap-hint">👆 點一下看規則與例子 ｜ ← 左滑還不會 · 右滑已學會 →</div>`}
             </div>
@@ -408,11 +416,11 @@
     } else if (state.step === 1) {
       const traps = c.common_traps.map(t => `
         <div class="trap-box">
-          <div class="trap-title">⚠ ${esc(t.title)}</div>
-          <div class="cmp-row cmp-bad"><strong>✗ 常見錯：</strong>${esc(t.wrong)}</div>
-          <div class="cmp-row cmp-ok"><strong>✓ 正確：</strong>${esc(t.right)}</div>
+          <div class="trap-title">⚠ ${fmtMath(t.title)}</div>
+          <div class="cmp-row cmp-bad"><strong>✗ 常見錯：</strong>${fmtMath(t.wrong)}</div>
+          <div class="cmp-row cmp-ok"><strong>✓ 正確：</strong>${fmtMath(t.right)}</div>
         </div>`).join("");
-      const bounds = c.scope_boundaries.map(b => `<li><strong>${esc(b.moe_code)}：</strong>${esc(b.not_tested)}</li>`).join("");
+      const bounds = c.scope_boundaries.map(b => `<li><strong>${esc(b.moe_code)}：</strong>${fmtMath(b.not_tested)}</li>`).join("");
       content.innerHTML = `
         <div class="card">
           <div class="sec-title">最容易丟分的 2 個陷阱</div>
@@ -436,18 +444,18 @@
             if (opt === ex.answer) cls += " right";
             else if (opt === picked) cls += " wrong";
           }
-          return `<button class="${cls}" data-ex="${esc(ex.id)}" data-opt="${esc(opt)}" type="button">${esc(opt)}</button>`;
+          return `<button class="${cls}" data-ex="${esc(ex.id)}" data-opt="${esc(opt)}" type="button">${fmtMath(opt)}</button>`;
         }).join("");
         const sol = done ? `
           <div class="sol-box">
-            <div><strong>正解：${esc(ex.answer)}</strong> ${picked === ex.answer ? "✅ 答對" : "❌ 再看一次步驟"}</div>
-            <ol>${ex.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>
-            <div class="chk">快篩：${esc(ex.quick_check)}</div>
+            <div><strong>正解：${fmtMath(ex.answer)}</strong> ${picked === ex.answer ? "✅ 答對" : "❌ 再看一次步驟"}</div>
+            <ol>${ex.steps.map(s => `<li>${fmtMath(s)}</li>`).join("")}</ol>
+            <div class="chk">快篩：${fmtMath(ex.quick_check)}</div>
           </div>` : "";
         return `
           <div class="card">
             <div class="sec-title">例題 ${idx + 1} / ${c.worked_examples.length}</div>
-            <div class="q-stem">${esc(ex.stem)}</div>
+            <div class="q-stem">${fmtMath(ex.stem)}</div>
             <div class="opt-grid">${opts}</div>
             ${sol}
           </div>`;
