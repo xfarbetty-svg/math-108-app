@@ -110,19 +110,31 @@ async function main() {
     for (const q of unit.questions) {
       const url = pathToFileURL(path.join(process.cwd(), 'app', q.component_path)).href;
       await ws.send('Page.navigate', { url });
-      await sleep(350);
-
-      const snap = await ws.send('Runtime.evaluate', {
-        expression: `(() => ({
-          wrapH: Math.round(document.querySelector('.wrap').getBoundingClientRect().height),
+      // 等待頁面與 .wrap 就緒，避免高負載時固定 sleep(350) 競爭失敗
+      let s = null;
+      const navDeadline = Date.now() + 8000;
+      while (Date.now() < navDeadline) {
+        const snap = await ws.send('Runtime.evaluate', {
+          expression: `(() => {
+            const w = document.querySelector('.wrap');
+            if (!w || document.readyState !== 'complete') return null;
+            return {
+          wrapH: Math.round(w.getBoundingClientRect().height),
           overflowX: document.documentElement.scrollWidth > window.innerWidth + 1,
           opts: document.querySelectorAll('.opt-btn').length,
           hasCheck: typeof window.check === 'function',
           hasBtn: !!document.querySelector('.check-btn')
-        }))()`,
-        returnByValue: true
-      });
-      const s = snap.result.value;
+        };
+          })()`,
+          returnByValue: true
+        });
+        if (snap && snap.result && snap.result.value) {
+          s = snap.result.value;
+          break;
+        }
+        await sleep(100);
+      }
+      if (!s) fail(`${q.id} 頁面載入逾時或缺少 .wrap 容器`);
       if (consoleErrors.length) fail(`${q.id} 頁面載入報錯 → ${consoleErrors[0]}`);
       if (!s.hasCheck) fail(`${q.id} 未暴露 window.check()`);
       if (!s.hasBtn) fail(`${q.id} 缺少 .check-btn`);
