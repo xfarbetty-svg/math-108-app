@@ -182,10 +182,24 @@ function handleHash() {
 function goJuniorHome() {
   saveLastSection('cap100');
   activateTab('checklist');
+  if (state.checklist) {
+    state.phaseFilter = 'all';
+    state.chunkFilter = '0';
+    document.querySelectorAll('.phase-btn').forEach((b) => {
+      b.classList.toggle('active', b.dataset.phase === 'all');
+    });
+    renderDays();
+  }
   if (window.location.hash.toLowerCase() !== '#checklist') {
     history.replaceState(null, '', '#checklist');
   }
   window.scrollTo({ top: 0, behavior: 'smooth' });
+  const btn = $('btnJuniorHome');
+  if (btn) {
+    btn.textContent = '✓ 主頁';
+    window.clearTimeout(btn._homeTimer);
+    btn._homeTimer = window.setTimeout(() => { btn.textContent = '🏠 主頁'; }, 900);
+  }
 }
 function initTabs() {
   const titleHome = $('btnTitleHome');
