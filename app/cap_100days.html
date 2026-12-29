@@ -55,23 +55,23 @@ button { cursor: pointer; border: none; background: none; color: inherit; }
   border-bottom: 1px solid var(--line);
 }
 .topbar-inner {
-  max-width: 960px; margin: 0 auto; padding: 10px 16px;
-  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  max-width: 960px; margin: 0 auto; padding: 9px 16px;
+  display: flex; align-items: center; gap: 8px; flex-wrap: nowrap;
 }
 .btn-home {
-  flex: 0 0 auto; padding: 7px 12px; border-radius: 999px;
-  background: var(--card); border: 2px solid var(--line);
-  font-size: 13px; font-weight: 800; color: var(--ink-soft);
+  flex: 0 0 auto; padding: 6px 10px; border-radius: 999px;
+  background: var(--card); border: 1.5px solid var(--line);
+  font-size: 12px; font-weight: 800; color: var(--ink-soft); white-space: nowrap;
 }
-.topbar h1 { flex: 1 1 auto; font-size: 17px; font-weight: 800; white-space: nowrap; }
+.topbar h1 { flex: 1 1 auto; min-width: 0; font-size: 17px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .btn-practice {
-  flex: 0 0 auto; padding: 7px 12px; border-radius: 999px;
+  flex: 0 0 auto; padding: 6px 11px; border-radius: 999px;
   background: var(--coral-deep); border: 2px solid transparent;
-  font-size: 12.5px; font-weight: 800; color: #fff;
+  font-size: 12.5px; font-weight: 800; color: #fff; white-space: nowrap;
 }
 html[data-theme="dark"] .btn-practice { color: #F8FAFC; box-shadow: none; }
 .btn-theme {
-  flex: 0 0 auto; width: 38px; height: 34px; border-radius: 999px;
+  flex: 0 0 auto; width: 34px; height: 34px; border-radius: 999px;
   background: var(--card); border: 1.5px solid var(--line); font-size: 15px;
   display: inline-flex; align-items: center; justify-content: center;
 }
@@ -99,17 +99,62 @@ main { max-width: 960px; margin: 0 auto; padding: 16px 16px 0; }
   background: var(--elevated); border: 1px solid var(--line); color: var(--coral-deep);
 }
 
-/* 60 分鐘計時器 */
-.timer-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
-.timer-display { font-size: 30px; font-weight: 800; letter-spacing: 1px; font-variant-numeric: tabular-nums; }
-.timer-actions { display: flex; gap: 8px; margin-left: auto; }
-.timer-actions button {
-  padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 800;
-  background: var(--card); border: 1.5px solid var(--line); color: var(--ink-soft);
+/* 60 分鐘精簡吸附計時條（可展開） */
+.timer-shell {
+  position: sticky; top: 53px; z-index: 40;
+  margin-bottom: 12px; padding: 8px 12px;
+  border-radius: 14px;
+  background: var(--card); border: 1px solid var(--line);
+  box-shadow: 0 6px 18px var(--shadow-color);
+}
+.timer-bar {
+  display: flex; align-items: center; gap: 8px; flex-wrap: nowrap;
+}
+.timer-meta {
+  display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1 1 auto;
+}
+.timer-icon { font-size: 14px; line-height: 1; flex: 0 0 auto; }
+.timer-display {
+  font-size: 17px; font-weight: 800; letter-spacing: 0.5px;
+  font-variant-numeric: tabular-nums; flex: 0 0 auto;
+}
+.timer-seg-chip {
+  font-size: 11px; font-weight: 800; color: var(--coral-deep);
+  background: var(--elevated); border: 1px solid var(--line);
+  border-radius: 999px; padding: 2px 8px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
+}
+.timer-mini-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+.timer-mini-actions button {
+  padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 800;
+  background: var(--elevated); border: 1.5px solid var(--line); color: var(--ink-soft);
+  white-space: nowrap;
 }
 #btnTimerStart { background: var(--coral-deep); border-color: transparent; color: #fff; }
 html[data-theme="dark"] #btnTimerStart { color: #F8FAFC; box-shadow: none; }
-.seg-bar { display: flex; gap: 4px; margin-top: 12px; }
+.timer-shell.is-running #btnTimerStart { display: none; }
+.timer-shell:not(.is-running) #btnTimerPause { display: none; }
+.btn-timer-expand {
+  width: 30px; height: 28px; padding: 0 !important;
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: transform 0.2s;
+}
+.timer-shell.expanded .btn-timer-expand { transform: rotate(180deg); }
+.timer-drawer {
+  display: none; margin-top: 10px; padding-top: 10px;
+  border-top: 1px dashed var(--line);
+}
+.timer-shell.expanded .timer-drawer { display: block; }
+.timer-drawer-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.timer-drawer-head .sub { flex: 1 1 200px; }
+#btnTimerReset {
+  padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 800;
+  background: var(--elevated); border: 1.5px solid var(--line); color: var(--ink-soft);
+  white-space: nowrap;
+}
+.seg-bar { display: flex; gap: 4px; margin-top: 10px; }
 .seg {
   border-radius: 8px; padding: 6px 4px; text-align: center;
   font-size: 11px; font-weight: 800; background: var(--elevated);
@@ -120,7 +165,7 @@ html[data-theme="dark"] .seg.active { color: #F8FAFC; }
 .seg-10 { flex: 10; } .seg-25 { flex: 25; } .seg-20 { flex: 20; } .seg-5 { flex: 5; }
 
 /* 頁籤 */
-.tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; margin-bottom: 12px; scrollbar-width: none; scroll-margin-top: 72px; }
+.tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; margin-bottom: 12px; scrollbar-width: none; scroll-margin-top: 110px; }
 .tabs::-webkit-scrollbar { display: none; }
 .tab-btn {
   flex: 0 0 auto; padding: 10px 14px; border-radius: 999px;
@@ -355,15 +400,24 @@ textarea.answer-input { resize: vertical; min-height: 78px; }
 .sub-verdict.bad { background: var(--bad-bg); border: 1px solid var(--bad-line); color: var(--bad-fg); }
 
 @media (max-width: 699px) {
-  .topbar-inner { padding: 8px 12px; gap: 8px; }
-  .topbar h1 { font-size: 15px; }
-  main { padding: 12px 10px 0; }
+  .topbar-inner { padding: 8px 10px; gap: 6px; }
+  .topbar h1 { font-size: 15.5px; }
+  .btn-practice { display: none; }
+  main { padding: 10px 10px 0; }
   .card { padding: 12px; }
   .weak-grid { grid-template-columns: 1fr; }
-  .timer-display { font-size: 26px; }
-  .timer-actions { margin-left: 0; width: 100%; }
-  .timer-actions button { flex: 1; }
+  .timer-shell { top: 51px; padding: 7px 10px; margin-bottom: 10px; }
+  .timer-display { font-size: 16px; }
+  .timer-seg-chip { font-size: 10.5px; padding: 2px 7px; }
   .seg { font-size: 9.5px; padding: 5px 1px; }
+  .tabs {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px; overflow-x: visible;
+  }
+  .tab-btn {
+    width: 100%; padding: 8px 6px; font-size: 12px;
+    text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
   .err-grid { margin-left: 0; width: 100%; }
   .chapter-grid { grid-template-columns: 1fr; }
   .q-dots { gap: 3px; }
@@ -375,30 +429,38 @@ textarea.answer-input { resize: vertical; min-height: 78px; }
 <body>
 <header class="topbar">
   <div class="topbar-inner">
-    <a class="btn-home" id="btnBackElementary" href="index.html?stay=elementary">← 回國小</a>
     <h1>🎯 國中100D</h1>
     <button id="btnPracticeJump" class="btn-practice" type="button" title="直接進入 D-100 今日練題">📝 今日練題</button>
+    <a class="btn-home" id="btnBackElementary" href="index.html?stay=elementary" title="切換回國小數學">國小 ↗</a>
     <button id="btnThemeToggle" class="btn-theme" title="切換 Light / Dark 模式" aria-label="切換深色模式">🌙</button>
   </div>
 </header>
 
 <main>
-  <section class="card" aria-label="60 分鐘每日計時器">
-    <h2>⏱️ 今日 60 分鐘</h2>
-    <p class="sub">目標：脫 C 入 B｜每日固定四段配比，不貪多、只求穩定得分。</p>
-    <div class="timer-row">
-      <div class="timer-display" id="timerDisplay">60:00</div>
-      <div class="timer-actions">
-        <button id="btnTimerStart">▶ 開始</button>
-        <button id="btnTimerPause">⏸ 暫停</button>
-        <button id="btnTimerReset">↺ 重置</button>
+  <section class="timer-shell" id="timerShell" aria-label="60 分鐘每日計時器">
+    <div class="timer-bar">
+      <div class="timer-meta">
+        <span class="timer-icon" aria-hidden="true">⏱️</span>
+        <span class="timer-display" id="timerDisplay">60:00</span>
+        <span class="timer-seg-chip" id="timerSegChip">10m 錯題重算</span>
+      </div>
+      <div class="timer-mini-actions">
+        <button id="btnTimerStart" type="button" aria-label="開始計時">▶ 開始</button>
+        <button id="btnTimerPause" type="button" aria-label="暫停計時">⏸ 暫停</button>
+        <button id="btnTimerExpand" class="btn-timer-expand" type="button" aria-expanded="false" aria-controls="timerDrawer" title="展開/收合四段配比與重置" aria-label="展開或收合四段配比">▾</button>
       </div>
     </div>
-    <div class="seg-bar" id="segBar">
-      <div class="seg seg-10" data-seg="0" style="flex:10">10m 錯題重算</div>
-      <div class="seg seg-25" data-seg="1" style="flex:25">25m 章節複習卡</div>
-      <div class="seg seg-20" data-seg="2" style="flex:20">20m 綜合搶分</div>
-      <div class="seg seg-5" data-seg="3" style="flex:5">5m 檢核</div>
+    <div class="timer-drawer" id="timerDrawer">
+      <div class="timer-drawer-head">
+        <p class="sub">目標：脫 C 入 B｜每日固定四段配比，不貪多、只求穩定得分。</p>
+        <button id="btnTimerReset" type="button">↺ 重置</button>
+      </div>
+      <div class="seg-bar" id="segBar">
+        <div class="seg seg-10" data-seg="0" style="flex:10">10m 錯題重算</div>
+        <div class="seg seg-25" data-seg="1" style="flex:25">25m 章節複習卡</div>
+        <div class="seg seg-20" data-seg="2" style="flex:20">20m 綜合搶分</div>
+        <div class="seg seg-5" data-seg="3" style="flex:5">5m 檢核</div>
+      </div>
     </div>
   </section>
 

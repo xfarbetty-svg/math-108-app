@@ -250,15 +250,28 @@ function fmtTime(sec) {
   const s = sec % 60;
   return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
 }
+const TIMER_SEG_LABELS = ['10m 錯題重算', '25m 章節複習卡', '20m 綜合搶分', '5m 檢核'];
 function renderTimer() {
   $('timerDisplay').textContent = fmtTime(state.remaining);
   const elapsed = TOTAL_SECONDS - state.remaining;
   const segIdx = elapsed < 600 ? 0 : (elapsed < 2100 ? 1 : (elapsed < 3300 ? 2 : 3));
+  const chip = $('timerSegChip');
+  if (chip) chip.textContent = TIMER_SEG_LABELS[segIdx] || TIMER_SEG_LABELS[0];
+  const shell = $('timerShell');
+  if (shell) shell.classList.toggle('is-running', Boolean(state.timerId));
   document.querySelectorAll('#segBar .seg').forEach((el) => {
     el.classList.toggle('active', Number(el.dataset.seg) === segIdx);
   });
 }
 function initTimer() {
+  const expandBtn = $('btnTimerExpand');
+  const shell = $('timerShell');
+  if (expandBtn && shell) {
+    expandBtn.addEventListener('click', () => {
+      const open = shell.classList.toggle('expanded');
+      expandBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
   $('btnTimerStart').addEventListener('click', () => {
     if (state.timerId) return;
     if (state.remaining <= 0) state.remaining = TOTAL_SECONDS;
@@ -268,12 +281,14 @@ function initTimer() {
       if (state.remaining === 0) {
         window.clearInterval(state.timerId);
         state.timerId = null;
+        renderTimer();
       }
     }, 1000);
     renderTimer();
   });
   $('btnTimerPause').addEventListener('click', () => {
     if (state.timerId) { window.clearInterval(state.timerId); state.timerId = null; }
+    renderTimer();
   });
   $('btnTimerReset').addEventListener('click', () => {
     if (state.timerId) { window.clearInterval(state.timerId); state.timerId = null; }
