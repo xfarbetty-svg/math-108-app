@@ -1,0 +1,331 @@
+{
+  "schema_version": "2.0",
+  "day_id": "D-88",
+  "phase": "A",
+  "spec_version": "v1.3.1",
+  "title": "D-88 階段 A 第 13 天：幾何作圖、相似與機率統計",
+  "source": "臺師大心測中心 103–112 年國中教育會考數學科官方試題（零變體・零改編）",
+  "questions": [
+    {
+      "id": "D88-01",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "107年會考 Q20",
+      "pass_rate": 0.44,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G8-07",
+      "stem": "如圖，矩形 ABCD 中，有一點 E 在 AD 上，今以 BE 為摺線將 A 點往右摺。再作過 A 點且與 CD 垂直的直線，交 CD 於 F 點。若 AB = 6√3，BC = 13，∠BEA = 60°，則 AF 的長度為何？",
+      "clues": [
+        "摺疊前後 △ABE ≅ △A′BE，∠BA′E = 90°",
+        "∠BEA = 60°、∠A = 90° 得 ∠ABE = 30°"
+      ],
+      "options": [
+        "2",
+        "4",
+        "2√3",
+        "4√3"
+      ],
+      "answer_index": 1,
+      "solution_steps": [
+        "座標化：A=(0,13)、B=(6√3,13)、C=(6√3,0)、D=(0,0)；△ABE 中 ∠A=90°、∠BEA=60°，AB=6√3，故 AE = AB ÷ tan60° = 6，E=(0,7)",
+        "以 BE 為摺線，A 對稱至 A′；由 BE 方向可求得 A′=(3√3, 4)（BA′=BA=6√3）",
+        "過 A′ 作與 CD 垂直的直線（CD 為水平線，故為鉛直線 x=3√3），交 CD 於 F=(3√3, 0)",
+        "AF = A′ 到 CD 的距離 = 4"
+      ],
+      "tactic_fast": "30-60-90 得 AE=6，座標化得摺後 A′=(3√3,4)，其到 CD 的鉛直距離就是 AF=4。",
+      "verify_check": "A=(0,13)、E=(0,7)、B=(6√3,13)；摺後 A′=(3√3,4)，到 CD(y=0) 距離 4。",
+      "common_trap": "把 60° 當成 30° 對邊，或忘記摺疊保持 AB = A′B。"
+    },
+    {
+      "id": "D88-02",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "107年會考 Q22",
+      "pass_rate": 0.42,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G9-02",
+      "stem": "如圖，兩圓外切於 P 點，且通過 P 點的公切線為 L。過 P 點作兩直線，兩直線與兩圓的交點為 A、B、C、D，其位置如圖所示。若 AP = 10，CP = 9，則下列角度關係何者正確？",
+      "clues": [
+        "弦切角定理：∠BAP = ∠BPD",
+        "同弧所對圓周角相等"
+      ],
+      "options": [
+        "∠PBD > ∠PAC",
+        "∠PBD < ∠PAC",
+        "∠PBD > ∠PDB",
+        "∠PBD < ∠PDB"
+      ],
+      "answer_index": 3,
+      "solution_steps": [
+        "L 為公切線，由弦切角定理：∠PBD = ∠PAC，∠PDB = ∠PCA（對應同一弧的弦切角與圓周角）",
+        "在 △ACP 中 AP = 10 > CP = 9，大邊對大角 → ∠PCA > ∠PAC",
+        "代換得 ∠PDB > ∠PBD，即 ∠PBD < ∠PDB，選 D"
+      ],
+      "tactic_fast": "弦切角：∠PBD=∠PAC、∠PDB=∠PCA；AP>CP ⇒ ∠PCA>∠PAC ⇒ ∠PDB>∠PBD。",
+      "verify_check": "AP=10>CP=9 ⇒ ∠PCA>∠PAC；代換 ∠PDB>∠PBD。",
+      "common_trap": "把弦切角定理用錯邊，或以為 AP、CP 是半徑。"
+    },
+    {
+      "id": "D88-03",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "107年會考 Q24",
+      "pass_rate": 0.37,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G9-01",
+      "stem": "如圖，△ABC、△FGH 中，D、E 兩點分別在 AB、AC 上，F 點在 DE 上，G、H 兩點在 BC 上，且 DE // BC，FG // AB，FH // AC。若 BG：GH：HC = 4：6：5，則 △ADE 與 △FGH 的面積比為何？",
+      "clues": [
+        "DE // BC、FG // AB、FH // AC 得三個相似三角形",
+        "GH 占 BC 的 6/15 = 2/5"
+      ],
+      "options": [
+        "2：1",
+        "3：2",
+        "5：2",
+        "9：4"
+      ],
+      "answer_index": 3,
+      "solution_steps": [
+        "BG：GH：HC = 4：6：5，令 BC = 15k，則 GH = 6k；FG // AB、FH // AC，△FGH ~ △ABC，相似比 GH：BC = 6：15 = 2：5",
+        "由平行線截比例，GH/BC = 1 − AD/AB = 2/5 → AD/AB = 3/5，故 △ADE ~ △ABC 的相似比為 3：5",
+        "面積比：△ADE：△ABC = (3/5)² = 9/25；△FGH：△ABC = (2/5)² = 4/25",
+        "故 △ADE：△FGH = 9：4"
+      ],
+      "tactic_fast": "GH 占 BC 的 6/15=2/5，故 △FGH 面積為 (2/5)²△ABC；同理得 AD/AB=3/5，△ADE=(3/5)²△ABC，比值 9：4。",
+      "verify_check": "9/25 ÷ 4/25 = 9/4，與選項 D 9：4 相符。",
+      "common_trap": "忘記面積比要平方，直接寫 3：2。"
+    },
+    {
+      "id": "D88-04",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "107年會考 Q26",
+      "pass_rate": 0.32,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G9-02",
+      "stem": "如圖，坐標平面上，A、B 兩點分別為圓 P 與 x 軸、y 軸的交點，有一直線 L 通過 P 點且與 AB 垂直，C 點為 L 與 y 軸的交點。若 A、B、C 的坐標分別為 (a, 0)、(0, 4)、(0, −5)，其中 a < 0，則 a 的值為何？",
+      "clues": [
+        "AB 斜率 = (4 − 0)/(0 − a) = 4/(−a)",
+        "L ⊥ AB，L 斜率 = a/4"
+      ],
+      "options": [
+        "−2√14",
+        "−2√5",
+        "−8",
+        "−7"
+      ],
+      "answer_index": 0,
+      "solution_steps": [
+        "A=(a,0)、B=(0,4)，AB 中點 M=(a/2, 2)；AB 斜率 = (4−0)/(0−a) = −4/a，故 AB 中垂線斜率 = a/4",
+        "L 過圓心 P 且垂直弦 AB，所以 L 就是 AB 的中垂線，必過 M；又 C=(0,−5) 在 L 上",
+        "MC 斜率 = (−5−2)/(0−a/2) = 14/a，令其等於 a/4：14/a = a/4 → a² = 56",
+        "因 a < 0，a = −√56 = −2√14"
+      ],
+      "tactic_fast": "L 是 AB 中垂線 → 過中點 M(a/2,2) 與 C(0,−5)，斜率 14/a = a/4 → a²=56，a<0 取 −2√14。",
+      "verify_check": "a²=56 → a=−2√14；M=(−√14,2)，MC 斜率 (−5−2)/(0+√14)=−7/√14=−√14/2，a/4=−√14/2 相符。",
+      "common_trap": "沒看出 L 是 AB 中垂線，或斜率正負號算反。"
+    },
+    {
+      "id": "D88-05",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "108年會考 Q1",
+      "pass_rate": 0.83,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G7-02",
+      "stem": "算式 −5/3 − (−1/6) 之值為何？",
+      "clues": [
+        "減去負數等於加上正數",
+        "通分成分母 6"
+      ],
+      "options": [
+        "−3/2",
+        "−4/3",
+        "−11/6",
+        "−4/9"
+      ],
+      "answer_index": 0,
+      "solution_steps": [
+        "−5/3 − (−1/6) = −5/3 + 1/6",
+        "通分：−10/6 + 1/6 = −9/6",
+        "約分得 −3/2"
+      ],
+      "tactic_fast": "−5/3 + 1/6 = −10/6 + 1/6 = −9/6 = −3/2。",
+      "verify_check": "−9/6 約分為 −3/2，且 −1.666… < −1.5 合理。",
+      "common_trap": "負負得正後忘記通分，或把分子相加成 −11。"
+    },
+    {
+      "id": "D88-06",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "108年會考 Q3",
+      "pass_rate": 0.81,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G8-01",
+      "stem": "計算 (2x − 3)(3x + 4) 的結果，與下列哪一個式子相同？",
+      "clues": [
+        "用分配律逐項相乘",
+        "2x×3x、2x×4、−3×3x、−3×4"
+      ],
+      "options": [
+        "−7x + 4",
+        "−7x − 12",
+        "6x² − 12",
+        "6x² − x − 12"
+      ],
+      "answer_index": 3,
+      "solution_steps": [
+        "(2x − 3)(3x + 4) = 6x² + 8x − 9x − 12",
+        "合併同類項：6x² − x − 12"
+      ],
+      "tactic_fast": "分配律展開：6x² + (8 − 9)x − 12 = 6x² − x − 12。",
+      "verify_check": "代 x = 0：原式 (−3)(4) = −12，選項 D 常數項 −12 符合。",
+      "common_trap": "只乘首尾兩項而漏掉中間項，或把 −3×4 寫成 +12。"
+    },
+    {
+      "id": "D88-07",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "108年會考 Q4",
+      "pass_rate": 0.81,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G9-06",
+      "stem": "圖中直角柱由 2 個正三角形底面和 3 個矩形側面組成，其中正三角形面積為 a、矩形面積為 b。若將 4 個此種直角柱緊密堆疊成另一個直角柱，則新直角柱的表面積為何？",
+      "clues": [
+        "堆疊後上下底面為 4 個三角形？兩端各 4 個",
+        "側面總數與被遮住的接面"
+      ],
+      "options": [
+        "4a + 2b",
+        "4a + 4b",
+        "8a + 6b",
+        "8a + 12b"
+      ],
+      "answer_index": 2,
+      "solution_steps": [
+        "4 個小直角柱堆成的大直角柱，兩個三角形端面各由 4 個小正三角形組成，合計 8 個正三角形 → 8a",
+        "大直角柱的三個矩形側面各由 2 個小矩形組成，合計 6 個矩形 → 6b",
+        "表面積 = 8a + 6b"
+      ],
+      "tactic_fast": "看圖（三）數外露面：三角形面 8 個、矩形面 6 個，故 8a+6b。",
+      "verify_check": "4 個小柱總表面積 4(2a+3b)=8a+12b，扣掉內部 6 個接觸矩形面 6b，得 8a+6b。",
+      "common_trap": "直接把 4 個柱的表面積相加 4(2a+3b) = 8a+12b，忘記扣掉接觸面。"
+    },
+    {
+      "id": "D88-08",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "108年會考 Q5",
+      "pass_rate": 0.82,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G7-01",
+      "stem": "若 √44 = 2√a，√54 = 3√b，則 a + b 之值為何？",
+      "clues": [
+        "√44 = √(4×11) = 2√11，故 a = 11",
+        "√54 = √(9×6) = 3√6，故 b = 6"
+      ],
+      "options": [
+        "13",
+        "17",
+        "24",
+        "40"
+      ],
+      "answer_index": 1,
+      "solution_steps": [
+        "√44 = √(4×11) = 2√11 = 2√a → a = 11",
+        "√54 = √(9×6) = 3√6 = 3√b → b = 6",
+        "a + b = 11 + 6 = 17"
+      ],
+      "tactic_fast": "把根號內拆出完全平方：44=4×11、54=9×6，得 a=11、b=6，和 17。",
+      "verify_check": "2√11 平方 = 44，3√6 平方 = 54，故 a=11、b=6，a+b=17。",
+      "common_trap": "忘記把係數平方就除以 2 或 3，或把 44 拆成 2×22、54 拆成 3×18。"
+    },
+    {
+      "id": "D88-09",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "108年會考 Q6",
+      "pass_rate": 0.71,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G7-01",
+      "stem": "民國 106 年 8 月 15 日，大潭發電廠因跳電導致供電短少約 430 萬瓩，造成全臺多處停電。已知 1 瓩等於 1 千瓦，求 430 萬瓩等於多少瓦？",
+      "clues": [
+        "1 千瓦 = 1000 瓦 = 10³ 瓦",
+        "430 萬 = 4.3 × 10⁶"
+      ],
+      "options": [
+        "4.3 × 10⁷",
+        "4.3 × 10⁸",
+        "4.3 × 10⁹",
+        "4.3 × 10¹⁰"
+      ],
+      "answer_index": 2,
+      "solution_steps": [
+        "430 萬瓩 = 4.3 × 10⁶ 瓩",
+        "1 瓩 = 10³ 瓦",
+        "4.3 × 10⁶ × 10³ = 4.3 × 10⁹ 瓦"
+      ],
+      "tactic_fast": "430 萬 = 4.3 × 10⁶，千瓦換瓦再 ×10³，指數 6 + 3 = 9。",
+      "verify_check": "4.3 × 10⁹ 瓦 = 43 億瓦，與 430 萬瓩相當。",
+      "common_trap": "把「萬」當 10⁴ 而寫成 4.3 × 10⁷，或千瓦當 100 瓦。"
+    },
+    {
+      "id": "D88-10",
+      "question_type": "non_choice",
+      "origin_type": "official",
+      "origin_label": "107年會考 非選 Q1",
+      "pass_rate": null,
+      "section": "official_non_choice",
+      "section_label": "官方非選（第 10 題）",
+      "unit_code": "G9-05",
+      "stem": "一個箱子內有 4 顆相同的球，分別標示號碼 1、2、3、4。今翔翔以每次從箱子內取一顆球且取後放回的方式抽取，並預計取球 10 次，現已取了 8 次，取出的結果如表(二)：第 1～8 次依序為 1、3、4、4、2、1、4、1。若每次取球時任一顆球被取到的機會皆相等，且取出的號碼即為得分，請回答：(1) 第 1 次至第 8 次得分的平均數。(2) 承(1)，翔翔打算依計畫繼續從箱子取球 2 次，請判斷是否可能發生「這 10 次得分的平均數不小於 2.2 且不大於 2.4」的情形？若有可能，請計算出發生此情形的機率，並完整寫出解題過程；若不可能，請完整說明理由。",
+      "clues": [
+        "前 8 次總和 = 1+3+4+4+2+1+4+1 = 20",
+        "取後放回 → 後 2 次各有 4 種結果，共 16 種",
+        "10 次平均 2.2～2.4 ⇔ 總和 22～24"
+      ],
+      "sub_prompts": [
+        "計算前 8 次平均數",
+        "列出後 2 次所有可能（4×4 = 16 種）",
+        "找出使 10 次平均介於 2.2 與 2.4 的組合並求機率"
+      ],
+      "rubric": [
+        {
+          "score": 3,
+          "desc": "正確算出前 8 次平均 2.5，完整列出 16 種可能並找出符合的 6 組 (x,y)，得機率 6/16 = 3/8。"
+        },
+        {
+          "score": 2,
+          "desc": "正確算出平均 2.5 並列出部分符合組合，或正確得 3/8 但過程不完整。"
+        },
+        {
+          "score": 1,
+          "desc": "只算出前 8 次平均 2.5 或只列出部分條件。"
+        },
+        {
+          "score": 0,
+          "desc": "空白或策略錯誤。"
+        }
+      ],
+      "solution_steps": [
+        "(1) 前 8 次總和 = 1+3+4+4+2+1+4+1 = 20，平均 = 20 ÷ 8 = 2.5（分）",
+        "(2) 設第 9、10 次得分為 x、y，x、y ∈ {1,2,3,4}，共有 4×4 = 16 種等可能結果",
+        "10 次平均介於 2.2 與 2.4：22 ≤ 20 + x + y ≤ 24 → 2 ≤ x + y ≤ 4",
+        "符合的 (x,y)：(1,1)、(1,2)、(1,3)、(2,1)、(2,2)、(3,1)，共 6 種；機率 = 6/16 = 3/8",
+        "故可能發生，機率為 3/8"
+      ],
+      "tactic_fast": "先算前 8 次總和 20，把平均條件化成 x+y ∈ [2,4]，再數 6 組。",
+      "verify_check": "6 組 (x,y) 和分別為 2,3,4,3,4,4，總和落在 22～24；16 種中 6 種符合。",
+      "common_trap": "把「取後放回」誤當不放回而少算 16 種，或平均條件不等式忘記乘 10。"
+    }
+  ]
+}

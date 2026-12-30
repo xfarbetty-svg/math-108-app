@@ -1,0 +1,333 @@
+{
+  "schema_version": "2.0",
+  "day_id": "D-83",
+  "phase": "A",
+  "spec_version": "v1.3.1",
+  "title": "D-83 階段 A 第 18 天：不等式、數列與三角形全等",
+  "source": "臺師大心測中心 103–112 年國中教育會考數學科官方試題（零變體・零改編）",
+  "questions": [
+    {
+      "id": "D83-01",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "110年會考 Q12",
+      "pass_rate": 0.69,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G7-07",
+      "stem": "美美和小儀到超市購物，且超市正在舉辦摸彩活動，單次消費金額每滿 100 元可以拿到 1 張摸彩券。已知美美一次購買 5 盒餅乾拿到 3 張摸彩券；小儀一次購買 5 盒餅乾與 1 個蛋糕拿到 4 張摸彩券。若每盒餅乾售價為 x 元，每個蛋糕售價為 150 元，則 x 的範圍為下列何者？",
+      "clues": [
+        "拿到 3 張 → 消費金額在 300～400 元",
+        "5x + 150 拿到 4 張 → 在 400～500 元"
+      ],
+      "options": [
+        "50 ≤ x < 60",
+        "60 ≤ x < 70",
+        "70 ≤ x < 80",
+        "80 ≤ x < 90"
+      ],
+      "answer_index": 1,
+      "solution_steps": [
+        "5x 拿到 3 張：300 ≤ 5x < 400 → 60 ≤ x < 80",
+        "5x + 150 拿到 4 張：400 ≤ 5x + 150 < 500 → 250 ≤ 5x < 350 → 50 ≤ x < 70",
+        "取交集：60 ≤ x < 70"
+      ],
+      "tactic_fast": "兩段不等式取交集：[60,80) ∩ [50,70) = [60,70)。",
+      "verify_check": "x = 65：5x = 325 → 3 張；5x+150 = 475 → 4 張，符合。",
+      "common_trap": "把「每滿 100 元」當成無條件進位，或交集取錯。"
+    },
+    {
+      "id": "D83-02",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "110年會考 Q13",
+      "pass_rate": 0.65,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G8-05",
+      "stem": "已知 a₁, a₂, …, a₄₀ 為一等差數列，其中 a₁ 為正數，且 a₂₀ + a₂₂ = 0。判斷下列敘述何者正確？",
+      "clues": [
+        "等差中項：a₂₀ + a₂₂ = 2a₂₁",
+        "a₂₀ + a₂₂ = 0 → a₂₁ = 0"
+      ],
+      "options": [
+        "a₂₁ + a₂₂ > 0",
+        "a₂₁ + a₂₂ < 0",
+        "a₂₁ × a₂₂ > 0",
+        "a₂₁ × a₂₂ < 0"
+      ],
+      "answer_index": 1,
+      "solution_steps": [
+        "等差數列中 a₂₀ + a₂₂ = 2a₂₁ = 0 → a₂₁ = 0",
+        "a₁ > 0 且 a₂₁ = 0 → 公差 d < 0，故 a₂₂ < 0",
+        "a₂₁ + a₂₂ = 0 + 負數 < 0"
+      ],
+      "tactic_fast": "中項 2a₂₁ = 0 得 a₂₁ = 0，且 d < 0 所以 a₂₂ < 0，和為負。",
+      "verify_check": "取 a₁ = 20、d = −1：a₂₁ = 0、a₂₂ = −1，和 −1 < 0。",
+      "common_trap": "忘記 a₂₀ + a₂₂ = 2a₂₁，或以為乘積 < 0（其實等於 0）。"
+    },
+    {
+      "id": "D83-03",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "110年會考 Q15",
+      "pass_rate": 0.5,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G8-07",
+      "stem": "已知 △ABC 與 △DEF 全等，A、B、C 的對應點分別為 D、E、F，且 E 點在 AC 上，B、F、C、D 四點共線，如圖所示。若 ∠A = 40°，∠CED = 35°，則下列敘述何者正確？",
+      "clues": [
+        "全等對應：AB = DE、BC = EF、AC = DF，∠D = ∠A = 40°",
+        "△CED 中 ∠ECD = 105°，與 ∠ACB 互補"
+      ],
+      "options": [
+        "EF = EC，AE = FC",
+        "EF = EC，AE ≠ FC",
+        "EF ≠ EC，AE = FC",
+        "EF ≠ EC，AE ≠ FC"
+      ],
+      "answer_index": 1,
+      "solution_steps": [
+        "△ABC ≅ △DEF（A↔D、B↔E、C↔F）⇒ ∠D = ∠A = 40°、EF = BC、DE = AB",
+        "△CED 中 ∠D = 40°、∠CED = 35° ⇒ ∠ECD = 105°；E 在 AC 上、D 在 BC 延長線上 ⇒ ∠ACB = 180° − 105° = 75°",
+        "F 在 BC 上且 D 在 C 外側 ⇒ 射線 FC 與 FD 同向，∠EFC = ∠EFD = ∠C = 75°；又 ∠ECF = ∠ACB = 75° ⇒ ∠EFC = ∠ECF ⇒ EF = EC",
+        "AE = AC − EC = AC − BC；由正弦定理 AC/BC = sin65°/sin40° ≈ 1.41 ⇒ AE ≈ 0.41 BC，而等腰 △EFC 的 FC = 2·BC·sin15° ≈ 0.52 BC，故 AE ≠ FC，選 B"
+      ],
+      "tactic_fast": "∠ECD = 105° ⇒ ∠ACB = 75° = ∠F ⇒ ∠EFC = ∠ECF = 75° ⇒ EF = EC；AE = AC − BC ≈ 0.41BC 而 FC = 2BC·sin15° ≈ 0.52BC，故 AE ≠ FC。",
+      "verify_check": "∠A=40°、∠B=65°、∠C=75° 和 180°；EF = BC = EC，AE ≈ 0.41BC、FC ≈ 0.52BC，AE ≠ FC。",
+      "common_trap": "把 ∠ECD = 105° 直接當成 ∠C，或誤以為全等會讓 AE = FC。"
+    },
+    {
+      "id": "D83-04",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "110年會考 Q17",
+      "pass_rate": 0.48,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G9-02",
+      "stem": "如圖，梯形 ABCD 中，AD // BC，有一圓 O 通過 A、B、C 三點，且 AD 與圓 O 相切於 A 點。若 ∠B = 58°，則弧 BC 的度數為何？",
+      "clues": [
+        "AD 切圓於 A ⇒ OA ⊥ AD；又 AD // BC ⇒ OA ⊥ BC",
+        "垂直弦的直徑平分弧 BC ⇒ A 為弧 BC 中點 ⇒ AB = AC"
+      ],
+      "options": [
+        "116",
+        "120",
+        "122",
+        "128"
+      ],
+      "answer_index": 3,
+      "solution_steps": [
+        "AD 與圓 O 相切於 A ⇒ OA ⊥ AD；又 AD // BC ⇒ OA ⊥ BC",
+        "過圓心且垂直弦 BC 的直線平分弦與弧 BC，故 A 為弧 BC 的中點 ⇒ AB = AC ⇒ ∠ACB = ∠B = 58°",
+        "弧 AB = 2∠ACB = 116°；∠BAC = 180° − 58° − 58° = 64°",
+        "弧 BC = 2∠BAC = 2 × 64° = 128°，選 D"
+      ],
+      "tactic_fast": "切線 AD ⊥ OA 且 AD // BC ⇒ OA ⊥ BC ⇒ A 為弧 BC 中點 ⇒ AB = AC，∠C = 58°、∠A = 64°，弧 BC = 128°。",
+      "verify_check": "弧 AB = 弧 AC = 116°、弧 BC = 128°，116 + 116 + 128 = 360°。",
+      "common_trap": "把 ∠DAB（=122°）誤當 58° 的弦切角，或忘記切線垂直半徑使 A 成為弧 BC 中點。"
+    },
+    {
+      "id": "D83-05",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "110年會考 Q18",
+      "pass_rate": 0.44,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G9-04",
+      "stem": "若坐標平面上二次函數 y = a(x + b)² + c 的圖形，經過平移後可與 y = (x + 3)² 的圖形完全疊合，則 a、b、c 的值可能為下列哪一組？",
+      "clues": [
+        "平移不改變開口大小與方向 → a 相同",
+        "y = (x+3)² 的 a = 1"
+      ],
+      "options": [
+        "a = 1，b = 0，c = −2",
+        "a = 2，b = 6，c = 0",
+        "a = −1，b = −3，c = 0",
+        "a = −2，b = 3，c = −2"
+      ],
+      "answer_index": 0,
+      "solution_steps": [
+        "兩拋物線平移後疊合，表示形狀相同：a = 1",
+        "b、c 可為任意數（只是頂點位置不同）",
+        "選項中只有 A 的 a = 1"
+      ],
+      "tactic_fast": "平移只動位置不動形狀，a 必須等於 1，直接選 A。",
+      "verify_check": "A：y = x² − 2，平移後與 y = (x+3)² 疊合。",
+      "common_trap": "以為 b、c 也必須相同，或忽略 a 要同號同大小。"
+    },
+    {
+      "id": "D83-06",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "110年會考 Q19",
+      "pass_rate": 0.53,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G8-07",
+      "stem": "如圖，△ABC 中，D、E、F 三點分別在 AB、BC、AC 上，且四邊形 BEFD 是以 DE 為對稱軸的線對稱圖形，四邊形 CFDE 是以 FE 為對稱軸的線對稱圖形。若 ∠C = 40°，則 ∠DFE 的度數為何？",
+      "clues": [
+        "BEFD 以 DE 為對稱軸 → B 與 F 對應，∠B = ∠DFE、∠BDE = ∠FDE",
+        "CFDE 以 FE 為對稱軸 → C 與 D 對應，∠C = ∠FDE = 40°",
+        "E 在 BC 上，EB 與 EC 反向，∠BED = ∠DEF = ∠FEC"
+      ],
+      "options": [
+        "65",
+        "70",
+        "75",
+        "80"
+      ],
+      "answer_index": 3,
+      "solution_steps": [
+        "BEFD 以 DE 為對稱軸：B 的對稱點為 F，故 ∠DFE = ∠B",
+        "CFDE 以 FE 為對稱軸：C 的對稱點為 D，故 ∠FDE = ∠C = 40°，且 ∠DEB = ∠DEF、∠FEC = ∠FED",
+        "E 在 BC 上，∠DEB + ∠DEF + ∠FEC = 180°，三倍 ∠DEF = 180° → ∠DEF = 60°",
+        "△DFE 內角和：∠DFE = 180° − 40° − 60° = 80°"
+      ],
+      "tactic_fast": "兩次對稱得 ∠FDE=40°、∠DEF=60°，故 ∠DFE=80°。",
+      "verify_check": "∠B=∠DFE=80°，∠C=∠FDE=40°，∠DEF=60°，三角和 180°。",
+      "common_trap": "把對稱軸看成中線，或角度重複計算。"
+    },
+    {
+      "id": "D83-07",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "110年會考 Q20",
+      "pass_rate": 0.45,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G7-03",
+      "stem": "已知捷立租車行有甲、乙兩個營業據點，顧客租車後當日須於營業結束前在任意一個據點還車。某日營業結束清點車輛時，發現在甲歸還的自行車比從甲出租的多 4 輛。若當日從甲出租且在甲歸還的自行車為 15 輛，從乙出租且在乙歸還的自行車為 13 輛，則關於當日從甲、乙出租的自行車數量，下列比較何者正確？",
+      "clues": [
+        "設從甲出租 x 輛、從乙出租 y 輛",
+        "甲歸還數 = 甲甲 15 + 乙甲 (y − 13)"
+      ],
+      "options": [
+        "從甲出租的比從乙出租的多 2 輛",
+        "從甲出租的比從乙出租的少 2 輛",
+        "從甲出租的比從乙出租的多 6 輛",
+        "從甲出租的比從乙出租的少 6 輛"
+      ],
+      "answer_index": 1,
+      "solution_steps": [
+        "從乙出租且在甲歸還 = y − 13",
+        "甲歸還總數 = 15 + (y − 13) = y + 2",
+        "甲歸還比甲出租多 4：y + 2 = x + 4 → x = y − 2",
+        "故從甲出租比從乙少 2 輛"
+      ],
+      "tactic_fast": "甲歸還 = 15 + (y − 13) = y + 2，比 x 多 4 → x = y − 2。",
+      "verify_check": "設 y = 20：乙乙 13、乙甲 7；甲歸還 22 = x + 4 → x = 18 = y − 2。",
+      "common_trap": "把「甲歸還比甲出租多 4」寫成 x = y + 2，方向相反。"
+    },
+    {
+      "id": "D83-08",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "110年會考 Q21",
+      "pass_rate": 0.47,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G8-08",
+      "stem": "如圖，四邊形 ABCD 中，∠1、∠2、∠3 分別為 ∠A、∠B、∠C 的外角。判斷下列大小關係何者正確？",
+      "clues": [
+        "外角 = 180° − 內角",
+        "四邊形內角和 360°"
+      ],
+      "options": [
+        "∠1 + ∠3 = ∠ABC + ∠D",
+        "∠1 + ∠3 < ∠ABC + ∠D",
+        "∠1 + ∠2 + ∠3 = 360°",
+        "∠1 + ∠2 + ∠3 > 360°"
+      ],
+      "answer_index": 0,
+      "solution_steps": [
+        "∠1 + ∠3 = (180° − ∠A) + (180° − ∠C) = 360° − (∠A + ∠C)",
+        "四邊形內角和：∠A + ∠C = 360° − (∠B + ∠D)",
+        "代入得 ∠1 + ∠3 = ∠B + ∠D"
+      ],
+      "tactic_fast": "外角轉內角：∠1+∠3 = 360 − (∠A+∠C) = ∠B+∠D。",
+      "verify_check": "取 ∠A=∠B=∠C=∠D=90°：∠1+∠3=180°=∠B+∠D。",
+      "common_trap": "以為三個外角和等於 360°（要四個才是）。"
+    },
+    {
+      "id": "D83-09",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "110年會考 Q22",
+      "pass_rate": 0.44,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G7-02",
+      "stem": "若 a、b 為正整數，且 a × b = 2⁵ × 3² × 5，則下列何者不可能為 a、b 的最大公因數？",
+      "clues": [
+        "gcd(a,b) 的每個質因數次方 ≤ a×b 的次方一半",
+        "2⁵ 最多只能各分到 2² 給兩數"
+      ],
+      "options": [
+        "1",
+        "6",
+        "8",
+        "12"
+      ],
+      "answer_index": 2,
+      "solution_steps": [
+        "若 gcd 含 2³，則 a、b 都含 2³ → a×b 至少含 2⁶，但乘積只有 2⁵，不可能",
+        "1、6 = 2×3、12 = 2²×3 皆可能",
+        "8 = 2³ 不可能為 gcd"
+      ],
+      "tactic_fast": "看指數：乘積 2⁵，兩數都要有 2³ 需 2⁶ > 2⁵，所以 8 不可能。",
+      "verify_check": "gcd = 12 時 a = 2²×3、b = 2³×3×5，乘積 2⁵×3²×5。",
+      "common_trap": "只檢查 8 是否整除乘積，忘記 gcd 要在兩數各出現一次。"
+    },
+    {
+      "id": "D83-10",
+      "question_type": "non_choice",
+      "origin_type": "official",
+      "origin_label": "110年會考 非選 Q1",
+      "pass_rate": null,
+      "section": "official_non_choice",
+      "section_label": "官方非選（第 10 題）",
+      "unit_code": "G7-07",
+      "stem": "碳足跡標籤是一種碳排放量的標示方式。碳足跡數據標示規定：以「碳排放量大於 20 公克且不超過 40 公克」為例，此範圍內的標示只有 20、22、24、……、38、40 公克等 11 個偶數；碳排放量與這 11 個偶數中哪一個差距最小，就標示該偶數（若差距相同則兩者皆可）。例如 20.2 公克標示 20、20.8 標示 20、21.0 可標示 20 或 22、23.1 標示 24。請回答：(1) 若某產品碳足跡數據標示為 38 公克，則它可能的碳排放量之最小值與最大值分別為多少公克？(2) 承(1)，當此產品的碳排放量減少為原本的 90% 時，請求出此產品碳足跡數據標示的所有可能情形。",
+      "clues": [
+        "標示 38 的範圍：與 36、38、40 的距離比較",
+        "最小值 37、最大值 39（不含 39 以上）",
+        "37×90% = 33.3 → 標 34；39×90% = 35.1 → 標 36"
+      ],
+      "sub_prompts": [
+        "求標示 38 公克的碳排放量範圍",
+        "乘以 90% 後判斷各值可能標示的偶數",
+        "寫出所有可能標示"
+      ],
+      "rubric": [
+        {
+          "score": 3,
+          "desc": "正確答最小值 37、最大值 39 公克，並算出 90% 後範圍 33.3～35.1，標示可能為 34 或 36 公克。"
+        },
+        {
+          "score": 2,
+          "desc": "第 (1) 題正確，第 (2) 題只答出其中一種標示或說明不完整。"
+        },
+        {
+          "score": 1,
+          "desc": "只答對第 (1) 題部分或只列出 90% 的計算。"
+        },
+        {
+          "score": 0,
+          "desc": "空白或策略錯誤。"
+        }
+      ],
+      "solution_steps": [
+        "(1) 標示 38：需離 38 比離 36、40 近，故 37 ≤ 碳排放量 < 39（37 與 39 為中點，差距相同可標 38）",
+        "最小值 37 公克、最大值 39 公克",
+        "(2) 37 × 90% = 33.3 → 與 32、34 比較，離 34 較近，標示 34 公克；39 × 90% = 35.1 → 與 34、36 比較，離 36 較近，標示 36 公克",
+        "33.3 到 35.1 之間依序可能標示 34 或 36（35 為中點），故所有可能情形為 34 公克或 36 公克"
+      ],
+      "tactic_fast": "偶數間隔 2，中點在奇數：標 38 範圍 37～39；乘 0.9 得 33.3～35.1，只會標 34 或 36。",
+      "verify_check": "37→33.3 標 34；38→34.2 標 34；39→35.1 標 36，故可能 34、36。",
+      "common_trap": "把範圍寫成 36～40 或忽略「差距相同兩者皆可」的邊界。"
+    }
+  ]
+}

@@ -330,6 +330,10 @@ if (dailyFiles.length > 0) {
     const expectedName = `d${String(d).padStart(3, '0')}.json`;
     check(dailyFiles.includes(expectedName), `Batch 1 題包存在：data/cap_100days/sets/${expectedName}`);
   }
+  for (let d = 90; d >= 81; d--) {
+    const expectedName = `d${String(d).padStart(3, '0')}.json`;
+    check(dailyFiles.includes(expectedName), `Batch 2 題包存在：data/cap_100days/sets/${expectedName}`);
+  }
   dailyFiles.forEach((f) => {
     const summary = validateDailySetFile(f);
     if (summary) {

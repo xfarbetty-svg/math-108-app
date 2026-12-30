@@ -1,0 +1,329 @@
+{
+  "schema_version": "2.0",
+  "day_id": "D-82",
+  "phase": "A",
+  "spec_version": "v1.3.1",
+  "title": "D-82 階段 A 第 19 天：菱形比例、速率與多項式除法",
+  "source": "臺師大心測中心 103–112 年國中教育會考數學科官方試題（零變體・零改編）",
+  "questions": [
+    {
+      "id": "D82-01",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "110年會考 Q23",
+      "pass_rate": 0.35,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G8-08",
+      "stem": "如圖，菱形 ABCD 中，E 點在 BC 上，F 點在 CD 上，G 點、H 點在 AD 上，且 AE // HC // GF。若 AH = 8，HG = 5，GD = 4，則下列選項中的線段，何者的長度最長？",
+      "clues": [
+        "菱形四邊等長：AD = AH + HG + GD = 8 + 5 + 4 = 17",
+        "AE // HC 且 AH // EC ⇒ 四邊形 AECH 為平行四邊形"
+      ],
+      "options": [
+        "CF",
+        "FD",
+        "BE",
+        "EC"
+      ],
+      "answer_index": 0,
+      "solution_steps": [
+        "菱形四邊等長：AD = AH + HG + GD = 8 + 5 + 4 = 17 = BC = CD = AB",
+        "AE // HC 且 AH // EC（AD // BC）⇒ 四邊形 AECH 為平行四邊形 ⇒ EC = AH = 8、BE = 17 − 8 = 9",
+        "GF // HC ⇒ △DGF ~ △DHC，DG：DH = 4：(4+5) = 4：9 ⇒ DF = (4/9) × 17 = 68/9 ≈ 7.56、CF = 17 − 68/9 = 85/9 ≈ 9.44",
+        "比較：CF ≈ 9.44 > BE = 9 > EC = 8 > FD ≈ 7.56，故 CF 最長，選 A"
+      ],
+      "tactic_fast": "AECH 為平行四邊形 ⇒ EC = 8、BE = 9；△DGF ~ △DHC（DG：DH = 4：9）⇒ FD = 68/9、CF = 85/9，最大為 CF。",
+      "verify_check": "FD = 68/9 ≈ 7.56、CF = 85/9 ≈ 9.44；BE = 9、EC = 8，最大為 CF。",
+      "common_trap": "把 GF // HC 的相似比誤用 5：9（應為 DG：DH = 4：9），或忘記菱形四邊等長 17。"
+    },
+    {
+      "id": "D82-02",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "110年會考 Q24",
+      "pass_rate": 0.45,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G7-03",
+      "stem": "小文原本計畫使用甲、乙兩臺影印機於 10:00 開始一起印製文件並持續到下午，但 10:00 時有人正在使用乙，於是他先使用甲印製，於 10:05 才開始使用乙一起印製，且到 10:15 時乙印製的總張數與甲相同，到 10:45 時甲、乙印製的總張數合計為 2100 張。若甲、乙的印製張數與印製時間皆成正比，則依照小文原本的計畫，甲、乙印製的總張數會在哪個時間達到 2100 張？",
+      "clues": [
+        "設甲每分鐘 a 張、乙每分鐘 b 張",
+        "10:15：甲 15 分鐘、乙 10 分鐘，15a = 10b"
+      ],
+      "options": [
+        "10:40",
+        "10:41",
+        "10:42",
+        "10:43"
+      ],
+      "answer_index": 2,
+      "solution_steps": [
+        "15a = 10b → b = 1.5a",
+        "10:45：甲 45a、乙 40b = 60a，合計 105a = 2100 → a = 20、b = 30",
+        "原計畫同時印，速率 50 張/分，2100 ÷ 50 = 42 分鐘 → 10:42"
+      ],
+      "tactic_fast": "先由 15a = 10b 得 b = 1.5a，再算 105a = 2100 → a = 20，合速 50，42 分鐘。",
+      "verify_check": "50 × 42 = 2100，10:00 + 42 分 = 10:42。",
+      "common_trap": "忘記乙晚 5 分鐘，把 10:45 時乙也算成 45 分鐘。"
+    },
+    {
+      "id": "D82-03",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "110年會考 Q25",
+      "pass_rate": 0.27,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G8-09",
+      "stem": "如圖，銳角三角形 ABC 中，D 點在 BC 上，∠B = ∠BAD = ∠CAD。今欲在 AD 上找一點 P，使得 ∠APC = ∠ADB，以下是甲、乙兩人的作法：(甲) 作 AC 的中垂線交 AD 於 P 點；(乙) 以 C 為圓心、CD 長為半徑畫弧，交 AD 於異於 D 點的一點 P。對於兩人的作法，下列判斷何者正確？",
+      "clues": [
+        "甲：中垂線得 PA = PC → ∠PAC = ∠PCA",
+        "乙：CP = CD → △CPD 等腰"
+      ],
+      "options": [
+        "兩人皆正確",
+        "兩人皆錯誤",
+        "甲正確，乙錯誤",
+        "甲錯誤，乙正確"
+      ],
+      "answer_index": 0,
+      "solution_steps": [
+        "設 ∠B = ∠BAD = ∠CAD = x，則 ∠ADB = 180° − 2x",
+        "甲：P 在 AC 中垂線上 → PA = PC → ∠PCA = ∠PAC = x → ∠APC = 180° − 2x = ∠ADB，甲正確",
+        "乙：以 C 為圓心、CD 為半徑交 AD 於 P → CP = CD → ∠CPD = ∠CDP = 2x，故 ∠APC = 180° − 2x = ∠ADB，乙正確",
+        "兩人皆正確"
+      ],
+      "tactic_fast": "甲用中垂線造 PA=PC，乙用 CP=CD 造等腰；兩者都推出 ∠APC=180°−2x=∠ADB。",
+      "verify_check": "取 x=30°：∠ADB=120°，甲得 ∠APC=180°−60°=120°；乙 ∠CPD=60°，∠APC=120°。",
+      "common_trap": "只驗證其中一作法，或把 ∠APC 與外角搞混。"
+    },
+    {
+      "id": "D82-04",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "110年會考 Q26",
+      "pass_rate": 0.43,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G9-03",
+      "stem": "如圖，I 為 △ABC 的內心，有一直線通過 I 點且分別與 AB、AC 相交於 D 點、E 點。若 AD = DE = 5，AE = 6，則 I 點到 BC 的距離為何？",
+      "clues": [
+        "I 到三邊距離相等 = 內切圓半徑 r",
+        "△ADE 為等腰（AD = DE = 5），I 在 ∠A 角平分線上"
+      ],
+      "options": [
+        "24/11",
+        "30/11",
+        "2",
+        "3"
+      ],
+      "answer_index": 0,
+      "solution_steps": [
+        "AD = DE = 5、AE = 6，△ADE 為等腰；作高得面積 = 1/2×6×4 = 12，且 cos∠DAE = (5²+6²−5²)/(2×5×6) = 3/5，sin∠DAE = 4/5",
+        "I 在 ∠A 角平分線上且 D、I、E 共線；由角平分線定理 DI：IE = AD：AE = 5：6，故 DI = 5/11 × DE = 25/11",
+        "I 到 AB 的距離 = (DI/DE) × (E 到 AB 的距離) = (5/11) × (AE sin∠A) = (5/11) × (6 × 4/5) = 24/11",
+        "內心到三邊等距，故 I 到 BC 的距離 = 24/11"
+      ],
+      "tactic_fast": "角平分線定理 DI：IE=5：6，再用 E 到 AB 的距離 AE sin A = 24/5，按 5/11 比例得 r=24/11。",
+      "verify_check": "△ADE 面積 12；E 到 AB = 6×4/5=24/5；I 距 AB = 5/11×24/5=24/11。",
+      "common_trap": "把 I 當成 △ADE 的內心，或忘記內心到 BC 距離等於到 AB、AC。"
+    },
+    {
+      "id": "D82-05",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "111年會考 Q2",
+      "pass_rate": 0.82,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G8-01",
+      "stem": "計算多項式 6x² + 4x 除以 2x² 後，得到的餘式為何？",
+      "clues": [
+        "6x² ÷ 2x² = 3",
+        "餘式 = 被除式 − 3×除式"
+      ],
+      "options": [
+        "2",
+        "4",
+        "2x",
+        "4x"
+      ],
+      "answer_index": 3,
+      "solution_steps": [
+        "6x² ÷ 2x² = 3",
+        "6x² + 4x − 3(2x²) = 4x",
+        "餘式為 4x"
+      ],
+      "tactic_fast": "次數比除式低的項 4x 就是餘式。",
+      "verify_check": "3(2x²) + 4x = 6x² + 4x。",
+      "common_trap": "把 4x 再除以 2x² 得 2/x，誤選 2。"
+    },
+    {
+      "id": "D82-06",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "111年會考 Q3",
+      "pass_rate": 0.8,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G7-02",
+      "stem": "下列何者為 156 的質因數？",
+      "clues": [
+        "質因數必須是質數",
+        "156 = 2² × 3 × 13"
+      ],
+      "options": [
+        "11",
+        "12",
+        "13",
+        "14"
+      ],
+      "answer_index": 2,
+      "solution_steps": [
+        "156 ÷ 2 = 78，78 ÷ 2 = 39，39 = 3 × 13",
+        "156 = 2² × 3 × 13",
+        "質因數為 2、3、13，選 13"
+      ],
+      "tactic_fast": "156 = 12 × 13 = 2²×3×13，直接看到 13。",
+      "verify_check": "2² × 3 × 13 = 4×39 = 156。",
+      "common_trap": "把 12、14 當質數（它們是合數）。"
+    },
+    {
+      "id": "D82-07",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "111年會考 Q5",
+      "pass_rate": 0.81,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G7-02",
+      "stem": "算式 9/22 + 11/18 − (23/22 − 7/18) 之值為何？",
+      "clues": [
+        "去括號：9/22 + 11/18 − 23/22 + 7/18",
+        "同分母先合併"
+      ],
+      "options": [
+        "4/11",
+        "9/10",
+        "1/9",
+        "5/4"
+      ],
+      "answer_index": 0,
+      "solution_steps": [
+        "9/22 − 23/22 = −14/22 = −7/11",
+        "11/18 + 7/18 = 18/18 = 1",
+        "1 − 7/11 = 4/11"
+      ],
+      "tactic_fast": "同分母先算：−14/22 + 18/18 = −7/11 + 1 = 4/11。",
+      "verify_check": "4/11 ≈ 0.364；原式 ≈ 0.409 + 0.611 − (1.045 − 0.389) ≈ 0.364。",
+      "common_trap": "去括號時 −(−7/18) 忘記變正號。"
+    },
+    {
+      "id": "D82-08",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "111年會考 Q6",
+      "pass_rate": 0.75,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G8-02",
+      "stem": "√2022 的值介於下列哪兩個數之間？",
+      "clues": [
+        "找相鄰完全平方數",
+        "44² = 1936、45² = 2025"
+      ],
+      "options": [
+        "25，30",
+        "30，35",
+        "35，40",
+        "40，45"
+      ],
+      "answer_index": 3,
+      "solution_steps": [
+        "44² = 1936，45² = 2025",
+        "1936 < 2022 < 2025",
+        "故 44 < √2022 < 45，介於 40 與 45 之間"
+      ],
+      "tactic_fast": "2022 很接近 45² = 2025，所以 √2022 略小於 45，落在 40～45。",
+      "verify_check": "44² = 1936 < 2022 < 2025 = 45²。",
+      "common_trap": "用 40² = 1600、45² = 2025 卻誤判成 35～40。"
+    },
+    {
+      "id": "D82-09",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "111年會考 Q7",
+      "pass_rate": 0.69,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G7-05",
+      "stem": "已知坐標平面上有一直線 L 與一點 A。若 L 的方程式為 x = −2，A 點坐標為 (6, 5)，則 A 點到直線 L 的距離為何？",
+      "clues": [
+        "x = −2 是垂直線",
+        "點到垂直線距離 = |x 坐標差|"
+      ],
+      "options": [
+        "3",
+        "4",
+        "7",
+        "8"
+      ],
+      "answer_index": 3,
+      "solution_steps": [
+        "L：x = −2 為垂直線，A(6,5)",
+        "距離 = |6 − (−2)| = 8"
+      ],
+      "tactic_fast": "垂直線看 x 差：6 − (−2) = 8。",
+      "verify_check": "A 到 x=−2 的水平距離 8，與 y 坐標無關。",
+      "common_trap": "拿 y 坐標 5 去減，或把 −2 當正 2 算成 4。"
+    },
+    {
+      "id": "D82-10",
+      "question_type": "non_choice",
+      "origin_type": "official",
+      "origin_label": "112年會考 非選 Q1",
+      "pass_rate": null,
+      "section": "official_non_choice",
+      "section_label": "官方非選（第 10 題）",
+      "unit_code": "G9-05",
+      "stem": "A、B 兩廠牌的疫苗皆進行實驗以計算其疫苗效力。兩廠牌的疫苗實驗人數皆為 30000 人，各廠牌實驗人數中一半的人施打疫苗，另一半的人施打不具疫苗成分的安慰劑。經過一段時間後觀察得知，在 A 廠牌的實驗中，施打疫苗後仍感染的人數為 50 人，施打安慰劑後感染的人數為 500 人。疫苗效力的算式為：疫苗效力 = (安慰劑組感染率 − 疫苗組感染率) / 安慰劑組感染率 × 100%。請回答：(1) 根據實驗數據算出 A 廠牌的疫苗效力為多少？(2) 若 B 廠牌的實驗數據算出的疫苗效力高於 A 廠牌，請詳細說明 B 廠牌的實驗中施打疫苗後仍感染的人數，是否一定低於 A 廠牌實驗中施打疫苗後仍感染的人數？",
+      "clues": [
+        "A 廠牌兩組各 15000 人",
+        "效力 = (500 − 50)/500 × 100%",
+        "效力是相對比例，感染人數還受安慰劑組感染人數影響"
+      ],
+      "sub_prompts": [
+        "計算 A 廠牌疫苗效力",
+        "說明 B 廠牌效力較高時，其疫苗組感染人數是否必然較低"
+      ],
+      "rubric": [
+        {
+          "score": 3,
+          "desc": "正確算出 A 廠牌效力 90%，並指出 B 廠牌疫苗組感染人數不一定低於 50 人，能舉例或說明因安慰劑組感染人數不同。"
+        },
+        {
+          "score": 2,
+          "desc": "第 (1) 題正確，第 (2) 題方向正確但說明不完整。"
+        },
+        {
+          "score": 1,
+          "desc": "只答對第 (1) 題或只寫出公式。"
+        },
+        {
+          "score": 0,
+          "desc": "空白或策略錯誤。"
+        }
+      ],
+      "solution_steps": [
+        "(1) A 廠牌疫苗組感染率 = 50/15000，安慰劑組感染率 = 500/15000",
+        "效力 = (500/15000 − 50/15000) ÷ (500/15000) × 100% = (450/500) × 100% = 90%",
+        "(2) 不一定。疫苗效力 = 1 − (疫苗組感染率 ÷ 安慰劑組感染率)，若 B 廠牌安慰劑組感染人數遠多於 500（例如 1000 人），即使疫苗組感染 80 人，效力 = 1 − 80/1000 = 92% > 90%，但 80 > 50",
+        "故 B 廠牌施打疫苗後仍感染人數不一定低於 A 廠牌的 50 人"
+      ],
+      "tactic_fast": "效力比的是兩組感染率的比值，不是感染人數絕對值；B 的安慰劑組感染人數不同就會改變結論。",
+      "verify_check": "A：1 − 50/500 = 0.9 = 90%；反例 B 安慰劑 1000 感染、疫苗 80 感染 → 效力 92% > 90%，但 80 > 50。",
+      "common_trap": "把疫苗效力直接當成疫苗組感染人數的比較，忽略分母（安慰劑組感染率）。"
+    }
+  ]
+}

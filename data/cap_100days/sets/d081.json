@@ -1,0 +1,328 @@
+{
+  "schema_version": "2.0",
+  "day_id": "D-81",
+  "phase": "A",
+  "spec_version": "v1.3.1",
+  "title": "D-81 階段 A 第 20 天：因式分解、機率與二次函數",
+  "source": "臺師大心測中心 103–112 年國中教育會考數學科官方試題（零變體・零改編）",
+  "questions": [
+    {
+      "id": "D81-01",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "111年會考 Q8",
+      "pass_rate": 0.71,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G8-03",
+      "stem": "多項式 39x² + 5x − 14 可因式分解成 (3x + a)(bx + c)，其中 a、b、c 均為整數，求 a + 2c 之值為何？",
+      "clues": [
+        "39 = 3 × 13，故 b = 13",
+        "常數 −14 = 2 × (−7)，交叉項 3×(−7) + 2×13 = 5"
+      ],
+      "options": [
+        "−12",
+        "−3",
+        "3",
+        "12"
+      ],
+      "answer_index": 0,
+      "solution_steps": [
+        "39x² + 5x − 14 = (3x + 2)(13x − 7)",
+        "a = 2、b = 13、c = −7",
+        "a + 2c = 2 + 2(−7) = −12"
+      ],
+      "tactic_fast": "十字交乘配出 (3x+2)(13x−7)，a=2、c=−7，a+2c = −12。",
+      "verify_check": "展開：(3x+2)(13x−7) = 39x² − 21x + 26x − 14 = 39x² + 5x − 14。",
+      "common_trap": "把 c = +7 而算成 16，或 b 配成 3。"
+    },
+    {
+      "id": "D81-02",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "111年會考 Q9",
+      "pass_rate": 0.73,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G9-05",
+      "stem": "箱子內有分別標示號碼 1～6 的球，每個號碼各 2 顆，總共 12 顆。已知小茹先從箱內抽出 5 顆球且不將球放回箱內，這 5 顆球的號碼分別是 1、2、2、3、5。今阿純打算從此箱內剩下的球中抽出 1 顆球，若每顆球被抽出的機會相等，則他抽出的球的號碼與小茹已抽出的 5 顆球中任意一顆球的號碼相同的機率是多少？",
+      "clues": [
+        "剩 7 顆球",
+        "已抽出號碼集合 {1,2,3,5}；剩餘各號碼數量"
+      ],
+      "options": [
+        "3/6",
+        "4/6",
+        "3/7",
+        "4/7"
+      ],
+      "answer_index": 2,
+      "solution_steps": [
+        "原本 1～6 各 2 顆，抽出 1、2、2、3、5 後剩：1:1、2:0、3:1、4:2、5:1、6:2，共 7 顆",
+        "與已抽出號碼相同者為 1、3、5 各 1 顆，共 3 顆",
+        "機率 = 3/7"
+      ],
+      "tactic_fast": "剩 7 顆中，號碼 1、3、5 各剩 1 顆，共 3 顆 → 3/7。",
+      "verify_check": "剩球：1、3、4、4、5、6、6；符合 1、3、5 共 3 顆。",
+      "common_trap": "忘記不放回，分母誤用 12 或 6。"
+    },
+    {
+      "id": "D81-03",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "111年會考 Q10",
+      "pass_rate": 0.64,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G8-04",
+      "stem": "已知一元二次方程式 (x − 2)² = 3 的兩根為 a、b，且 a > b，求 2a + b 之值為何？",
+      "clues": [
+        "開平方：x − 2 = ±√3",
+        "a = 2 + √3、b = 2 − √3"
+      ],
+      "options": [
+        "9",
+        "−3",
+        "6 + √3",
+        "−6 + √3"
+      ],
+      "answer_index": 2,
+      "solution_steps": [
+        "(x − 2)² = 3 → x − 2 = ±√3",
+        "a = 2 + √3、b = 2 − √3",
+        "2a + b = 2(2+√3) + (2−√3) = 6 + √3"
+      ],
+      "tactic_fast": "根為 2±√3，2a+b = 4+2√3+2−√3 = 6+√3。",
+      "verify_check": "6+√3 ≈ 7.73，與選項 C 相符。",
+      "common_trap": "開平方忘記 ±，或 2a 只乘到整數部。"
+    },
+    {
+      "id": "D81-04",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "111年會考 Q12",
+      "pass_rate": 0.64,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G7-01",
+      "stem": "已知 p = 7.52 × 10⁻⁶，下列關於 p 值的敘述何者正確？",
+      "clues": [
+        "負指數代表小數",
+        "7.52 × 10⁻⁶ = 0.00000752"
+      ],
+      "options": [
+        "小於 0",
+        "介於 0 與 1 兩數之間，兩數中比較接近 0",
+        "介於 0 與 1 兩數之間，兩數中比較接近 1",
+        "大於 1"
+      ],
+      "answer_index": 1,
+      "solution_steps": [
+        "p = 7.52 × 10⁻⁶ = 0.00000752",
+        "0 < 0.00000752 < 1，且遠小於 0.5，較接近 0"
+      ],
+      "tactic_fast": "負指數科學記號是介於 0、1 的正小數，10⁻⁶ 非常接近 0。",
+      "verify_check": "0.00000752 距 0 約 7.5×10⁻⁶，距 1 約 1。",
+      "common_trap": "把負指數當成負數，誤選「小於 0」。"
+    },
+    {
+      "id": "D81-05",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "111年會考 Q13",
+      "pass_rate": 0.56,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G9-02",
+      "stem": "如圖，AB 為圓 O 的一弦，且 C 點在 AB 上。若 AC = 6、BC = 2，AB 的弦心距為 3，則 OC 的長度為何？",
+      "clues": [
+        "AB = 8，中點 M，AM = MB = 4",
+        "弦心距 OM = 3，OM ⊥ AB"
+      ],
+      "options": [
+        "3",
+        "4",
+        "√11",
+        "√13"
+      ],
+      "answer_index": 3,
+      "solution_steps": [
+        "AB = 6 + 2 = 8，中點 M 使 AM = 4；OM = 3",
+        "C 在 MB 上，MC = AC − AM = 6 − 4 = 2",
+        "OC = √(OM² + MC²) = √(9 + 4) = √13"
+      ],
+      "tactic_fast": "中點 M 距 A 4，C 距 A 6 → MC = 2，OC = √(3² + 2²) = √13。",
+      "verify_check": "OM=3、MC=2，OC² = 9+4 = 13。",
+      "common_trap": "把弦心距當成半徑，或 MC 算成 6。"
+    },
+    {
+      "id": "D81-06",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "111年會考 Q20",
+      "pass_rate": 0.5,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G9-01",
+      "stem": "圖為一張正三角形紙片 ABC，其中 D 點在 AB 上、E 點在 BC 上。今以 DE 為摺線將 B 點往右摺後，BD、BE 分別與 AC 相交於 F 點、G 點。若 AD = 10、AF = 16、DF = 14、BF = 8，則 CG 的長度為多少？",
+      "clues": [
+        "AD=10、AF=16、DF=14 且 ∠A=60°，滿足餘弦定理",
+        "摺疊保持 DB 長度，且 D、F、B′ 共線"
+      ],
+      "options": [
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "answer_index": 2,
+      "solution_steps": [
+        "正三角形 ∠A = ∠B = 60°；摺疊後 ∠B 的對應角仍為 60°，且 ∠AFD = ∠BFG（對頂角），故 △ADF ~ △BGF",
+        "AF：BF = DF：GF → 16：8 = 14：GF → GF = 7",
+        "由摺疊 BD = DF + FB = 14 + 8 = 22，AB = AD + DB = 10 + 22 = 32 = AC；AG = AF + FG = 16 + 7 = 23",
+        "CG = AC − AG = 32 − 23 = 9"
+      ],
+      "tactic_fast": "先由相似 △ADF～△BGF 得 GF = 7，再算正三角形邊長 32，CG = 32 − 16 − 7 = 9。",
+      "verify_check": "AF：BF = 16：8 = 2：1，DF：GF = 14：7 = 2：1；CG = 32 − 23 = 9。",
+      "common_trap": "把摺後 BF 當成原 BD 的一部分，或忘記 △ADF～△BGF 的對應邊比例。"
+    },
+    {
+      "id": "D81-07",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "111年會考 Q21",
+      "pass_rate": 0.41,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G9-02",
+      "stem": "有一直徑為 AB 的圓，且圓上有 C、D、E、F 四點，其位置如圖所示。若 AC = 6、AD = 8、AE = 5、AF = 9、AB = 10，則下列弧長關係何者正確？",
+      "clues": [
+        "AB 為直徑長 10；弦長與圓心角關係",
+        "半角正弦：弦長/直徑 = sin(圓心角/2)"
+      ],
+      "options": [
+        "弧 AC + 弧 AD = 弧 AB，弧 AE + 弧 AF = 弧 AB",
+        "弧 AC + 弧 AD = 弧 AB，弧 AE + 弧 AF ≠ 弧 AB",
+        "弧 AC + 弧 AD ≠ 弧 AB，弧 AE + 弧 AF = 弧 AB",
+        "弧 AC + 弧 AD ≠ 弧 AB，弧 AE + 弧 AF ≠ 弧 AB"
+      ],
+      "answer_index": 1,
+      "solution_steps": [
+        "AB 為直徑，∠ACB = 90°；由畢氏定理 BC = √(10² − 6²) = 8 = AD",
+        "等弦對等弧：BC = AD → 弧 BC = 弧 AD，故弧 AC + 弧 AD = 弧 AC + 弧 BC = 弧 AB",
+        "連 BE，∠AEB = 90°，BE = √(10² − 5²) = 5√3 ≠ AF = 9，故弧 AE + 弧 AF ≠ 弧 AE + 弧 BE = 弧 AB",
+        "因此選 B"
+      ],
+      "tactic_fast": "先連 BC、BE 造直角三角形：BC=8=AD 使第一式成立；BE=5√3≠9 使第二式不成立。",
+      "verify_check": "BC=8、AD=8 故弧 AD=弧 BC；BE=5√3≈8.66≠9=AF，第二式不成立。",
+      "common_trap": "把題目給的弦長誤當弧長直接相加，或忘記直徑所對圓周角為 90°。"
+    },
+    {
+      "id": "D81-08",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "111年會考 Q22",
+      "pass_rate": 0.4,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G9-04",
+      "stem": "已知坐標平面上有二次函數 y = −(x + 6)² + 5 的圖形，函數圖形與 x 軸相交於 (a, 0)、(b, 0) 兩點，其中 a < b。今將此函數圖形往上平移，平移後函數圖形與 x 軸相交於 (c, 0)、(d, 0) 兩點，其中 c < d，判斷下列敘述何者正確？",
+      "clues": [
+        "對稱軸 x = −6 不變",
+        "往上平移使拋物線更寬處與 x 軸相交"
+      ],
+      "options": [
+        "(a + b) = (c + d)，(b − a) < (d − c)",
+        "(a + b) = (c + d)，(b − a) > (d − c)",
+        "(a + b) < (c + d)，(b − a) < (d − c)",
+        "(a + b) < (c + d)，(b − a) > (d − c)"
+      ],
+      "answer_index": 0,
+      "solution_steps": [
+        "對稱軸 x = −6，故 a + b = c + d = −12",
+        "往上平移後與 x 軸交點離對稱軸更遠，d − c > b − a",
+        "選 A"
+      ],
+      "tactic_fast": "上下平移不動對稱軸 → 根和相同；往上移交點變寬 → 根差變大。",
+      "verify_check": "a+b = c+d = −12；b−a < d−c。",
+      "common_trap": "以為平移會改變對稱軸，或根差變小。"
+    },
+    {
+      "id": "D81-09",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "112年會考 Q1",
+      "pass_rate": 0.89,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G7-01",
+      "stem": "(−3)³ 之值為何？",
+      "clues": [
+        "指數 3 表示連乘三次",
+        "(−3)³ = (−3)×(−3)×(−3)"
+      ],
+      "options": [
+        "−27",
+        "−9",
+        "9",
+        "27"
+      ],
+      "answer_index": 0,
+      "solution_steps": [
+        "(−3)³ = (−3)×(−3)×(−3)",
+        "(−3)×(−3) = 9，9×(−3) = −27"
+      ],
+      "tactic_fast": "負數奇次方為負，3³ = 27 → −27。",
+      "verify_check": "−27 ÷ (−3) = 9，9 ÷ (−3) = −3，還原正確。",
+      "common_trap": "把 (−3)³ 當成 −3×3 = −9，或負數偶次方為正。"
+    },
+    {
+      "id": "D81-10",
+      "question_type": "non_choice",
+      "origin_type": "official",
+      "origin_label": "112年會考 非選 Q2",
+      "pass_rate": null,
+      "section": "official_non_choice",
+      "section_label": "官方非選（第 10 題）",
+      "unit_code": "G8-08",
+      "stem": "小儀利用一副撲克牌摺疊出一個環套，環套的上視圖為邊長 6 公分的正八邊形。請根據上述資訊回答：(1) 正八邊形的一個內角度數為多少？(2) 已知有一圓柱形花瓶其底面半徑為 8 公分，假設不考慮花瓶與環套厚度，判斷此環套是否能在不變形的前提下套在圓柱形花瓶側面外圍？（參考近似值：45°−45°−90° 三角形斜邊為 1 時，兩股為 √2/2；22.5°−67.5°−90° 三角形斜邊為 1 時，兩股約為 0.3827 與 0.9239）",
+      "clues": [
+        "正 n 邊形內角 = (n−2)×180°/n",
+        "正八邊形內切圓半徑（邊心距）= (邊長/2) ÷ tan(22.5°)",
+        "邊心距與花瓶半徑 8 比較"
+      ],
+      "sub_prompts": [
+        "計算正八邊形內角",
+        "求正八邊形的邊心距（內切圓半徑）",
+        "比較邊心距與花瓶半徑判斷能否套入"
+      ],
+      "rubric": [
+        {
+          "score": 3,
+          "desc": "正確答內角 135°，並算出邊心距 3(1+√2) ≈ 7.24 < 8，判斷環套不能套在花瓶外圍。"
+        },
+        {
+          "score": 2,
+          "desc": "兩小題方向正確但第 (2) 題數值或結論不完整。"
+        },
+        {
+          "score": 1,
+          "desc": "只答對第 (1) 題或只列出邊心距公式。"
+        },
+        {
+          "score": 0,
+          "desc": "空白或策略錯誤。"
+        }
+      ],
+      "solution_steps": [
+        "(1) 正八邊形內角 = (8 − 2) × 180° ÷ 8 = 1080° ÷ 8 = 135°",
+        "(2) 正八邊形邊長 6，邊心距（中心到邊的距離）= 3 ÷ tan(22.5°) = 3(1 + √2) ≈ 3 × 2.414 = 7.242 公分",
+        "環套要套過半徑 8 公分的圓柱，其內側最小半徑（邊心距）須大於等於 8；但 7.242 < 8",
+        "故在不變形的前提下，環套不能套在此圓柱形花瓶外圍"
+      ],
+      "tactic_fast": "正八邊形內角 135°；能否套入看邊心距 3(1+√2) ≈ 7.24 是否 ≥ 8，結果不足。",
+      "verify_check": "邊心距 = 3/tan22.5° ≈ 3/0.4142 ≈ 7.24 < 8，不能套入。",
+      "common_trap": "把外接圓半徑當成邊心距，或誤用邊長 6 當半徑判斷 6 < 8 卻結論方向反了。"
+    }
+  ]
+}

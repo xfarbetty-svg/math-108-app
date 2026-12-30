@@ -38,6 +38,16 @@ const READY_DAYS = {
   'D-93': '../data/cap_100days/sets/d093.json',
   'D-92': '../data/cap_100days/sets/d092.json',
   'D-91': '../data/cap_100days/sets/d091.json',
+  'D-90': '../data/cap_100days/sets/d090.json',
+  'D-89': '../data/cap_100days/sets/d089.json',
+  'D-88': '../data/cap_100days/sets/d088.json',
+  'D-87': '../data/cap_100days/sets/d087.json',
+  'D-86': '../data/cap_100days/sets/d086.json',
+  'D-85': '../data/cap_100days/sets/d085.json',
+  'D-84': '../data/cap_100days/sets/d084.json',
+  'D-83': '../data/cap_100days/sets/d083.json',
+  'D-82': '../data/cap_100days/sets/d082.json',
+  'D-81': '../data/cap_100days/sets/d081.json',
 };
 const Q_TYPES = ['mcq', 'fill', 'error_spot', 'visual_mcq', 'non_choice', 'group'];
 const TYPE_LABELS = {
@@ -689,7 +699,7 @@ const PRIORITY_LABEL = {
   literacy_must: '素養必備',
   advanced: '進階衝刺',
 };
-const REVIEW_READY = new Set(['G7-01', 'G7-02', 'G7-03']);
+const REVIEW_READY = new Set(['G7-01', 'G7-02', 'G7-03', 'G7-04', 'G7-05', 'G7-06']);
 function renderCurriculum() {
   $('curriculumList').innerHTML = state.curriculum.grades.map((g) => `
     <div class="grade-block" id="grade-${esc('G' + g.grade)}">

@@ -1,0 +1,332 @@
+{
+  "schema_version": "2.0",
+  "day_id": "D-89",
+  "phase": "A",
+  "spec_version": "v1.3.1",
+  "title": "D-89 階段 A 第 12 天：全等、面積與立體幾何",
+  "source": "臺師大心測中心 103–112 年國中教育會考數學科官方試題（零變體・零改編）",
+  "questions": [
+    {
+      "id": "D89-01",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "103年會考 Q27",
+      "pass_rate": 0.35,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G8-08",
+      "stem": "如圖，矩形 ABCD 中，AD = 3AB，O 為 AD 中點，AD 為半圓直徑。甲、乙兩人想在 AD 上取一點 P，使得 △PBC 的面積等於矩形 ABCD 的面積，其作法如下：(甲) 延長 BO，交 AD 於 P 點，則 P 即為所求；(乙) 以 A 為圓心、AB 長為半徑畫弧，交 AD 於 P 點，則 P 即為所求。對於兩人的作法，下列判斷何者正確？",
+      "clues": [
+        "△PBC 以 BC 為底，高為 P 到 BC 的距離",
+        "矩形面積 = AB × BC，△PBC 面積 = ½ × BC × 高"
+      ],
+      "options": [
+        "兩人皆正確",
+        "兩人皆錯誤",
+        "甲正確，乙錯誤",
+        "甲錯誤，乙正確"
+      ],
+      "answer_index": 1,
+      "solution_steps": [
+        "矩形面積 = AB × AD = AB × 3AB = 3AB²；△PBC 以 BC = AD = 3AB 為底，設高 h，則 1/2 × 3AB × h = 3AB² → h = 2AB",
+        "但 P 在直線 AD 上時，到 BC 的距離固定為 AB，△PBC 面積僅 1/2 × 3AB × AB = 1.5AB²，不等於 3AB²",
+        "甲：延長 BO 與 AD 的交點仍在 AD 上，高只有 AB，不正確；乙：以 A 為圓心、AB 為半徑交 AD 於 P，AP = AB 且 P 仍在 AD 上，高亦只有 AB，不正確",
+        "故兩人皆錯誤，選 B"
+      ],
+      "tactic_fast": "面積條件需高 = 2AB，但甲、乙作出的 P 都在 AD 上（距 BC 僅 AB），面積只有一半，故兩人皆錯誤。",
+      "verify_check": "取 AB=1、AD=3：矩形面積 3；P 在 AD 上時 △PBC 面積 = 1/2×3×1 = 1.5 ≠ 3。",
+      "common_trap": "誤以為 P 在 AD 上就能讓高變成 2AB，或把甲、乙的作圖點誤當成在 AD 延長線上。"
+    },
+    {
+      "id": "D89-02",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "105年會考 Q16",
+      "pass_rate": 0.46,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G9-01",
+      "stem": "如圖，矩形 ABCD 中，E 點在 CD 上，且 AE < AC。若 P、Q 兩點分別在 AD、AE 上，AP：PD = 4：1，AQ：QE = 4：1，直線 PQ 交 AC 於 R 點，且 Q、R 兩點到 CD 的距離分別為 q、r，則下列關係何者正確？",
+      "clues": [
+        "AP：AD = 4：5，AQ：AE = 4：5",
+        "PQ // DE，故 PQ // CD"
+      ],
+      "options": [
+        "q < r，QE = RC",
+        "q < r，QE < RC",
+        "q = r，QE = RC",
+        "q = r，QE < RC"
+      ],
+      "answer_index": 3,
+      "solution_steps": [
+        "AP：PD = AQ：QE = 4：1 → AP/AD = AQ/AE = 4/5，由比例線段得 PQ // DE；E 在 CD 上，故 PQ // CD",
+        "PQ // CD → 直線 PQ 上各點到 CD 的距離相等，Q、R 都在 PQ 上，故 q = r",
+        "在 △AEC 中 QR // EC，AQ/AE = 4/5 → AR/AC = 4/5，故 RC = 1/5 AC",
+        "QE = 1/5 AE，且題設 AE < AC，故 QE < RC；選 D"
+      ],
+      "tactic_fast": "兩次 4：1 得 PQ//CD → q=r；QR//EC 給 RC=AC/5，而 QE=AE/5<AC/5，故 QE<RC。",
+      "verify_check": "取 AE=5、AC=10：QE=1、RC=2，QE<RC；PQ//CD 使 q=r。",
+      "common_trap": "誤把 PQ 當成平行 AC，或把 4：1 寫成 AP：AD = 4：1。"
+    },
+    {
+      "id": "D89-03",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "105年會考 Q18",
+      "pass_rate": 0.36,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G9-06",
+      "stem": "如圖，有一內部裝有水的直圓柱形水桶，桶高 20 公分；另有一直圓柱形的實心鐵柱，柱高 30 公分，直立放置於水桶底面上，水桶內的水面高度為 12 公分，且水桶與鐵柱的底面半徑比為 2：1。今小賢將鐵柱移至水桶外部，過程中水桶內的水量未改變，若不計水桶厚度，則水桶內的水面高度變為多少公分？",
+      "clues": [
+        "半徑比 2：1 → 底面積比 4：1",
+        "鐵柱佔去水面下體積 = 1/4 的水桶截面 × 12"
+      ],
+      "options": [
+        "4.5",
+        "6",
+        "8",
+        "9"
+      ],
+      "answer_index": 3,
+      "solution_steps": [
+        "設鐵柱底面積 S，水桶底面積 4S",
+        "水體積 = (4S − S) × 12 = 36S",
+        "移出鐵柱後水面高 = 36S ÷ 4S = 9（公分）"
+      ],
+      "tactic_fast": "鐵柱佔 1/4 截面，水只裝在 3/4 截面高 12 → 移出後 12 × 3/4 = 9。",
+      "verify_check": "36S ÷ 4S = 9，且 9 ≤ 桶高 20 未溢出。",
+      "common_trap": "直接用半徑比 2：1 當面積比，或忘記鐵柱只佔水面下 12 公分。"
+    },
+    {
+      "id": "D89-04",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "105年會考 Q20",
+      "pass_rate": 0.39,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G9-02",
+      "stem": "如圖，以矩形 ABCD 的 A 為圓心、AD 長為半徑畫弧，交 AB 於 F 點；再以 C 為圓心、CD 長為半徑畫弧，交 AB 於 E 點。若 AD = 5，CD = 17/3，則 EF 的長度為何？",
+      "clues": [
+        "AB = CD = 17/3，AF = AD = 5",
+        "CE = CD = 17/3，用畢氏定理求 E 的位置"
+      ],
+      "options": [
+        "2",
+        "3",
+        "2/3",
+        "7/3"
+      ],
+      "answer_index": 0,
+      "solution_steps": [
+        "AB = CD = 17/3，AF = 5",
+        "在直角 △BCE 中，BC = AD = 5，CE = 17/3，BE = √((17/3)² − 5²) = 8/3",
+        "AE = AB − BE = 17/3 − 8/3 = 3，EF = AF − AE = 5 − 3 = 2"
+      ],
+      "tactic_fast": "先算 BE = 8/3，得 AE = 3，再用 AF = 5 相減得 EF = 2。",
+      "verify_check": "BE² = 289/9 − 25 = 64/9，BE = 8/3；EF = 5 − (17/3 − 8/3) = 2。",
+      "common_trap": "把 CE 當成 5 或忘記 AB = CD。"
+    },
+    {
+      "id": "D89-05",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "105年會考 Q22",
+      "pass_rate": 0.38,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G9-02",
+      "stem": "如圖，矩形 ABCD 中，E 為 AB 的中點，有一圓過 C、D、E 三點，且此圓分別與 AD、BC 相交於 P、Q 兩點。甲、乙兩人想找到此圓的圓心 O，其作法如下：(甲) 作 ∠DEC 的角平分線 L，作 DE 的中垂線，交 L 於 O 點；(乙) 連接 PC、QD，兩線段交於一點 O。對於兩人的作法，下列判斷何者正確？",
+      "clues": [
+        "圓心在弦 DE 的中垂線上",
+        "圓心也在弦 CD 的中垂線上"
+      ],
+      "options": [
+        "兩人皆正確",
+        "兩人皆錯誤",
+        "甲正確，乙錯誤",
+        "甲錯誤，乙正確"
+      ],
+      "answer_index": 0,
+      "solution_steps": [
+        "圓過 C、D、E，圓心 O 必在弦 CD 與弦 DE 的中垂線上",
+        "甲：△DEC 中 ED = EC（E 為 AB 中點、矩形對稱），∠DEC 的角平分線也是 CD 的中垂線；它與 DE 中垂線的交點即同時在兩弦中垂線上，為圓心 → 甲正確",
+        "乙：設 A(0,0)、B(2w,0)、C(2w,h)、D(0,h)、E(w,0)，圓心必在對稱軸 x=w 上；由對稱可得 P、Q 對稱，且 PC、QD 的中點皆為圓心，故兩線交點 O 為圓心 → 乙正確",
+        "故兩人皆正確，選 A"
+      ],
+      "tactic_fast": "甲用等腰 △DEC 的角平分線＝CD 中垂線；乙的 PC、QD 均為直徑，交點即圓心，兩人皆正確。",
+      "verify_check": "取矩形 A(0,0)、B(2w,0)、C(2w,h)、D(0,h)、E(w,0)，圓心在 x=w；∠DEC 平分線為 x=w，PC 中點亦為圓心。",
+      "common_trap": "把兩弦交點一律當成非圓心，或忽略 E 為中點造成的對稱。"
+    },
+    {
+      "id": "D89-06",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "105年會考 Q23",
+      "pass_rate": 0.5,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G9-03",
+      "stem": "如圖，正六邊形 ABCDEF 中，P、Q 兩點分別為 △ACF、△CEF 的內心。若 AF = 2，則 PQ 的長度為何？",
+      "clues": [
+        "正六邊形內角 120°，AF = FE = 2",
+        "△ACF 與 △CEF 全等，內心到邊距離為內切圓半徑"
+      ],
+      "options": [
+        "1",
+        "2",
+        "2√3 − 2",
+        "4 − 2√3"
+      ],
+      "answer_index": 2,
+      "solution_steps": [
+        "正六邊形邊長 2：AF = 2、AC = 2√3、CF = 4（直徑），△ACF 為 30°-60°-90° 直角三角形（∠FAC = 90°）",
+        "△ACF 內心半徑 r = (2 + 2√3 − 4)/2 = √3 − 1",
+        "兩全等三角形內心對稱於 CF，PQ = 2r = 2√3 − 2"
+      ],
+      "tactic_fast": "正六邊形切成 30-60-90 三角形，內心半徑 √3 − 1，PQ 是兩倍。",
+      "verify_check": "r = (a+b−c)/2 = (2 + 2√3 − 4)/2 = √3 − 1，PQ = 2√3 − 2。",
+      "common_trap": "把 PQ 當成邊長或忘記內心到邊距離是半徑。"
+    },
+    {
+      "id": "D89-07",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "105年會考 Q24",
+      "pass_rate": 0.37,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G7-06",
+      "stem": "如圖，OP 為一條拉直的細線，A、B 兩點在 OP 上，且 OA：AP = 1：3，OB：BP = 3：5。若先固定 B 點，將 OB 摺向 BP，使得 OB 重疊在 BP 上，再從圖中的 A 點及與 A 點重疊處一起剪開，使得細線分成三段，則此三段細線由小到大的長度比為何？",
+      "clues": [
+        "設 OP = 8，OA：AP = 1：3 → OA = 2、AP = 6",
+        "OB：BP = 3：5 → OB = 3、BP = 5"
+      ],
+      "options": [
+        "1：1：1",
+        "1：1：2",
+        "1：2：2",
+        "1：2：5"
+      ],
+      "answer_index": 1,
+      "solution_steps": [
+        "取 OP = 8（OA：AP=1：3 → OA=2、AP=6；OB：BP=3：5 → OB=3、BP=5），故 O、A、B、P 依序在數線上 0、2、3、8",
+        "固定 B 將 OB 摺向 BP：O 疊到距 B 為 3 的點（位置 6），A（距 B 為 1）疊到距 B 為 1 的點 A′（位置 4）",
+        "沿 A 的重疊位置剪開，等於在數線位置 4 剪一刀，展開後對應原線上的剪點為位置 2（A）與位置 4（A′）",
+        "三段長度：2、2、4 → 由小到大 1：1：2，選 B"
+      ],
+      "tactic_fast": "OP=8 設整數：OA=2、OB=3；摺後 A 的重疊點在位置 4，剪開得 2、2、4 → 1：1：2。",
+      "verify_check": "OP=8 三段 0–2、2–4、4–8 長 2、2、4，比 1：1：2。",
+      "common_trap": "把 OA：AP 誤當 OA：OP，或摺疊後重疊點位置算錯。"
+    },
+    {
+      "id": "D89-08",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "105年會考 Q25",
+      "pass_rate": 0.33,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G8-08",
+      "stem": "如圖，矩形 ABCD 中，M、E、F 三點在 AD 上，N 是矩形兩對角線的交點。若 AB = 24，AD = 32，MD = 16，ED = 8，FD = 7，則下列哪一條直線是 A、C 兩點的對稱軸？",
+      "clues": [
+        "A、C 的對稱軸必為 AC 的中垂線",
+        "N 為矩形中心，也在 AC 中垂線上"
+      ],
+      "options": [
+        "直線 MN",
+        "直線 EN",
+        "直線 FN",
+        "直線 DN"
+      ],
+      "answer_index": 2,
+      "solution_steps": [
+        "以 D=(0,0)、A=(0,32)、B=(24,32)、C=(24,0) 建座標（AB=24、AD=32）",
+        "N 為矩形中心 = (12,16)；AC 斜率 = (0−32)/(24−0) = −4/3，故 AC 中垂線斜率 = 3/4",
+        "AD 上 F 距 D 為 7 → F=(0,7)；NF 斜率 = (7−16)/(0−12) = (−9)/(−12) = 3/4",
+        "FN 過 AC 中點 N 且垂直 AC，為 AC 中垂線，即 A、C 的對稱軸，選 C"
+      ],
+      "tactic_fast": "座標化 D(0,0)、A(0,32)、C(24,0)：AC 中垂線斜率 3/4，F(0,7) 與 N(12,16) 連線斜率也是 3/4，故為 FN。",
+      "verify_check": "AC 斜率 −4/3、NF 斜率 3/4，乘積 −1；N 為 AC 中點，故 FN 是中垂線。",
+      "common_trap": "沒把對稱軸認成 AC 中垂線，或座標設定錯。"
+    },
+    {
+      "id": "D89-09",
+      "question_type": "mcq",
+      "origin_type": "official",
+      "origin_label": "107年會考 Q18",
+      "pass_rate": 0.48,
+      "section": "official_mcq",
+      "section_label": "官方單選（9 題）",
+      "unit_code": "G8-07",
+      "stem": "如圖，銳角三角形 ABC 中，BC > AB > AC，甲、乙兩人想找一點 P，使得 ∠BPC 與 ∠A 互補，其作法分別如下：(甲) 以 A 為圓心、AC 長為半徑畫弧交 AB 於 P 點；(乙) 作過 B 點且與 AB 垂直的直線 L，作過 C 點且與 AC 垂直的直線，交 L 於 P 點。對於兩人的作法，下列敘述何者正確？",
+      "clues": [
+        "∠BPC 與 ∠A 互補 ⇔ A、B、P、C 四點共圓",
+        "圓周角互補的條件"
+      ],
+      "options": [
+        "兩人皆正確",
+        "兩人皆錯誤",
+        "甲正確，乙錯誤",
+        "甲錯誤，乙正確"
+      ],
+      "answer_index": 3,
+      "solution_steps": [
+        "∠BPC + ∠A = 180° ⇔ A、B、P、C 共圓",
+        "甲：AP = AC 只保證等腰，P 在 AB 上，無法保證共圓 → 甲錯誤",
+        "乙：∠ABP = 90°、∠ACP = 90°，A、B、P、C 四點共圓（直徑 AP），故 ∠BPC 與 ∠A 互補 → 乙正確"
+      ],
+      "tactic_fast": "互補 ⇔ 四點共圓；乙的兩個 90° 正好讓 AP 成為直徑。",
+      "verify_check": "∠ABP + ∠ACP = 180°，四邊形 ABPC 圓內接。",
+      "common_trap": "把 AP = AC 的等腰當成共圓條件。"
+    },
+    {
+      "id": "D89-10",
+      "question_type": "non_choice",
+      "origin_type": "official",
+      "origin_label": "103年會考 非選 Q2",
+      "pass_rate": null,
+      "section": "official_non_choice",
+      "section_label": "官方非選（第 10 題）",
+      "unit_code": "G8-07",
+      "stem": "如圖，四邊形 ABCD 中，E 點在 AD 上，其中 ∠BAE = ∠BCE = ∠ACD = 90°，且 BC = CE。請完整說明為何 △ABC 與 △DEC 全等的理由。",
+      "clues": [
+        "∠BAE = ∠BCE = 90°",
+        "∠ACD = 90° 給出 ∠ACB 與 ∠DCE 的互餘關係",
+        "BC = CE 為一組對應邊"
+      ],
+      "sub_prompts": [
+        "找出兩組對應角相等（利用 90° 與互餘）",
+        "搭配已知對應邊 BC = CE",
+        "選用適當全等性質（ASA）完成證明"
+      ],
+      "rubric": [
+        {
+          "score": 3,
+          "desc": "完整以角度互餘推出 ∠BAC = ∠CDE（或對應角）並結合 BC = CE，以 ASA（或 AAS）證明 △ABC ≅ △DEC。"
+        },
+        {
+          "score": 2,
+          "desc": "能找出兩組對應角與對應邊，但全等性質敘述不完整或理由跳步。"
+        },
+        {
+          "score": 1,
+          "desc": "只寫出部分角度關係或只列出 BC = CE。"
+        },
+        {
+          "score": 0,
+          "desc": "空白或與全等證明無關。"
+        }
+      ],
+      "solution_steps": [
+        "∠BCE = 90°，∠ACD = 90°，故 ∠ACB + ∠ACE = 90°、∠DCE + ∠ACE = 90° → ∠ACB = ∠DCE",
+        "∠BAE = 90° 且 E 在 AD 上，∠BAC + ∠CAE = 90°；又 ∠ACD = 90° 得 ∠CDE + ∠CAE = 90° → ∠BAC = ∠CDE",
+        "在 △ABC 與 △DEC 中：∠BAC = ∠CDE、BC = CE、∠ACB = ∠DCE，故由 ASA（或 AAS）得 △ABC ≅ △DEC"
+      ],
+      "tactic_fast": "兩個 90° 夾同一個 ∠ACE，用互餘把 ∠ACB 與 ∠DCE 搬成相等；再配 BC = CE 用 ASA。",
+      "verify_check": "以角度追蹤：∠ACB = ∠DCE、∠BAC = ∠CDE，加上 BC = CE 夾在兩角之間，ASA 成立。",
+      "common_trap": "只看見 90° 就誤用 RHS，或忽略 BC = CE 是對應邊而非斜邊。"
+    }
+  ]
+}
